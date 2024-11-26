@@ -1,0 +1,74 @@
+from os import getcwd
+from os.path import join
+from numpy import empty
+
+
+def kplib_reader(
+    instance_type: str = "strongly_correlated",
+    size: int = 50,
+    weight_ub: int = 1000,
+    index: int = 0,
+):
+    """Reads in kplib instances.
+    * Possible instance types: 'strongly_correlated', 'uncorrelated'
+    * Possible sizes: 50, 100, 200, 500, 1000, 2000, 5000, 10000
+    * Possible weight upper bounds; 1000, 10000
+    * Possible instance index: 0, 1, ... , 99"""
+
+    path = join(
+        getcwd(),
+        "data",
+    )
+
+    if instance_type not in ["strongly_correlated", "uncorrelated"]:
+        return False
+    elif instance_type == "strongly_correlated":
+        path = join(path, "02StronglyCorrelated")
+    elif instance_type == "uncorrelated":
+        path = join(path, "00Uncorrelated")
+
+    size = str(size)
+    for dummy in range(len(str(size)) + 1):
+        size = "0" + size
+    size = "n" + size
+
+    path = join(path, size)
+
+    if weight_ub not in [1000, 10000]:
+        print("here")
+        return False
+    elif weight_ub == 1000:
+        path = join(path, "R01000")
+    elif weight_ub == 10000:
+        path = join(path, "R10000")
+
+    if index not in range(100):
+        print("Here")
+        return False
+    elif index < 10:
+        path = join(path, "s00" + str(index) + ".kp")
+    else:
+        path = join(path, "s0" + str(index) + ".kp")
+
+    try:
+        f = open(path)
+    except FileNotFoundError:
+        print("Incorrect path:", path)
+        return False
+    else:
+        with f:
+            lines = f.readlines()
+            weights = empty(len(lines) - 4)
+            costs = empty(len(lines) - 4)
+            objective = None
+
+            for counter in range(len(lines)):
+                if counter < 2 or counter == 3:
+                    continue
+                elif counter == 2:
+                    objective = int(lines[counter].rstrip("\n"))
+                else:
+                    item = lines[counter].rstrip("\n").split(" ")
+                    costs[counter - 4] = int(item[0])
+                    weights[counter - 4] = int(item[1])
+            return weights, costs, objective
