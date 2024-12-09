@@ -1,7 +1,8 @@
 from os import getcwd
 from os.path import join
 from numpy import empty
-
+import matplotlib.pyplot as plt
+from json import dump
 
 def kplib_reader(
     instance_type: str = "strongly_correlated",
@@ -72,3 +73,16 @@ def kplib_reader(
                     costs[counter - 4] = int(item[0])
                     weights[counter - 4] = int(item[1])
             return weights, costs, objective
+
+
+def simple_CF_plot(x,y):
+    plt.plot(x, y, marker='o', linestyle='-', color='b', label='Line 1')
+    plt.xlabel('Candidate value')
+    plt.ylabel('Solution value')
+    plt.title('Counterfactuals for Knapsacks')
+    plt.legend()
+    plt.show()
+
+def list_to_json(current_list:list,filename:str):
+    with open(filename+".json", "w") as file:
+        dump(current_list, file)

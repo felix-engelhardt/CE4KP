@@ -1,9 +1,8 @@
-from IO import kplib_reader
+from IO import kplib_reader,simple_CF_plot,list_to_json
 from solver import find_bounds_for_c,solve_counterfactual_subproblem,bip_solve_knapsack
 from sys import argv
 from random import seed,sample
 from statistics import mean
-import numpy as np
 
 
 if __name__ == "__main__":
@@ -30,13 +29,17 @@ if __name__ == "__main__":
     objective_candidates,objectives = [],[]
 
     print("Range of objective:",c_min,c_max,"compared to",int(c_opt),"for the original problem.")
-    for current_obj_candidate in range(c_max,c_min-1,-1):        
+    for current_obj_candidate in range(c_max,c_min-1,-20):        
+        print(current_obj_candidate,len(objective_candidates))
         try:    
             new_weights,new_capacity,new_objective,runtime = solve_counterfactual_subproblem(weights,costs,capacity,target_objective=current_obj_candidate,enforced_elements=fixed_elements,disallowed_elements=[])
             if new_objective < incumbent_objective:
                 incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
-                print("Objective",current_obj_candidate,"is feasible",incumbent_weights,incumbent_capacity,incumbent_objective)
             objective_candidates.append(current_obj_candidate)
-            objectives.appd(incumbent_objective)
+            objectives.append(incumbent_objective)
         except:
-            continue
+            continue           
+
+        if len(objective_candidates)%5 == 0:
+            list_to_json(objective_candidates,"candidate_vals")
+            list_to_json(objectives,"objectives")
