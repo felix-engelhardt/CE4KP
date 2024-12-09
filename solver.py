@@ -1,8 +1,7 @@
 from gurobipy import GRB
 import gurobipy as gp
-import numpy as np
 
-def bip_solve_knapsack(weights,costs,capacity):
+def bip_solve_knapsack(weights,costs,capacity,enforced_elements=[]):
     """Simple BIP for a Knapsack instance."""
     indices = list(range(len(weights)))
     m = gp.Model("Knapsack")
@@ -10,10 +9,22 @@ def bip_solve_knapsack(weights,costs,capacity):
     m.Params.OutputFlag = 0
     x = m.addVars(indices,vtype=GRB.BINARY,obj=costs)
     m.addConstr(gp.quicksum(weights[index]*x[index] for index in indices) <= capacity)  
+    m.addConstrs(x[index] == 1 for index in enforced_elements)
     m.update()
     m.optimize()
     return [index for index in indices if x[index].x>0.9], m.getObjective().getValue(), m.Runtime
 
+def bip_solve_cover(weights,costs,rhs):
+    """Simple BIP for a Cover instance."""
+    indices = list(range(len(weights)))
+    m = gp.Model("Cover")
+    m.ModelSense = GRB.MINIMIZE
+    m.Params.OutputFlag = 0
+    x = m.addVars(indices,vtype=GRB.BINARY,obj=costs)
+    m.addConstr(gp.quicksum(weights[index]*x[index] for index in indices) >= rhs)  
+    m.update()
+    m.optimize()
+    return [index for index in indices if x[index].x>0.9], m.getObjective().getValue(), m.Runtime
 
 def find_bounds_for_c(weights,costs,enforced_elements=[],disallowed_elements=[]):
     """c_max is set to the sum of the costs of all non-disallowed elements
@@ -42,18 +53,16 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,best
     # Constraints
     m.addConstr(gp.quicksum(costs[index]*x[index] for index in indices) == target_objective) # Optimality
     m.addConstr(gp.quicksum(new_weights[index]*x[index] for index in indices) <= new_capacity) # Feasibility in new A,b
-    m.addConstr(gp.quicksum(new_weights[index]*x[index] for index in indices) <= new_capacity) # Feasibility in new A,b
     m.addConstrs(x[index] == 0 for index in disallowed_elements) # Enforced parameter domains
     m.addConstrs(x[index] == 1 for index in enforced_elements)
     m.addConstrs(delta_a[index] >= new_weights[index] - weights[index] for index in indices) # Linking/Objective
     m.addConstrs(delta_a[index] >= weights[index] - new_weights[index] for index in indices)
     m.addConstr(delta_b >= new_capacity - capacity)
     m.addConstr(delta_b >= capacity - new_capacity)
-    delta_A = gp.quicksum(delta_a[index] for index in indices)
-    m.addConstr(delta_A+delta_b <= best_known_objective) # Cutting off solution space
+    m.addConstr(gp.quicksum(delta_a[index] for index in indices)+delta_b <= best_known_objective) # Cutting off solution space
     m.update()
 
-    m.setObjective(delta_A+delta_b,GRB.MINIMIZE)
+    m.setObjective(gp.quicksum(delta_a[index] for index in indices)+delta_b,GRB.MINIMIZE)
     
     optimal =  False
     counter = 0
@@ -64,7 +73,7 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,best
             m.write("mops.lp")
             return False
         incumbent_weights = [new_weights[index].x for index in indices]
-        new_solution, new_objective, runtime = bip_solve_knapsack(incumbent_weights,costs,new_capacity.x)
+        new_solution, new_objective, runtime = bip_solve_cover(weights=costs,costs=incumbent_weights,rhs=target_objective+1)
         if new_objective > target_objective:
             m.addConstr(gp.quicksum(new_weights[index] for index in new_solution) >= new_capacity + 0.01)
         else:

@@ -3,7 +3,7 @@ from solver import find_bounds_for_c,solve_counterfactual_subproblem,bip_solve_k
 from sys import argv
 from random import seed,sample
 from statistics import mean
-
+from gurobipy import GRB
 
 if __name__ == "__main__":
     # Example execution: python3 main.py 'strongly_correlated' 50 1000 0
@@ -24,22 +24,34 @@ if __name__ == "__main__":
     solution,c_opt,runtime = bip_solve_knapsack(weights,costs,capacity)
     c_min,c_max = find_bounds_for_c(weights,costs,enforced_elements=fixed_elements,disallowed_elements=[])
 
-    # variables
-    incumbent_weights,incumbent_capacity,incumbent_objective = 100000,100000,100000
-    objective_candidates,objectives = [],[]
+    # Check whether solution is CF
+    solution_constrained,c_constrained_opt,runtime_constrained = bip_solve_knapsack(weights,costs,capacity)
+    if c_constrained_opt == c_opt:
+        print("Solution is already CF.")
+    else:
 
-    print("Range of objective:",c_min,c_max,"compared to",int(c_opt),"for the original problem.")
-    for current_obj_candidate in range(c_max,c_min-1,-20):        
-        print(current_obj_candidate,len(objective_candidates))
-        try:    
-            new_weights,new_capacity,new_objective,runtime = solve_counterfactual_subproblem(weights,costs,capacity,target_objective=current_obj_candidate,enforced_elements=fixed_elements,disallowed_elements=[])
-            if new_objective < incumbent_objective:
-                incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
-            objective_candidates.append(current_obj_candidate)
-            objectives.append(incumbent_objective)
-        except:
-            continue           
+        # variables
+        incumbent_weights,incumbent_capacity,incumbent_objective = None,None,GRB.INFINITY
+        objective_candidates,objectives = [],[]
 
-        if len(objective_candidates)%5 == 0:
-            list_to_json(objective_candidates,"candidate_vals")
-            list_to_json(objectives,"objectives")
+        print("Range of objective:",c_min,c_max,"compared to",int(c_opt),"for the original problem.")
+        for current_obj_candidate in range(c_max,c_min-1,-1):        
+            print(current_obj_candidate,len(objective_candidates))
+            try:    
+                new_weights,new_capacity,new_objective,runtime = solve_counterfactual_subproblem(weights,costs,capacity,best_known_objective = incumbent_objective,target_objective=current_obj_candidate,enforced_elements=fixed_elements,disallowed_elements=[])
+                print(new_objective)
+                if new_objective < incumbent_objective:
+                    incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
+                objective_candidates.append(current_obj_candidate)
+                objectives.append(new_objective)
+            except:
+                continue           
+
+            if len(objective_candidates)%5 == 0:
+                list_to_json(objective_candidates,"candidate_vals")
+                list_to_json(objectives,"objectives")
+        
+            if incumbent_objective == 0: break
+        
+        if incumbent_objective != GRB.INFINITY:
+            print("Solved CF Problem. Optimal solution: a,b,objective / ",incumbent_weights,incumbent_capacity,incumbent_objective)
