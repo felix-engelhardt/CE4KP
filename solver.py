@@ -12,7 +12,10 @@ def bip_solve_knapsack(weights,costs,capacity,enforced_elements=[]):
     m.addConstrs(x[index] == 1 for index in enforced_elements)
     m.update()
     m.optimize()
-    return [index for index in indices if x[index].x>0.9], m.getObjective().getValue(), m.Runtime
+    if m.status == GRB.OPTIMAL:
+        return [index for index in indices if x[index].x>0.9], m.getObjective().getValue(), m.Runtime
+    else:
+        return False
 
 def bip_solve_cover(weights,costs,rhs):
     """Simple BIP for a Cover instance."""
@@ -25,6 +28,13 @@ def bip_solve_cover(weights,costs,rhs):
     m.update()
     m.optimize()
     return [index for index in indices if x[index].x>0.9], m.getObjective().getValue(), m.Runtime
+
+def is_cf(weights,costs,capacity,enforced_elements=[]):
+    dummy,objective,dummy = bip_solve_knapsack(weights,costs,capacity)
+    try: dummy,favoured_domain_objective,dummy = bip_solve_knapsack(weights,costs,capacity,enforced_elements=enforced_elements)
+    except: return False
+    if abs(objective-favoured_domain_objective) < 0.01: return True
+    else: return False
 
 def find_bounds_for_c(weights,costs,enforced_elements=[],disallowed_elements=[]):
     """c_max is set to the sum of the costs of all non-disallowed elements
@@ -73,12 +83,18 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,best
             m.write("mops.lp")
             return False
         incumbent_weights = [new_weights[index].x for index in indices]
-        new_solution, new_objective, runtime = bip_solve_cover(weights=costs,costs=incumbent_weights,rhs=target_objective+1)
-        if new_objective > target_objective:
-            m.addConstr(gp.quicksum(new_weights[index] for index in new_solution) >= new_capacity + 0.01)
-        else:
+
+        if  is_cf(incumbent_weights,costs,new_capacity.x,enforced_elements=enforced_elements):
             optimal = True
-        if counter % 25 == 0: print(counter,"Current objective:",new_objective, "Maximum objective:",target_objective)
+        else:
+            try:
+                new_solution, cover_objective, runtime = bip_solve_cover(weights=costs,costs=incumbent_weights,rhs=target_objective+1)
+                m.addConstr(gp.quicksum(new_weights[index] for index in new_solution) >= new_capacity + 0.1) # Since any feasible solution has cTy >= v+1
+            except:
+                return False
+        if counter % 10 == 0: 
+            print(counter,"y generation iterations reached")
+            break
     m.optimize()
 
     return [new_weights[index].x for index in indices],new_capacity.x, m.getObjective().getValue(), m.Runtime
