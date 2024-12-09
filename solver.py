@@ -15,27 +15,13 @@ def bip_solve_knapsack(weights,costs,capacity):
     return [index for index in indices if x[index].x>0.9], m.getObjective().getValue(), m.Runtime
 
 
-def find_bounds_for_c(weights,costs, capacity,enforced_elements=[],disallowed_elements=[]):
-    """c_max is determined via a BIP with additional constraints based on enforced/disallowed elements
+def find_bounds_for_c(weights,costs,enforced_elements=[],disallowed_elements=[]):
+    """c_max is set to the sum of the costs of all non-disallowed elements
        c_min is set to the sum of the costs of all enforced elements"""
     indices = list(range(len(weights)))
-    modified_weights,modified_costs,modified_capacity = weights.copy(),costs.copy(),capacity
-    for index in indices:
-        if index in enforced_elements:
-            modified_capacity -= weights[index]
-            modified_weights[index] = 0
-    modified_weights = [weights[index] for index in indices if index not in disallowed_elements]
-    modified_costs = [costs[index] for index in indices if index not in disallowed_elements]
-    try:
-        solution,c_max,runtime = bip_solve_knapsack(modified_weights,modified_costs,modified_capacity)
-    except:
-        c_max = - GRB.INFINITY
+    c_max = sum(costs[index] for index in indices if index not in disallowed_elements)
     c_min = sum(costs[index] for index in enforced_elements)
-    if c_min > c_max: 
-        print("Warning, counterfacutual solution does not exist.")
-        return False
-    else:
-        return int(c_min),int(c_max)
+    return int(c_min),int(c_max)
     
 def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
     """Currently only allows for 1-norm. TODO Add other norms
@@ -75,16 +61,15 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,best
         counter += 1
         m.optimize()
         if m.Status == GRB.INFEASIBLE: 
-            print("Instance infeasible")
+            m.write("mops.lp")
             return False
         incumbent_weights = [new_weights[index].x for index in indices]
         new_solution, new_objective, runtime = bip_solve_knapsack(incumbent_weights,costs,new_capacity.x)
         if new_objective > target_objective:
             m.addConstr(gp.quicksum(new_weights[index] for index in new_solution) >= new_capacity + 0.01)
         else:
-            print("Solved!!")
             optimal = True
         if counter % 25 == 0: print(counter,"Current objective:",new_objective, "Maximum objective:",target_objective)
     m.optimize()
 
-    return [new_weights[index].x for index in indices if x[index].x>0.9],new_capacity.x, m.getObjective().getValue(), m.Runtime
+    return [new_weights[index].x for index in indices],new_capacity.x, m.getObjective().getValue(), m.Runtime
