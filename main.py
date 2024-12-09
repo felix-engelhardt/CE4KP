@@ -3,6 +3,7 @@ from solver import find_bounds_for_c,solve_counterfactual_subproblem,bip_solve_k
 from sys import argv
 from random import seed,sample
 from statistics import mean
+import numpy as np
 
 
 if __name__ == "__main__":
@@ -11,24 +12,31 @@ if __name__ == "__main__":
         argv[1], int(argv[2]), int(argv[3]), int(argv[4])
     )
 
-    weights, costs, capacity = weights[0:20],costs[0:20],capacity*2/5
-
+    # parameters
+    printout = False
     seed(0)
 
+    # randomised fixing of elements
     n_fixed_elements = round(capacity/mean(weights)/5)
     fixed_elements = sample(range(len(weights)),n_fixed_elements)
-
     print("Fixing:",fixed_elements)
 
+    # preprocessing
     solution,c_opt,runtime = bip_solve_knapsack(weights,costs,capacity)
-    c_min,c_max = find_bounds_for_c(weights,costs, capacity,enforced_elements=fixed_elements,disallowed_elements=[])
+    c_min,c_max = find_bounds_for_c(weights,costs,enforced_elements=fixed_elements,disallowed_elements=[])
+
+    # variables
+    incumbent_weights,incumbent_capacity,incumbent_objective = 100000,100000,100000
+    objective_candidates,objectives = [],[]
 
     print("Range of objective:",c_min,c_max,"compared to",int(c_opt),"for the original problem.")
     for current_obj_candidate in range(c_max,c_min-1,-1):        
-        print("Evaluating",current_obj_candidate)
         try:    
-            new_weights,new_capacity,objective,runtime = solve_counterfactual_subproblem(weights,costs,capacity,target_objective=current_obj_candidate,enforced_elements=fixed_elements,disallowed_elements=[])
-            print("Found feasible solution!",new_weights,new_capacity,objective)
-            break
+            new_weights,new_capacity,new_objective,runtime = solve_counterfactual_subproblem(weights,costs,capacity,target_objective=current_obj_candidate,enforced_elements=fixed_elements,disallowed_elements=[])
+            if new_objective < incumbent_objective:
+                incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
+                print("Objective",current_obj_candidate,"is feasible",incumbent_weights,incumbent_capacity,incumbent_objective)
+            objective_candidates.append(current_obj_candidate)
+            objectives.appd(incumbent_objective)
         except:
-            print(current_obj_candidate,"is infeasible")
+            continue
