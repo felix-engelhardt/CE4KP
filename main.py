@@ -36,8 +36,9 @@ if __name__ == "__main__":
         print("Range of objective:",c_min,c_max,"compared to",int(c_opt),"for the original problem.")
         for current_obj_candidate in range(c_max,c_min-1,-1):        
             print(current_obj_candidate,len(objective_candidates))
+            cuts = [] # format: [[indices to include in cut],rhs-value]
             try:    
-                new_weights,new_capacity,new_objective,runtime = solve_counterfactual_subproblem(weights,costs,capacity,best_known_objective = incumbent_objective,target_objective=current_obj_candidate,enforced_elements=fixed_elements,disallowed_elements=[])
+                new_weights,new_capacity,new_objective,runtime,cuts = solve_counterfactual_subproblem(weights,costs,capacity,cuts=cuts,best_known_objective = incumbent_objective,target_objective=current_obj_candidate,enforced_elements=fixed_elements,disallowed_elements=[])
                 if new_objective < incumbent_objective:
                     incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
                 objective_candidates.append(current_obj_candidate)

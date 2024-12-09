@@ -44,7 +44,7 @@ def find_bounds_for_c(weights,costs,enforced_elements=[],disallowed_elements=[])
     c_min = sum(costs[index] for index in enforced_elements)
     return int(c_min),int(c_max)
     
-def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
+def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
     """Currently only allows for 1-norm. TODO Add other norms
     max_deviation = maximum relative change to a,b in %, i.e. 0.05 -> 5%
     """
@@ -70,6 +70,7 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,best
     m.addConstr(delta_b >= new_capacity - capacity)
     m.addConstr(delta_b >= capacity - new_capacity)
     m.addConstr(gp.quicksum(delta_a[index] for index in indices)+delta_b <= best_known_objective) # Cutting off solution space
+    m.addConstrs(gp.quicksum(new_weights[index] for index in cut[0]) >= cut[1] + 0.01 for cut in cuts) # y cuts added from previous iterations
     m.update()
 
     m.setObjective(gp.quicksum(delta_a[index] for index in indices)+delta_b,GRB.MINIMIZE)
@@ -90,6 +91,7 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,best
             try:
                 new_solution, cover_objective, runtime = bip_solve_cover(weights=costs,costs=incumbent_weights,rhs=target_objective+1)
                 m.addConstr(gp.quicksum(new_weights[index] for index in new_solution) >= new_capacity + 0.1) # Since any feasible solution has cTy >= v+1
+                cuts.append([new_solution],new_capacity)
             except:
                 return False
         if counter % 10 == 0: 
@@ -97,4 +99,4 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,best
             break
     m.optimize()
 
-    return [new_weights[index].x for index in indices],new_capacity.x, m.getObjective().getValue(), m.Runtime
+    return [new_weights[index].x for index in indices],new_capacity.x, m.getObjective().getValue(), m.Runtime, cuts
