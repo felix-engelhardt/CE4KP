@@ -100,3 +100,35 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts
     m.optimize()
 
     return [new_weights[index].x for index in indices],new_capacity.x, m.getObjective().getValue(), m.Runtime, cuts
+
+def counterfactual_lb(weights,capacity,cuts=[],enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
+    """Currently only allows for 1-norm. TODO Add other norms
+    max_deviation = maximum relative change to a,b in %, i.e. 0.05 -> 5%
+    """
+    indices = list(range(len(weights)))
+    m = gp.Model("CF-Knapsack-Subproblem")
+    m.Params.OutputFlag = 0
+    m.Params.LazyConstraints = 1 
+
+    # Variables
+    x = m.addVars(indices,vtype=GRB.BINARY)
+    new_weights = m.addVars(indices,vtype=GRB.CONTINUOUS,lb=weights*(1-max_deviation),ub=weights*(1+max_deviation))
+    new_capacity = m.addVar(vtype=GRB.CONTINUOUS,lb=capacity*(1-max_deviation),ub=capacity*(1+max_deviation))
+    delta_a = m.addVars(indices,vtype=GRB.CONTINUOUS) # Variables encoding norms
+    delta_b = m.addVar(vtype=GRB.CONTINUOUS)
+    
+    # Constraints
+    m.addConstr(gp.quicksum(new_weights[index]*x[index] for index in indices) <= new_capacity) # Feasibility in new A,b
+    m.addConstrs(x[index] == 0 for index in disallowed_elements) # Enforced parameter domains
+    m.addConstrs(x[index] == 1 for index in enforced_elements)
+    m.addConstrs(delta_a[index] >= new_weights[index] - weights[index] for index in indices) # Linking/Objective
+    m.addConstrs(delta_a[index] >= weights[index] - new_weights[index] for index in indices)
+    m.addConstr(delta_b >= new_capacity - capacity)
+    m.addConstr(delta_b >= capacity - new_capacity)
+    m.addConstrs(gp.quicksum(new_weights[index] for index in cut[0]) >= cut[1] + 0.01 for cut in cuts) # y cuts added from previous iterations
+    m.update()
+
+    m.setObjective(gp.quicksum(delta_a[index] for index in indices)+delta_b,GRB.MINIMIZE)
+    m.optimize()
+
+    return m.getObjective().getValue(), m.Runtime
