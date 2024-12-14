@@ -38,10 +38,16 @@ def is_cf(weights,costs,capacity,enforced_elements=[]):
     else: return False
 
 def find_bounds_for_c(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
-    """c_max is set to the sum of the costs of all non-disallowed elements
-       c_min is set to the sum of the costs of all enforced elements"""
+    """c_max is set to maximum objective value that can be attained through varying a,b within H, and having x in D 
+       c_min is set to maximum objective value that can be attained when varying all weights in favour of our solution elements"""
     dummy, c_max,dummy = bip_solve_knapsack(weights*(1-max_deviation),costs,capacity*(1+max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
-    c_min = sum(costs[index] for index in enforced_elements)
+    modified_weights = weights.copy()
+    for index in range(len(weights)):
+        if index in enforced_elements:
+            modified_weights[index] *= (1-max_deviation)
+        else:
+            modified_weights[index] *= (1+max_deviation)
+    dummy, c_min,dummy = bip_solve_knapsack(modified_weights,costs,capacity*(1-max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
     return int(c_min),int(c_max)
     
 def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
