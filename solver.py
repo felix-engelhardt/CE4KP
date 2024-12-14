@@ -101,7 +101,7 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts
 
     return [new_weights[index].x for index in indices],new_capacity.x, m.getObjective().getValue(), m.Runtime, cuts
 
-def counterfactual_lb(weights,capacity,cuts=[],enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
+def counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05):
     """Currently only allows for 1-norm. TODO Add other norms
     max_deviation = maximum relative change to a,b in %, i.e. 0.05 -> 5%
     """
@@ -131,4 +131,7 @@ def counterfactual_lb(weights,capacity,cuts=[],enforced_elements=[],disallowed_e
     m.setObjective(gp.quicksum(delta_a[index] for index in indices)+delta_b,GRB.MINIMIZE)
     m.optimize()
 
-    return m.getObjective().getValue(), m.Runtime
+    if m.status == GRB.OPTIMAL:
+        return m.getObjective().getValue(), m.Runtime
+    else:
+        return GRB.INFINITY, m.Runtime

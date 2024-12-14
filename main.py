@@ -1,5 +1,5 @@
 from IO import kplib_reader,simple_CF_plot,list_to_json
-from solver import find_bounds_for_c,solve_counterfactual_subproblem,bip_solve_knapsack, is_cf
+from solver import find_bounds_for_c,solve_counterfactual_subproblem,bip_solve_knapsack, is_cf,counterfactual_lb
 from sys import argv
 from random import seed,sample
 from statistics import mean
@@ -20,6 +20,7 @@ def run_cf(weights,costs,capacity,fixed_elements):
         # variables
         incumbent_weights,incumbent_capacity,incumbent_objective = None,None,GRB.INFINITY
         objective_candidates,objectives = [],[]
+        lb = 0
 
         start = time()
         print("Range of objective:",c_min,c_max,"compared to",int(c_opt),"for the original problem.")
@@ -27,8 +28,13 @@ def run_cf(weights,costs,capacity,fixed_elements):
             if current_obj_candidate%25 == 0: print(current_obj_candidate)
             cuts = [] # format: [[indices to include in cut],rhs-value]
             try:    
-                new_weights,new_capacity,new_objective,runtime,cuts = solve_counterfactual_subproblem(weights,costs,capacity,cuts=cuts,best_known_objective = incumbent_objective,target_objective=current_obj_candidate,enforced_elements=fixed_elements,disallowed_elements=[])
+                new_weights,new_capacity,new_objective,runtime,cuts = solve_counterfactual_subproblem(weights,capacity,cuts=cuts,max_deviation=0.05)
+                lb_new,lb_runtime = counterfactual_lb(weights,capacity,costs,current_obj_candidate,cuts,enforced_elements=fixed_elements)
+                if lb_new > lb: 
+                    lb = lb_new 
+                    print("Incumbent:",incumbent_objective,"New LB:",lb_new)
                 if new_objective < incumbent_objective:
+                    print("New incumbent:",new_objective, "LB:",lb)
                     incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
                 objective_candidates.append(current_obj_candidate)
                 objectives.append(new_objective)
@@ -39,7 +45,8 @@ def run_cf(weights,costs,capacity,fixed_elements):
                 list_to_json(objective_candidates,"candidate_vals")
                 list_to_json(objectives,"objectives")
         
-            if incumbent_objective == 0: 
+            if incumbent_objective <= lb + 0.01: 
+                print("Cut off due to LB")
                 list_to_json(objective_candidates,"candidate_vals")
                 list_to_json(objectives,"objectives")                
                 break
