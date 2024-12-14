@@ -40,7 +40,7 @@ def is_cf(weights,costs,capacity,enforced_elements=[]):
 def find_bounds_for_c(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
     """c_max is set to the sum of the costs of all non-disallowed elements
        c_min is set to the sum of the costs of all enforced elements"""
-    dummy, c_max,dummy = bip_solve_knapsack(weights*(1-max_deviation),costs,capacity*(1+max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements))
+    dummy, c_max,dummy = bip_solve_knapsack(weights*(1-max_deviation),costs,capacity*(1+max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
     c_min = sum(costs[index] for index in enforced_elements)
     return int(c_min),int(c_max)
     
