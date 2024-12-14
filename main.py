@@ -6,7 +6,7 @@ from statistics import mean
 from gurobipy import GRB
 from time import time
 
-def run_cf(weights,costs,capacity,fixed_elements):
+def run_cf(weights,costs,capacity,fixed_elements,parameters=[]):
 
     if is_cf(weights,costs,capacity,enforced_elements=fixed_elements):
         print("Solution is already CF.")
@@ -21,23 +21,30 @@ def run_cf(weights,costs,capacity,fixed_elements):
         incumbent_weights,incumbent_capacity,incumbent_objective = None,None,GRB.INFINITY
         objective_candidates,objectives = [],[]
         lb = 0
+        cuts = [] # format: [[indices to include in cut],rhs-value]
 
         start = time()
         print("Range of objective:",c_min,c_max,"compared to",int(c_opt),"for the original problem.")
-        for current_obj_candidate in range(c_max,c_min-1,-1):        
-            if current_obj_candidate%25 == 0: print(current_obj_candidate)
-            cuts = [] # format: [[indices to include in cut],rhs-value]
-            try:    
-                new_weights,new_capacity,new_objective,runtime,cuts = solve_counterfactual_subproblem(weights,capacity,cuts=cuts,max_deviation=0.05)
-                lb_new,lb_runtime = counterfactual_lb(weights,capacity,costs,current_obj_candidate,cuts,enforced_elements=fixed_elements)
-                if lb_new > lb: 
-                    lb = lb_new 
+        for current_obj_candidate in range(c_max,c_min-1,-1):     
+            if "renew_cuts" in parameters: cuts = []
+
+            # Solve CF problem
+            if current_obj_candidate%25 == 0: print(current_obj_candidate)            
+            new_weights,new_capacity,new_objective,runtime,cuts = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,cuts,enforced_elements=fixed_elements)
+            if new_objective == GRB.INFINITY: continue
+            
+            # Solve LB problem based on CF cuts
+            lb_new,lb_runtime = counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05)
+
+            # Track optimality status
+            if lb_new > lb: 
+                lb = lb_new 
                     print("Incumbent:",incumbent_objective,"New LB:",lb_new)
                 if new_objective < incumbent_objective:
-                    print("New incumbent:",new_objective, "LB:",lb)
-                    incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
-                objective_candidates.append(current_obj_candidate)
-                objectives.append(new_objective)
+                print("New incumbent:",round(new_objective,1), "LB:",round(lb,1),"Cuts",len(cuts))
+                incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
+            objective_candidates.append(current_obj_candidate)
+            objectives.append(new_objective)
             except:
                 continue           
 
@@ -45,6 +52,7 @@ def run_cf(weights,costs,capacity,fixed_elements):
                 list_to_json(objective_candidates,"candidate_vals")
                 list_to_json(objectives,"objectives")
         
+            # Check termination criterium
             if incumbent_objective <= lb + 0.01: 
                 print("Cut off due to LB")
                 list_to_json(objective_candidates,"candidate_vals")

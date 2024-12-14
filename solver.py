@@ -70,7 +70,7 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts
     m.addConstr(delta_b >= new_capacity - capacity)
     m.addConstr(delta_b >= capacity - new_capacity)
     m.addConstr(gp.quicksum(delta_a[index] for index in indices)+delta_b <= best_known_objective) # Cutting off solution space
-    m.addConstrs(gp.quicksum(new_weights[index] for index in cut[0]) >= cut[1] + 0.01 for cut in cuts) # y cuts added from previous iterations
+    m.addConstrs(gp.quicksum(new_weights[index] for index in cuts[cutindex]) >= new_capacity + 0.01 for cutindex in range(len(cuts))) # y cuts added from previous iterations
 
     # Objective
     m.setObjective(gp.quicksum(delta_a[index] for index in indices)+delta_b,GRB.MINIMIZE)
@@ -82,7 +82,7 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts
         m.optimize()
         if m.Status == GRB.INFEASIBLE: 
             m.write("mops.lp")
-            return False
+            return None,None, GRB.INFINITY, m.Runtime, cuts
         incumbent_weights = [new_weights[index].x for index in indices]
 
         if  is_cf(incumbent_weights,costs,new_capacity.x,enforced_elements=enforced_elements):
@@ -91,15 +91,18 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts
             try:
                 new_solution, cover_objective, runtime = bip_solve_cover(weights=costs,costs=incumbent_weights,rhs=target_objective+1)
                 m.addConstr(gp.quicksum(new_weights[index] for index in new_solution) >= new_capacity + 0.1) # Since any feasible solution has cTy >= v+1
-                cuts.append([new_solution],new_capacity)
+                cuts.append(new_solution)
             except:
-                return False
+                return None,None, GRB.INFINITY, m.Runtime, cuts
         if counter % 10 == 0: 
             print(counter,"y generation iterations reached")
             break
     m.optimize()
 
-    return [new_weights[index].x for index in indices],new_capacity.x, m.getObjective().getValue(), m.Runtime, cuts
+    if m.status == GRB.OPTIMAL:
+        return [new_weights[index].x for index in indices],new_capacity.x, m.getObjective().getValue(), m.Runtime, cuts
+    else:
+        return None,None, GRB.INFINITY, m.Runtime, cuts
 
 def counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05):
     """Currently only allows for 1-norm. TODO Add other norms
@@ -111,16 +114,12 @@ def counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05):
     m.Params.LazyConstraints = 1 
 
     # Variables
-    x = m.addVars(indices,vtype=GRB.BINARY)
     new_weights = m.addVars(indices,vtype=GRB.CONTINUOUS,lb=weights*(1-max_deviation),ub=weights*(1+max_deviation))
     new_capacity = m.addVar(vtype=GRB.CONTINUOUS,lb=capacity*(1-max_deviation),ub=capacity*(1+max_deviation))
     delta_a = m.addVars(indices,vtype=GRB.CONTINUOUS) # Variables encoding norms
     delta_b = m.addVar(vtype=GRB.CONTINUOUS)
     
     # Constraints
-    m.addConstr(gp.quicksum(new_weights[index]*x[index] for index in indices) <= new_capacity) # Feasibility in new A,b
-    m.addConstrs(x[index] == 0 for index in disallowed_elements) # Enforced parameter domains
-    m.addConstrs(x[index] == 1 for index in enforced_elements)
     m.addConstrs(delta_a[index] >= new_weights[index] - weights[index] for index in indices) # Linking/Objective
     m.addConstrs(delta_a[index] >= weights[index] - new_weights[index] for index in indices)
     m.addConstr(delta_b >= new_capacity - capacity)
