@@ -29,7 +29,7 @@ def kplib_reader(
         path = join(path, "00Uncorrelated")
 
     size = str(size)
-    for dummy in range(len(str(size)) + 1):
+    for dummy in range(5-len(str(size))):
         size = "0" + size
     size = "n" + size
 

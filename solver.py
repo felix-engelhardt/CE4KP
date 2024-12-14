@@ -1,7 +1,7 @@
 from gurobipy import GRB
 import gurobipy as gp
 
-def bip_solve_knapsack(weights,costs,capacity,enforced_elements=[]):
+def bip_solve_knapsack(weights,costs,capacity,enforced_elements=[],disallowed_elements=[]):
     """Simple BIP for a Knapsack instance."""
     indices = list(range(len(weights)))
     m = gp.Model("Knapsack")
@@ -10,6 +10,7 @@ def bip_solve_knapsack(weights,costs,capacity,enforced_elements=[]):
     x = m.addVars(indices,vtype=GRB.BINARY,obj=costs)
     m.addConstr(gp.quicksum(weights[index]*x[index] for index in indices) <= capacity)  
     m.addConstrs(x[index] == 1 for index in enforced_elements)
+    m.addConstrs(x[index] == 0 for index in disallowed_elements)
     m.update()
     m.optimize()
     if m.status == GRB.OPTIMAL:
@@ -70,7 +71,6 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts
     m.addConstr(delta_b >= capacity - new_capacity)
     m.addConstr(gp.quicksum(delta_a[index] for index in indices)+delta_b <= best_known_objective) # Cutting off solution space
     m.addConstrs(gp.quicksum(new_weights[index] for index in cut[0]) >= cut[1] + 0.01 for cut in cuts) # y cuts added from previous iterations
-    m.update()
 
     # Objective
     m.setObjective(gp.quicksum(delta_a[index] for index in indices)+delta_b,GRB.MINIMIZE)
