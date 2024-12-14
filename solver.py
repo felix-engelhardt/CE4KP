@@ -36,11 +36,10 @@ def is_cf(weights,costs,capacity,enforced_elements=[]):
     if abs(objective-favoured_domain_objective) < 0.01: return True
     else: return False
 
-def find_bounds_for_c(weights,costs,enforced_elements=[],disallowed_elements=[]):
+def find_bounds_for_c(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
     """c_max is set to the sum of the costs of all non-disallowed elements
        c_min is set to the sum of the costs of all enforced elements"""
-    indices = list(range(len(weights)))
-    c_max = sum(costs[index] for index in indices if index not in disallowed_elements)
+    dummy, c_max,dummy = bip_solve_knapsack(weights*(1-max_deviation),costs,capacity*(1+max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements))
     c_min = sum(costs[index] for index in enforced_elements)
     return int(c_min),int(c_max)
     
@@ -73,6 +72,7 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts
     m.addConstrs(gp.quicksum(new_weights[index] for index in cut[0]) >= cut[1] + 0.01 for cut in cuts) # y cuts added from previous iterations
     m.update()
 
+    # Objective
     m.setObjective(gp.quicksum(delta_a[index] for index in indices)+delta_b,GRB.MINIMIZE)
     
     optimal =  False
