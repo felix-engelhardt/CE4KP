@@ -49,7 +49,21 @@ def find_bounds_for_c(weights,costs,capacity,enforced_elements=[],disallowed_ele
             modified_weights[index] *= (1+max_deviation)
     dummy, c_min,dummy = bip_solve_knapsack(modified_weights,costs,capacity*(1-max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
     return int(c_min),int(c_max)
-    
+
+def is_feasible_val(val,costs,enforced_elements,disallowed_elements):
+    """Check if a given value is feasible given the constraints"""
+    m = gp.Model("Feasibility Check")
+    m.Params.OutputFlag = 0
+    indices = [key for key in range(len(costs)) if (key not in disallowed_elements) and (key not in enforced_elements)]
+    x = m.addVars(indices,vtype=GRB.BINARY)
+    m.addConstr(gp.quicksum(costs[index]*x[index] for index in indices) + gp.quicksum(costs[index] for index in enforced_elements) == val)
+    m.update()
+    m.optimize()
+    if m.status == GRB.OPTIMAL:
+        return True
+    else:
+        return False
+
 def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts=[],cutscore=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],max_deviation=0.99,parameters=[]):
     """Currently only allows for 1-norm. TODO Add other norms
     max_deviation = maximum relative change to a,b in %, i.e. 0.05 -> 5%
