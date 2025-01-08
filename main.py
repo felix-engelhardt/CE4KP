@@ -6,82 +6,94 @@ from statistics import mean
 from gurobipy import GRB
 from time import time
 
-def run_cf(weights,costs,capacity,fixed_elements,parameters=[]):
+def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str,parameters=[]):
 
-    if is_cf(weights,costs,capacity,enforced_elements=fixed_elements):
+    if is_cf(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements):
         print("Solution is already CF.")
     else:
         print("Starting to construct CF.")
 
         # preprocessing
         solution,c_opt,runtime = bip_solve_knapsack(weights,costs,capacity)
-        c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=fixed_elements,disallowed_elements=[],max_deviation=0.05)
+        c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,max_deviation=0.05)
 
         # variables
         incumbent_weights,incumbent_capacity,incumbent_objective = None,None,GRB.INFINITY
         objective_candidates,objectives = [],[]
         lb = 0
-        cuts = [] # format: [[indices to include in cut],rhs-value]
+        cuts = [] # format: [[indices to include in cut],[...]]
+        cutscore = [] # format: [number of times this cut has not been tight, ...]
 
         start = time()
         print("Range of objective:",c_min,c_max,"compared to",int(c_opt),"for the original problem.")
-        for current_obj_candidate in range(c_max,c_min-1,-1):     
-            if "renew_cuts" in parameters: cuts = []
-
+        for current_obj_candidate in range(c_max,c_min-1,-1): 
             # Solve CF problem
-            if current_obj_candidate%25 == 0: print(current_obj_candidate)            
-            new_weights,new_capacity,new_objective,runtime,cuts = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,cuts,enforced_elements=fixed_elements)
+            new_weights,new_capacity,new_objective,runtime,cuts,cutscore = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,cuts,enforced_elements=enforced_elements,parameters=parameters)
             if new_objective == GRB.INFINITY: continue
             
             # Solve LB problem based on CF cuts
             lb_new,lb_runtime = counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05)
 
             # Track optimality status
+            active_cuts = "("+str(len([cutindex for cutindex in range(len(cutscore)) if cutscore[cutindex] < 5]))+" active)"
             if lb_new > lb: 
                 lb = lb_new 
-                    print("Incumbent:",incumbent_objective,"New LB:",lb_new)
-                if new_objective < incumbent_objective:
-                print("New incumbent:",round(new_objective,1), "LB:",round(lb,1),"Cuts",len(cuts))
+                #print("Incumbent:",round(incumbent_objective,1),"New LB:",round(lb_new,1),"Cuts",len(cuts),active_cuts)
+            if new_objective < incumbent_objective:
+                #print("New incumbent:",round(new_objective,1), "LB:",round(lb,1),"Cuts",len(cuts),active_cuts)
                 incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
             objective_candidates.append(current_obj_candidate)
             objectives.append(new_objective)
-            except:
-                continue           
-
-            if len(objective_candidates)%5 == 0:
-                list_to_json(objective_candidates,"candidate_vals")
-                list_to_json(objectives,"objectives")
         
             # Check termination criterium
             if incumbent_objective <= lb + 0.01: 
-                print("Cut off due to LB")
-                list_to_json(objective_candidates,"candidate_vals")
-                list_to_json(objectives,"objectives")                
+                #print("Cut off due to LB")
+                list_to_json(objective_candidates,"candidate_vals"+name)
+                list_to_json(objectives,"objectives"+name)                
                 break
         
         if incumbent_objective != GRB.INFINITY:
-            print("Solved CF Problem. Optimal solution: a,b,objective / ",incumbent_weights,incumbent_capacity,incumbent_objective)
-            print("Total time taken",time()-start)
+            print("Solved CF Problem. Optimal solution: a,b,objective,v / ",incumbent_weights,incumbent_capacity,incumbent_objective,current_obj_candidate)
+            print("Total time taken",time()-start, "Total cuts taken",len(cuts))
+            list_to_json(objective_candidates,"candidate_vals"+name)
+            list_to_json(objectives,"objectives"+name)  
         else:
             print("No CF exists.")
-            print("Total time taken",time()-start)
+            print("Total time taken",time()-start,"Total cuts taken",len(cuts))
+            list_to_json(objective_candidates,"candidate_vals"+name)
+            list_to_json(objectives,"objectives"+name)  
 
 if __name__ == "__main__":
     # Example execution: python3 main.py 'strongly_correlated' 50 1000 0
-    weights, costs, capacity = kplib_reader(
-        argv[1], int(argv[2]), int(argv[3]), int(argv[4])
-    )
 
     # parameters
     seed(0)
+    testsetsize = 20
 
-    # randomised fixing of elements
-    fixed_elements = sample(range(len(weights)),round(capacity/mean(weights)/5))
-    print("Fixing:",fixed_elements)
+    for instance_index in range(testsetsize):
+        continue
+        print("\nStarting with instance",instance_index)
+        # Read in data
+        weights, costs, capacity = kplib_reader(argv[1], int(argv[2]), int(argv[3]),instance_index)
 
-    from time import time
-    print("0")
-    
-    timer = time()
-    run_cf(weights,costs,capacity,fixed_elements)
-    print("Runtime:",time()-timer)
+        # randomised fixing of elements
+        enforced_elements = sample(range(len(weights)),round(capacity/mean(weights)/5))
+        print("Enforcing to 1:",enforced_elements)
+
+        timer = time()
+        run_cf(weights,costs,capacity,enforced_elements=fixed_elements,disallowed_elements=[],name=str(argv[1])+str(argv[2])+str(argv[3])+str(argv[4]) ,parameters=["renew_cuts"])
+        print("Runtime:",instance_index,time()-timer)
+
+
+    from numpy import empty
+    weights = empty(10)
+    costs = empty(10)
+    capacity = 1 
+
+    for index in range(len(weights)):
+        costs[index] = 2**index
+        weights[index] = 2**(9-index)
+
+    costs[-1] = 0.5
+
+    run_cf(weights,costs,capacity,enforced_elements=[],disallowed_elements=[9],name='jk_instance' ,parameters=["renew_cuts"])

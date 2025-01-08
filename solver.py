@@ -30,9 +30,9 @@ def bip_solve_cover(weights,costs,rhs):
     m.optimize()
     return [index for index in indices if x[index].x>0.9], m.getObjective().getValue(), m.Runtime
 
-def is_cf(weights,costs,capacity,enforced_elements=[]):
+def is_cf(weights,costs,capacity,enforced_elements=[],disallowed_elements=[]):
     dummy,objective,dummy = bip_solve_knapsack(weights,costs,capacity)
-    try: dummy,favoured_domain_objective,dummy = bip_solve_knapsack(weights,costs,capacity,enforced_elements=enforced_elements)
+    try: dummy,favoured_domain_objective,dummy = bip_solve_knapsack(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
     except: return False
     if abs(objective-favoured_domain_objective) < 0.01: return True
     else: return False
