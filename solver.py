@@ -50,7 +50,7 @@ def find_bounds_for_c(weights,costs,capacity,enforced_elements=[],disallowed_ele
     dummy, c_min,dummy = bip_solve_knapsack(modified_weights,costs,capacity*(1-max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
     return int(c_min),int(c_max)
     
-def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
+def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts=[],cutscore=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],max_deviation=0.99,parameters=[]):
     """Currently only allows for 1-norm. TODO Add other norms
     max_deviation = maximum relative change to a,b in %, i.e. 0.05 -> 5%
     """
@@ -76,7 +76,11 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts
     m.addConstr(delta_b >= new_capacity - capacity)
     m.addConstr(delta_b >= capacity - new_capacity)
     m.addConstr(gp.quicksum(delta_a[index] for index in indices)+delta_b <= best_known_objective) # Cutting off solution space
-    m.addConstrs(gp.quicksum(new_weights[index] for index in cuts[cutindex]) >= new_capacity + 0.01 for cutindex in range(len(cuts))) # y cuts added from previous iterations
+    y_constraints = {}
+    original_y_range = range(len(cuts))
+    for cutindex in original_y_range:
+        if "renew_cuts" not in parameters or cutscore[cutindex] < 5:
+            y_constraints[cutindex] = m.addConstr(gp.quicksum(new_weights[index] for index in cuts[cutindex]) >= new_capacity + 0.01) # y cuts added from previous iterations
 
     # Objective
     m.setObjective(gp.quicksum(delta_a[index] for index in indices)+delta_b,GRB.MINIMIZE)
@@ -87,28 +91,46 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts
         counter += 1
         m.optimize()
         if m.Status == GRB.INFEASIBLE: 
-            m.write("mops.lp")
-            return None,None, GRB.INFINITY, m.Runtime, cuts
+            m.write("error.lp")
+            return None,None, GRB.INFINITY, m.Runtime, cuts, cutscore
         incumbent_weights = [new_weights[index].x for index in indices]
 
         if  is_cf(incumbent_weights,costs,new_capacity.x,enforced_elements=enforced_elements):
             optimal = True
         else:
             try:
-                new_solution, cover_objective, runtime = bip_solve_cover(weights=costs,costs=incumbent_weights,rhs=target_objective+1)
-                m.addConstr(gp.quicksum(new_weights[index] for index in new_solution) >= new_capacity + 0.1) # Since any feasible solution has cTy >= v+1
-                cuts.append(new_solution)
+                reused = 0
+                for cutindex in original_y_range:
+                    if "renew_cuts" in parameters and cutscore[cutindex] >= 5:
+                        if gp.quicksum(new_weights[index].x for index in cuts[cutindex]) <= new_capacity.x:
+                            y_constraints[cutindex] = m.addConstr(gp.quicksum(new_weights[index] for index in cuts[cutindex]) >= new_capacity + 0.01) # y cuts added from previous iterations
+                            cutscore[cutindex] = 0
+                            reused += 1
+                if reused: print("reused",reused)
+                else:
+                    new_solution, cover_objective, runtime = bip_solve_cover(weights=costs,costs=incumbent_weights,rhs=target_objective+1)
+                    y_constraints[len(cuts)] = m.addConstr(gp.quicksum(new_weights[index] for index in new_solution) >= new_capacity + 0.1) # Since any feasible solution has cTy >= v+1
+                    cuts.append(new_solution)
+                    cutscore.append(0)
+                    print("New y-cut found at v =",target_objective)
             except:
-                return None,None, GRB.INFINITY, m.Runtime, cuts
+                return None,None, GRB.INFINITY, m.Runtime, cuts, cutscore
         if counter % 10 == 0: 
             print(counter,"y generation iterations reached")
             break
     m.optimize()
 
     if m.status == GRB.OPTIMAL:
-        return [new_weights[index].x for index in indices],new_capacity.x, m.getObjective().getValue(), m.Runtime, cuts
+        for cutindex in range(len(cuts)):
+            if "renew_cuts" not in parameters or cutscore[cutindex] < 5:
+                if y_constraints[cutindex].Slack < 1e-6:
+                    cutscore[cutindex] += 1
+                else:
+                    cutscore[cutindex] = 0
+
+        return [new_weights[index].x for index in indices],new_capacity.x, m.getObjective().getValue(), m.Runtime, cuts, cutscore
     else:
-        return None,None, GRB.INFINITY, m.Runtime, cuts
+        return None,None, GRB.INFINITY, m.Runtime, cuts, cutscore
 
 def counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05):
     """Currently only allows for 1-norm. TODO Add other norms

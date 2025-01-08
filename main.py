@@ -15,7 +15,7 @@ def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str
 
         # preprocessing
         solution,c_opt,runtime = bip_solve_knapsack(weights,costs,capacity)
-        c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,max_deviation=0.05)
+        c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,max_deviation=0.99)
 
         # variables
         incumbent_weights,incumbent_capacity,incumbent_objective = None,None,GRB.INFINITY
