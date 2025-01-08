@@ -67,7 +67,6 @@ def isSubsetSum(arr, sum):
             else:
                 curr[j] = prev[j] or prev[j - arr[i - 1]]
         prev = curr.copy() 
-    print("Time taken for subset sum check:",time()-start,prev[sum])
     return prev[sum]
 
 def is_feasible_val(val,costs,enforced_elements,disallowed_elements,lp=True):
