@@ -1,5 +1,5 @@
 from IO import kplib_reader,simple_CF_plot,list_to_json
-from solver import find_bounds_for_c,solve_counterfactual_subproblem,bip_solve_knapsack, is_cf,counterfactual_lb
+from solver import find_bounds_for_c,solve_counterfactual_subproblem,bip_solve_knapsack, is_cf,counterfactual_lb,is_feasible_val
 from sys import argv
 from random import seed,sample
 from statistics import mean
@@ -43,14 +43,16 @@ def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str
                 lb = lb_new 
                 #print("Incumbent:",round(incumbent_objective,1),"New LB:",round(lb_new,1),"Cuts",len(cuts),active_cuts)
             if new_objective < incumbent_objective:
-                #print("New incumbent:",round(new_objective,1), "LB:",round(lb,1),"Cuts",len(cuts),active_cuts)
+                print(current_obj_candidate,"New incumbent:",round(new_objective,1), "LB:",round(lb,1),"Cuts",len(cuts),active_cuts)
                 incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
+            else: 
+                print(current_obj_candidate,"New solution:",round(new_objective,1), "LB:",round(lb,1),"Cuts",len(cuts),active_cuts)
             objective_candidates.append(current_obj_candidate)
             objectives.append(new_objective)
         
             # Check termination criterium
             if incumbent_objective <= lb + 0.01: 
-                #print("Cut off due to LB")
+                print("Cut off due to LB")
                 list_to_json(objective_candidates,"candidate_vals"+name)
                 list_to_json(objectives,"objectives"+name)                
                 break
