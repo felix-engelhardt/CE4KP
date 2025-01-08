@@ -7,6 +7,7 @@ from gurobipy import GRB
 from time import time
 
 def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str,parameters=[],max_deviation=0.05):
+    sieve = 100 # every 100th candidate value is checked in the first run to find a strong UB 
 
     if is_cf(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements):
         print("Solution is already CF.")
@@ -31,8 +32,10 @@ def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str
                 if not is_feasible_val(current_obj_candidate,costs,enforced_elements,disallowed_elements): 
                     continue
 
+            if current_obj_candidate % sieve != 0: continue
+
             # Solve CF problem
-            new_weights,new_capacity,new_objective,runtime,cuts,cutscore = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,cuts,enforced_elements=enforced_elements,parameters=parameters)
+            new_weights,new_capacity,new_objective,runtime,cuts,cutscore = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,parameters=parameters)
             if new_objective == GRB.INFINITY: continue
             
             # Solve LB problem based on CF cuts
@@ -48,6 +51,38 @@ def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str
                 incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
             else: 
                 print(current_obj_candidate,"New solution:",round(new_objective,1), "LB:",round(lb,1),"Cuts",len(cuts),active_cuts)
+            objective_candidates.append(current_obj_candidate)
+            objectives.append(new_objective)
+        
+            # Check termination criterium
+            if incumbent_objective <= lb + 0.01: 
+                print("Cut off due to LB")
+                list_to_json(objective_candidates,"candidate_vals"+name)
+                list_to_json(objectives,"objectives"+name)                
+                break
+        
+        for current_obj_candidate in range(c_max,c_min-1,-1): 
+            if "check_feasible" in parameters:  
+                if not is_feasible_val(current_obj_candidate,costs,enforced_elements,disallowed_elements): 
+                    continue
+
+            if current_obj_candidate % sieve == 0: continue
+
+            # Solve CF problem
+            new_weights,new_capacity,new_objective,runtime,cuts,cutscore = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,parameters=parameters)
+            if new_objective == GRB.INFINITY: continue
+            
+            # Solve LB problem based on CF cuts
+            lb_new,lb_runtime = counterfactual_lb(weights,capacity,cuts=[],max_deviation=max_deviation)
+
+            # Track optimality status
+            active_cuts = "("+str(len([cutindex for cutindex in range(len(cutscore)) if cutscore[cutindex] < 5]))+" active)"
+            if lb_new > lb: 
+                lb = lb_new 
+                #print("Incumbent:",round(incumbent_objective,1),"New LB:",round(lb_new,1),"Cuts",len(cuts),active_cuts)
+            if new_objective < incumbent_objective:
+                print(current_obj_candidate,"New incumbent:",round(new_objective,1), "LB:",round(lb,1),"Cuts",len(cuts),active_cuts)
+                incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
             objective_candidates.append(current_obj_candidate)
             objectives.append(new_objective)
         
