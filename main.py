@@ -6,7 +6,7 @@ from statistics import mean
 from gurobipy import GRB
 from time import time
 
-def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str,parameters=[]):
+def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str,parameters=[],max_deviation=0.05):
 
     if is_cf(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements):
         print("Solution is already CF.")
@@ -15,7 +15,7 @@ def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str
 
         # preprocessing
         solution,c_opt,runtime = bip_solve_knapsack(weights,costs,capacity)
-        c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,max_deviation=0.99)
+        c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,max_deviation=max_deviation)
 
         # variables
         incumbent_weights,incumbent_capacity,incumbent_objective = None,None,GRB.INFINITY
@@ -27,15 +27,16 @@ def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str
         start = time()
         print("Range of objective:",c_min,c_max,"compared to",int(c_opt),"for the original problem.")
         for current_obj_candidate in range(c_max,c_min-1,-1): 
-            if not is_feasible_val(current_obj_candidate,costs,enforced_elements,disallowed_elements): 
-                continue
+            if "check_feasible" in parameters:  
+                if not is_feasible_val(current_obj_candidate,costs,enforced_elements,disallowed_elements): 
+                    continue
 
             # Solve CF problem
             new_weights,new_capacity,new_objective,runtime,cuts,cutscore = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,cuts,enforced_elements=enforced_elements,parameters=parameters)
             if new_objective == GRB.INFINITY: continue
             
             # Solve LB problem based on CF cuts
-            lb_new,lb_runtime = counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05)
+            lb_new,lb_runtime = counterfactual_lb(weights,capacity,cuts=[],max_deviation=max_deviation)
 
             # Track optimality status
             active_cuts = "("+str(len([cutindex for cutindex in range(len(cutscore)) if cutscore[cutindex] < 5]))+" active)"
