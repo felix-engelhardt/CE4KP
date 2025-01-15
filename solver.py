@@ -28,13 +28,16 @@ def bip_solve_cover(weights,costs,rhs):
     m.addConstr(gp.quicksum(weights[index]*x[index] for index in indices) >= rhs)  
     m.update()
     m.optimize()
-    return [index for index in indices if x[index].x>0.9], m.getObjective().getValue(), m.Runtime
+    if m.status == GRB.OPTIMAL:
+        return [index for index in indices if x[index].x>0.9], m.getObjective().getValue(), m.Runtime
+    else:
+        return False,False,False
 
-def is_cf(weights,costs,capacity,enforced_elements=[],disallowed_elements=[]):
-    dummy,objective,dummy = bip_solve_knapsack(weights,costs,capacity)
-    try: dummy,favoured_domain_objective,dummy = bip_solve_knapsack(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
-    except: return False
-    if abs(objective-favoured_domain_objective) < 0.01: return True
+def is_cf(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],objective=False):
+    if not objective:
+        dummy,objective,dummy = bip_solve_knapsack(weights,costs,capacity)
+    dummy,favoured_domain_objective,dummy = bip_solve_knapsack(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
+    if abs(objective-favoured_domain_objective) < 0.01 and favoured_domain_objective: return True
     else: return False
 
 def find_bounds_for_c(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):

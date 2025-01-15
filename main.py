@@ -5,17 +5,18 @@ from random import seed,sample
 from statistics import mean
 from gurobipy import GRB
 from time import time
+from math import floor  
 
 def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str,parameters=[],max_deviation=0.05):
     sieve = 100 # every 100th candidate value is checked in the first run to find a strong UB 
+    solution,c_opt,runtime = bip_solve_knapsack(weights,costs,capacity)
 
-    if is_cf(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements):
+    if is_cf(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,objective=c_opt):
         print("Solution is already CF.")
     else:
         print("Starting to construct CF.")
 
         # preprocessing
-        solution,c_opt,runtime = bip_solve_knapsack(weights,costs,capacity)
         c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,max_deviation=max_deviation)
 
         # variables
@@ -103,6 +104,18 @@ def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str
             print("Total time taken",time()-start,"Total cuts taken",len(cuts))
             list_to_json(objective_candidates,"candidate_vals"+name)
             list_to_json(objectives,"objectives"+name)  
+
+def run_rhs_cf(weights,costs,capacity,enforced_elements,disallowed_elements,max_deviation=0.05):
+    """Iterates over possible RHS values to find a CF solution starting from the middle, i.e., capacity outwards."""
+    candidate_rhs = [capacity]
+    for index in range(floor(max_deviation*capacity)+1): # Note that the sequnce is chosen to start from the middle, i.e, capacity
+        candidate_rhs.append(capacity+index)
+        candidate_rhs.append(capacity-index)
+    for candidate_capacity in candidate_rhs:
+        if is_cf(weights,costs,candidate_capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements):
+            print("CF found with value",abs(candidate_capacity-capacity))
+            return candidate_capacity
+    return False
 
 if __name__ == "__main__":
     # Example execution: python3 main.py 'strongly_correlated' 50 1000 0
