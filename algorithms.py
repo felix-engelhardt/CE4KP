@@ -102,14 +102,17 @@ def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str
             list_to_json(objective_candidates,"candidate_vals"+name)
             list_to_json(objectives,"objectives"+name)  
 
-def run_rhs_cf(weights,costs,capacity,enforced_elements,disallowed_elements,max_deviation=0.05):
-    """Iterates over possible RHS values to find a CF solution starting from the middle, i.e., capacity outwards."""
+def run_rhs_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,epsilon=0.001):
+    """Iterates over possible RHS values to find a CF solution starting from the middle."""
     candidate_rhs = [capacity]
-    for index in range(floor(max_deviation*capacity)+1): # Note that the sequnce is chosen to start from the middle, i.e, capacity
-        candidate_rhs.append(capacity+index)
-        candidate_rhs.append(capacity-index)
+    b_max = sum(weights[item] for item in range(len(weights)) if item not in disallowed_elements)
+    b_min = sum(weights[item] for item in enforced_elements)
+    for index in range(1,floor(max_deviation*capacity)+1): # Note that the sequnce is chosen to start from the middle, i.e, the value of capacity
+        if capacity+index <= b_max: candidate_rhs.append(capacity+index)
+        if capacity+index >= b_min: candidate_rhs.append(capacity-index)
     for candidate_capacity in candidate_rhs:
-        if is_cf(weights,costs,candidate_capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements):
-            print("CF found with value",abs(candidate_capacity-capacity))
-            return candidate_capacity
+        if is_cf(weights,costs,candidate_capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,epsilon=epsilon):
+            if strong: print("Strong CF found with value",abs(candidate_capacity-capacity))
+            else: print("CF found with value",abs(candidate_capacity-capacity))
+            return candidate_capacity # Since we iterate over b candidate values in strictly non-decreasing order of objective, the first CF is always optimal
     return False
