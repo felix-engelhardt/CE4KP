@@ -7,73 +7,99 @@ from math import floor
 def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],parameters=[],max_deviation=0.05,epsilon=0.001):
     sieve = 100 # every 100th candidate value is checked in the first run to find a strong UB 
     solution,c_opt,runtime = bip_solve_knapsack(weights,costs,capacity)
+    log = {} # This will be used to log everything
 
     if is_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,objective=c_opt):
-        print("Solution is already CF.")
+        log['solution'] = "Solution was already CF."
     else:
         # preprocessing
         c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,max_deviation=max_deviation)
+        log['c_min'] = c_min
+        log['c_max'] = c_max
+        log['n_subproblems'] = c_max-c_min
 
         # variables
         incumbent_weights,incumbent_capacity,incumbent_objective = None,None,GRB.INFINITY
         objective_candidates,objectives = [],[]
         lb = 0
+        lb_time = 0
         cuts = [] # format: [[indices to include in cut],[...]]
         cutscore = [] # format: [number of times this cut has not been tight, ...]
+        iterationcounter = 0
+        incumbents,lbs = {},{}
+        time_per_iteration = {}
 
-        start = time()
-        print("Range of objective:",c_min,c_max,"compared to",int(c_opt),"for the original problem.")
+        # This is the "sieve" iteration where we only skim across every 100th solution values to find a good UB early on
         for current_obj_candidate in range(c_max,c_min-1,-1): 
-            if current_obj_candidate % sieve != 0: continue
+            if current_obj_candidate % sieve != 0 or current_obj_candidate == c_opt: continue
+            iterationcounter += 1
+            start = time()
 
             # Solve CF problem
-            new_weights,new_capacity,new_objective,runtime,cuts,cutscore = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,strong,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,parameters=parameters)
-            if new_objective == GRB.INFINITY: continue
-            
-            # Solve LB problem based on CF cuts
-            lb_new,lb_runtime = counterfactual_lb(weights,capacity,cuts=[],max_deviation=max_deviation)
+            new_weights,new_capacity,new_objective,runtime,cuts,cutscore = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,strong,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,parameters=parameters)
+            if new_objective == GRB.INFINITY: continue   
 
             # Track optimality status
-            active_cuts = "("+str(len([cutindex for cutindex in range(len(cutscore)) if cutscore[cutindex] < 5]))+" active)"
-            if lb_new > lb: 
-                lb = lb_new 
             if new_objective < incumbent_objective:
-                print(current_obj_candidate,"New incumbent:",round(new_objective,1), "LB:",round(lb,1),"Cuts",len(cuts),active_cuts)
-                incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
-            else: 
-                print(current_obj_candidate,"New solution:",round(new_objective,1), "LB:",round(lb,1),"Cuts",len(cuts),active_cuts)
-            objective_candidates.append(current_obj_candidate)
-            objectives.append(new_objective)
-        
-            # Check termination criterium
-            if incumbent_objective <= lb + 0.01: 
-                print("Cut off due to LB")          
-                break
-        
-        for current_obj_candidate in range(c_max,c_min-1,-1): 
-
-            if current_obj_candidate % sieve == 0: continue
-
-            # Solve CF problem
-            new_weights,new_capacity,new_objective,runtime,cuts,cutscore = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,parameters=parameters)
-            if new_objective == GRB.INFINITY: continue
-            
-            # Solve LB problem based on CF cuts
-            lb_new,lb_runtime = counterfactual_lb(weights,capacity,cuts=[],max_deviation=max_deviation)
-
-            # Track optimality status
-            active_cuts = "("+str(len([cutindex for cutindex in range(len(cutscore)) if cutscore[cutindex] < 5]))+" active)"
-            if lb_new > lb: 
-                lb = lb_new 
-            if new_objective < incumbent_objective:
-                print(current_obj_candidate,"New incumbent:",round(new_objective,1), "LB:",round(lb,1),"Cuts",len(cuts),active_cuts)
+                incumbents[current_obj_candidate] = new_objective
                 incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
             objective_candidates.append(current_obj_candidate)
             objectives.append(new_objective)
+
+            time_per_iteration[current_obj_candidate] = time() -start
         
             # Check termination criterium
-            if incumbent_objective <= lb + 0.01: 
+            if incumbent_objective <= epsilon: 
                 break
+        log['UB after sieve'] = incumbent_objective # Note we do not compute a LB here
+        
+        # This is the main iteration
+        for current_obj_candidate in range(c_max,c_min-1,-1): 
+            if current_obj_candidate % sieve == 0 or current_obj_candidate == c_opt: continue
+            iterationcounter += 1
+            start = time()
+            if current_obj_candidate % 20 == 0: print(int((1-(current_obj_candidate-c_min)/(c_max-c_min))*100)/100)
+
+            # Solve CF problem
+            new_weights,new_capacity,new_objective,runtime,cuts,cutscore = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,parameters=parameters)
+            if new_objective == GRB.INFINITY: continue
+            
+            # Solve LB problem based on CF cuts
+            lb_start = time()
+            lb_new,lb_runtime = counterfactual_lb(weights,capacity,cuts=cuts,max_deviation=max_deviation)
+
+            # Track optimality status
+            if lb_new > lb: 
+                lb = lb_new 
+                lbs[current_obj_candidate] = lb
+            if new_objective < incumbent_objective: 
+                incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
+                incumbents[current_obj_candidate] = new_objective
+
+            # Track time
+            time_per_iteration[current_obj_candidate] = time() -start
+        
+            # Check termination criterium
+            if incumbent_objective <= lb + epsilon: 
+                break
+    
+    # Log all potentially important information
+    if incumbent_objective != GRB.INFINITY: log['solved'] = True
+    else: log['solved'] = False
+    log['Final_UB'] = incumbent_objective
+    log['Final_LB'] = lb
+    log['cutscore'] = cutscore
+    log['total_iterations'] = iterationcounter
+    log['final_solution_weights'] = incumbent_weights
+    log['final_solution_capacity'] = incumbent_capacity
+    log['incumbents'] = incumbents
+    log['lbs'] = lbs
+    log['cutscore'] = cutscore
+    log['cuts'] = cuts
+    log['total_time_for_LBs'] = lb_time
+    log['time_per_iteration_in_s'] = time_per_iteration
+
+    return log
         
 
 def run_rhs_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,epsilon=0.001):
