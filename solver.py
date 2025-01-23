@@ -184,7 +184,7 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts
     else:
         return None,None, GRB.INFINITY, m.Runtime, cuts, cutscore
 
-def counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05):
+def counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05,epsilon=0.001):
     """Currently only allows for 1-norm. TODO Add other norms
     max_deviation = maximum relative change to a,b in %, i.e. 0.05 -> 5%
     """
@@ -204,7 +204,7 @@ def counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05):
     m.addConstrs(delta_a[index] >= weights[index] - new_weights[index] for index in indices)
     m.addConstr(delta_b >= new_capacity - capacity)
     m.addConstr(delta_b >= capacity - new_capacity)
-    m.addConstrs(gp.quicksum(new_weights[index] for index in cut[0]) >= cut[1] + 0.01 for cut in cuts) # y cuts added from previous iterations
+    m.addConstrs(gp.quicksum(new_weights[index] for index in cut[0]) >= new_capacity + epsilon for cut in cuts) # y cuts added from previous iterations
     m.update()
 
     m.setObjective(gp.quicksum(delta_a[index] for index in indices)+delta_b,GRB.MINIMIZE)
