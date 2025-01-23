@@ -2,7 +2,8 @@ from IO import kplib_reader
 from sys import argv
 from random import seed,sample
 from time import time
-from algorithms import run_cf,run_rhs_cf
+from algorithms import run_cf,run_rhs_cf,run_relative_cf
+from statistics import mean
 
 if __name__ == "__main__":
     # Example execution: python3 main.py 'strongly_correlated' 50 1000 0
@@ -16,6 +17,7 @@ if __name__ == "__main__":
     for instance_index in range(testsetsize):
         
         print("\nStarting with instance",instance_index)
+        
         # Read in data
         weights, costs, capacity = kplib_reader(argv[1], int(argv[2]), int(argv[3]),instance_index)
 
