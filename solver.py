@@ -1,20 +1,24 @@
 from gurobipy import GRB
 import gurobipy as gp
 
-def bip_solve_knapsack(weights,costs,capacity,enforced_elements=[],disallowed_elements=[]):
-    """Simple BIP for a Knapsack instance."""
+def bip_solve_knapsack(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],constrained_set=[],deviate_from_solution=[],epsilon=0.001):
+    """Simple BIP for a Knapsack instance. Can solve Knapsack problems with variable fixations or constrained sets.
+    deviate_from_solution enforced at least one variable to differ from a given solution."""
     indices = list(range(len(weights)))
-    m = gp.Model("Knapsack")
+    m = gp.Model("Knapsack Subproblem")
     m.ModelSense = GRB.MAXIMIZE
     m.Params.OutputFlag = 0
     x = m.addVars(indices,vtype=GRB.BINARY,obj=costs)
-    m.addConstr(gp.quicksum(weights[index]*x[index] for index in indices) <= capacity)  
-    m.addConstrs(x[index] == 1 for index in enforced_elements)
+    m.addConstr(gp.quicksum(weights[index]*x[index] for index in indices) <= capacity)  # This is the actual Knapsack constraint
+    m.addConstrs(x[index] == 1 for index in enforced_elements) # These and the following two constraints model favoured solution spaces
     m.addConstrs(x[index] == 0 for index in disallowed_elements)
+    for item in constrained_set: m.addConstr(gp.quicksum(x[index] for index in item["variables"]) <= item['rhs'])
+    if deviate_from_solution != []: # This ensures that not all variables have the same assignment as in a given solution
+        m.addConstr(gp.quicksum((1-x[index]) for index in deviate_from_solution) + gp.quicksum(x[index] for index in range(len(weights)) if index not in deviate_from_solution) >= 1)
     m.update()
     m.optimize()
     if m.status == GRB.OPTIMAL:
-        return [index for index in indices if x[index].x>0.9], m.getObjective().getValue(), m.Runtime
+        return [index for index in indices if x[index].x > 1-epsilon], m.getObjective().getValue(), m.Runtime
     else:
         return False
 
@@ -33,11 +37,20 @@ def bip_solve_cover(weights,costs,rhs):
     else:
         return False,False,False
 
-def is_cf(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],objective=False):
+def is_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],enforced_set=[],epsilon=0.001,objective=False) -> bool:
+    """Validates whether an instance is a CF by comparing the objective of the nominal problem with the objective of the problem constrained to the favoured solution space."""
     if not objective:
         dummy,objective,dummy = bip_solve_knapsack(weights,costs,capacity)
-    dummy,favoured_domain_objective,dummy = bip_solve_knapsack(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
-    if abs(objective-favoured_domain_objective) < 0.01 and favoured_domain_objective: return True
+    solution,favoured_domain_objective,dummy = bip_solve_knapsack(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,deviate_from_solution=[],epsilon=epsilon)
+    if abs(objective-favoured_domain_objective) < epsilon and favoured_domain_objective: 
+        if not strong:
+            return True # For weak CFs we are done
+        else: # For strong CFs, ensure the solution is unique
+            dummy,alternative_objective,dummy = bip_solve_knapsack(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,deviate_from_solution=solution,epsilon=epsilon)
+            if abs(alternative_objective-favoured_domain_objective) < epsilon:
+                return False
+            else:    
+                return True
     else: return False
 
 def find_bounds_for_c(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
