@@ -34,7 +34,8 @@ if __name__ == "__main__":
 
         timer = time()
         name = '_'+str(argv[1])+'_'+str(argv[2])+'_'+str(argv[3])+'_'+str(argv[4])
-        #run_relative_cf(weights,costs,capacity,enforced_elements,disallowed_elements,max_deviation=0.05)
+        run_relative_cf(weights,costs,capacity,enforced_elements,disallowed_elements,max_deviation=0.05,max_objective_decrease=0.05)
+        continue
         candidate_capacity =run_rhs_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,max_deviation=0.05,epsilon=epsilon)
         #run_cf(weights,costs,capacity,enforced_elements=[],disallowed_elements=[9],name='jk_instance' ,parameters=["renew_cuts"])
         if candidate_capacity:
