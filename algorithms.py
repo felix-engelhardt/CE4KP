@@ -5,11 +5,11 @@ from gurobipy import GRB
 from time import time
 from math import floor  
 
-def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str,parameters=[],max_deviation=0.05):
+def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],parameters=[],max_deviation=0.05,epsilon=0.001):
     sieve = 100 # every 100th candidate value is checked in the first run to find a strong UB 
     solution,c_opt,runtime = bip_solve_knapsack(weights,costs,capacity)
 
-    if is_cf(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,objective=c_opt):
+    if is_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,objective=c_opt):
         print("Solution is already CF.")
     else:
         # preprocessing
@@ -25,10 +25,6 @@ def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str
         start = time()
         print("Range of objective:",c_min,c_max,"compared to",int(c_opt),"for the original problem.")
         for current_obj_candidate in range(c_max,c_min-1,-1): 
-            if "check_feasible" in parameters:  
-                if not is_feasible_val(current_obj_candidate,costs,enforced_elements,disallowed_elements): 
-                    continue
-
             if current_obj_candidate % sieve != 0: continue
 
             # Solve CF problem

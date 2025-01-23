@@ -17,10 +17,9 @@ if __name__ == "__main__":
     seed(0)
     testsetsize = 1
     epsilon = 0.0001
-    strong = False
+    strong = True
 
     for instance_index in range(testsetsize):
-        
         print("\nStarting with instance",instance_index)
         
         # This captures all relevant data

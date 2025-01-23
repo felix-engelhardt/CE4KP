@@ -37,7 +37,7 @@ def bip_solve_cover(weights,costs,rhs):
     else:
         return False,False,False
 
-def is_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],enforced_set=[],epsilon=0.001,objective=False) -> bool:
+def is_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],epsilon=0.001,objective=False) -> bool:
     """Validates whether an instance is a CF by comparing the objective of the nominal problem with the objective of the problem constrained to the favoured solution space."""
     if not objective:
         dummy,objective,dummy = bip_solve_knapsack(weights,costs,capacity)
@@ -65,42 +65,6 @@ def find_bounds_for_c(weights,costs,capacity,enforced_elements=[],disallowed_ele
             modified_weights[index] *= (1+max_deviation)
     dummy, c_min,dummy = bip_solve_knapsack(modified_weights,costs,capacity*(1-max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
     return int(c_min),int(c_max)
-
-def isSubsetSum(arr, sum):
-    # Taken from https://www.geeksforgeeks.org/subset-sum-problem-dp-25/ 
-    n = len(arr)
-    prev = [False] * (sum + 1)
-    curr = [False] * (sum + 1)
-
-    # Base case: 0 can always be achieved
-    prev[0] = True
-
-    # Fill the dp table in a bottom-up manner
-    for i in range(1, n + 1):
-        for j in range(sum + 1):
-            if j < arr[i - 1]:
-                curr[j] = prev[j]
-            else:
-                curr[j] = prev[j] or prev[j - arr[i - 1]]
-        prev = curr.copy() 
-    return prev[sum]
-
-def is_feasible_val(val,costs,enforced_elements,disallowed_elements,lp=True):
-    """Check if a given value is feasible given the constraints."""
-    if lp:
-        m = gp.Model("Feasibility Check")
-        m.Params.OutputFlag = 0
-        indices = [key for key in range(len(costs)) if (key not in disallowed_elements) and (key not in enforced_elements)]
-        x = m.addVars(indices,vtype=GRB.BINARY)
-        m.addConstr(gp.quicksum(costs[index]*x[index] for index in indices) + gp.quicksum(costs[index] for index in enforced_elements) == val)
-        m.update()
-        m.optimize()
-        if m.status == GRB.OPTIMAL: return True
-        else: return False
-    else:
-        effective_costs = [int(costs[index]) for index in range(len(costs)) if (index not in disallowed_elements) and (index not in enforced_elements)]
-        effective_sum = int(val - sum([costs[index] for index in enforced_elements]))
-        return isSubsetSum(effective_costs,effective_sum)
 
 def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts=[],cutscore=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],max_deviation=0.05,parameters=[]):
     """Currently only allows for 1-norm. TODO Add other norms
