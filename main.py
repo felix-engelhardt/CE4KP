@@ -6,7 +6,12 @@ from algorithms import run_cf,run_rhs_cf,run_relative_cf
 from statistics import mean
 
 if __name__ == "__main__":
-    # Example execution: python3 main.py 'strongly_correlated' 50 1000 0
+    # Example execution: python3 main.py 'strongly_correlated' 50 1000 0 'relative'
+    # Instance Types: "strongly_correlated" and "uncorrelated"
+    # Solver Types: 
+    # * 'default' (weak/strong CF for A,b mutable), 
+    # * 'rhs' (weak/strong CF for only b mutable) 
+    # * 'relative' (relative CF for A,b mutable)
 
     # parameters
     seed(0)
@@ -18,34 +23,35 @@ if __name__ == "__main__":
         
         print("\nStarting with instance",instance_index)
         
+        # This captures all relevant data
+        tracked_data = {"input":argv}
+        
         # Read in data
         weights, costs, capacity = kplib_reader(argv[1], int(argv[2]), int(argv[3]),instance_index)
 
         # randomised fixing of elements
-        enforced_elements = []#sample(range(len(weights)),round(capacity/mean(weights)/5))
-        print("Enforcing to 1:",enforced_elements)
-
+        enforced_elements = sample(range(len(weights)),round(capacity/mean(weights)/10))
+        tracked_data['enforced_elements'] = enforced_elements
         remaining_to_sample = [index for index in range(len(weights)) if index not in enforced_elements]
-        disallowed_elements = sample(remaining_to_sample,1)
-        print("Enforcing to 0:",disallowed_elements)
-
-        constrained_set = [{'variables':sample(range(len(weights)),round(capacity/mean(weights)/5)),'rhs':1,'name':"Constrained_Set"}]
-        print("Constraint set",constrained_set)
+        disallowed_elements = sample(remaining_to_sample,round(capacity/mean(weights)/10))
+        tracked_data['disallowed_elements'] = disallowed_elements
+        constrained_set = [{'variables':sample(range(len(weights)),round(capacity/mean(weights)/10)),'rhs':1,'name':"Constrained_Set"}]
+        tracked_data['constrained_set'] = constrained_set
+        print(tracked_data)
 
         timer = time()
-        name = '_'+str(argv[1])+'_'+str(argv[2])+'_'+str(argv[3])+'_'+str(argv[4])
-        run_relative_cf(weights,costs,capacity,enforced_elements,disallowed_elements,max_deviation=0.05,max_objective_decrease=0.05)
-        continue
-        candidate_capacity =run_rhs_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,max_deviation=0.05,epsilon=epsilon)
-        #run_cf(weights,costs,capacity,enforced_elements=[],disallowed_elements=[9],name='jk_instance' ,parameters=["renew_cuts"])
-        if candidate_capacity:
-            print("CF found with value",abs(candidate_capacity-capacity),capacity,candidate_capacity)
+        if str(argv[5]) == 'default':
+            result = run_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,max_deviation=0.05,epsilon=epsilon)
+        elif str(argv[5]) == 'rhs':
+            result = run_rhs_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,max_deviation=0.05,epsilon=epsilon)
+        elif str(argv[5]) == 'relative':
+            result = run_relative_cf(weights,costs,capacity,enforced_elements,disallowed_elements,max_deviation=0.05,max_objective_decrease=0.05)
         else:
-            if strong:
-                print("No strong CF found.")
-            else:
-                print("No CF found")    
-        print("Runtime:",instance_index,time()-timer)
+            print("Enter valid solver type: default, rhs or relative")
+        tracked_data['result'] = result
+        tracked_data['total_runtime_in_s'] = time()-timer
+        name = str(instance_index)+'_'+str(argv[1])+'_'+str(argv[2])+'_'+str(argv[3])+'_'+str(argv[4])+'_'+str(argv[5])
+        print(tracked_data)
 
 
     """

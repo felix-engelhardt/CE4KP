@@ -12,8 +12,6 @@ def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str
     if is_cf(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,objective=c_opt):
         print("Solution is already CF.")
     else:
-        print("Starting to construct CF.")
-
         # preprocessing
         c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,max_deviation=max_deviation)
 
@@ -87,21 +85,8 @@ def run_cf(weights,costs,capacity,enforced_elements,disallowed_elements,name:str
         
             # Check termination criterium
             if incumbent_objective <= lb + 0.01: 
-                print("Cut off due to LB")
-                list_to_json(objective_candidates,"candidate_vals"+name)
-                list_to_json(objectives,"objectives"+name)                
                 break
         
-        if incumbent_objective != GRB.INFINITY:
-            print("Solved CF Problem. Optimal solution: a,b,objective,v / ",incumbent_weights,incumbent_capacity,incumbent_objective,current_obj_candidate)
-            print("Total time taken",time()-start, "Total cuts taken",len(cuts))
-            list_to_json(objective_candidates,"candidate_vals"+name)
-            list_to_json(objectives,"objectives"+name)  
-        else:
-            print("No CF exists.")
-            print("Total time taken",time()-start,"Total cuts taken",len(cuts))
-            list_to_json(objective_candidates,"candidate_vals"+name)
-            list_to_json(objectives,"objectives"+name)  
 
 def run_rhs_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,epsilon=0.001):
     """Iterates over possible RHS values to find a CF solution starting from the middle."""
@@ -113,8 +98,6 @@ def run_rhs_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowe
         if capacity+index >= b_min: candidate_rhs.append(capacity-index)
     for candidate_capacity in candidate_rhs:
         if is_cf(weights,costs,candidate_capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,epsilon=epsilon):
-            if strong: print("Strong CF found with value",abs(candidate_capacity-capacity))
-            else: print("CF found with value",abs(candidate_capacity-capacity))
             return candidate_capacity # Since we iterate over b candidate values in strictly non-decreasing order of objective, the first CF is always optimal
     return False
 
@@ -150,6 +133,6 @@ def run_relative_cf(weights,costs,capacity,enforced_elements=[],disallowed_eleme
     m.optimize()
     
     if m.status == GRB.OPTIMAL:
-        return [index for index in indices if x[index].x > 1-epsilon], m.getObjective().getValue(), m.Runtime
+        return ([index for index in indices if x[index].x > 1-epsilon], m.getObjective().getValue(), m.Runtime)
     else:
         return False
