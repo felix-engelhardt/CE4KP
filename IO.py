@@ -83,6 +83,7 @@ def simple_CF_plot(x,y):
     plt.legend()
     plt.show()
 
-def list_to_json(current_list:list,filename:str):
-    with open(filename+".json", "w") as file:
-        dump(current_list, file)
+def write_as_json(current_data,filename:str):
+    """ This is used to log results. """
+    with open(join('results', filename)+".json", "w") as file:
+        dump(current_data, file)

@@ -1,4 +1,4 @@
-from IO import kplib_reader
+from IO import kplib_reader,write_as_json
 from sys import argv
 from random import seed,sample
 from time import time
@@ -50,19 +50,4 @@ if __name__ == "__main__":
         tracked_data['result'] = result
         tracked_data['total_runtime_in_s'] = time()-timer
         name = str(instance_index)+'_'+str(argv[1])+'_'+str(argv[2])+'_'+str(argv[3])+'_'+str(argv[4])+'_'+str(argv[5])
-        print(tracked_data)
-
-
-    """
-    from numpy import empty
-    weights = empty(10)
-    costs = empty(10)
-    capacity = 1 
-
-    for index in range(len(weights)):
-        costs[index] = 2**index
-        weights[index] = 2**(9-index)
-
-    costs[-1] = 0.5
-
-    run_cf(weights,costs,capacity,enforced_elements=[],disallowed_elements=[9],name='jk_instance' ,parameters=["renew_cuts"])"""
+        write_as_json(tracked_data,name)

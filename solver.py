@@ -23,7 +23,7 @@ def bip_solve_knapsack(weights,costs,capacity,enforced_elements=[],disallowed_el
         return False
 
 def bip_solve_cover(weights,costs,rhs):
-    """Simple BIP for a Cover instance."""
+    """Simple BIP for a Cover instance. Exclusively used in the separation problem for general weak/stron CFs."""
     indices = list(range(len(weights)))
     m = gp.Model("Cover")
     m.ModelSense = GRB.MINIMIZE
@@ -66,8 +66,8 @@ def find_bounds_for_c(weights,costs,capacity,enforced_elements=[],disallowed_ele
     dummy, c_min,dummy = bip_solve_knapsack(modified_weights,costs,capacity*(1-max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
     return int(c_min),int(c_max)
 
-def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts=[],cutscore=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],max_deviation=0.05,parameters=[]):
-    """Currently only allows for 1-norm. TODO Add other norms
+def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,strong:bool,cuts=[],cutscore=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],max_deviation=0.05,parameters=[]):
+    """ Solves a CF subproblem for one fixed objective values.
     max_deviation = maximum relative change to a,b in %, i.e. 0.05 -> 5%
     """
     indices = list(range(len(weights)))
@@ -111,7 +111,7 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts
             return None,None, GRB.INFINITY, m.Runtime, cuts, cutscore
         incumbent_weights = [new_weights[index].x for index in indices]
 
-        if  is_cf(incumbent_weights,costs,new_capacity.x,enforced_elements=enforced_elements):
+        if  is_cf(incumbent_weights,costs,new_capacity.x,strong=strong,enforced_elements=enforced_elements):
             optimal = True
         else:
             try:
@@ -149,7 +149,7 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,cuts
         return None,None, GRB.INFINITY, m.Runtime, cuts, cutscore
 
 def counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05,epsilon=0.001):
-    """Currently only allows for 1-norm. TODO Add other norms
+    """ Determines a CF lower bound for the 1-norm
     max_deviation = maximum relative change to a,b in %, i.e. 0.05 -> 5%
     """
     indices = list(range(len(weights)))
