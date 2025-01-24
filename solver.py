@@ -45,13 +45,13 @@ def is_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_ele
     except: return False
     if abs(objective-favoured_domain_objective) < epsilon and favoured_domain_objective: 
         if not strong:
-            return True # For weak CFs we are done
+            return solution # For weak CFs we are done
         else: # For strong CFs, ensure the solution is unique
             dummy,alternative_objective,dummy = bip_solve_knapsack(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,deviate_from_solution=solution,epsilon=epsilon)
             if abs(alternative_objective-favoured_domain_objective) < epsilon:
                 return False
             else:    
-                return True
+                return solution
     else: return False
 
 def find_bounds_for_c(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):

@@ -7,7 +7,7 @@ from math import floor
 def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],parameters=[],max_deviation=0.05,epsilon=0.001):
     sieve = 100 # every 100th candidate value is checked in the first run to find a strong UB 
     solution,c_opt,runtime = bip_solve_knapsack(weights,costs,capacity)
-    log = {} # This will be used to log everything
+    log = {} # This is used to log everything
 
     if is_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,objective=c_opt):
         log['solution'] = "Solution was already CF."
@@ -105,16 +105,29 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
 
 def run_rhs_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,epsilon=0.001):
     """Iterates over possible RHS values to find a CF solution starting from the middle."""
+    log = {} # This is used to log everything
     candidate_rhs = [capacity]
     b_max = sum(weights[item] for item in range(len(weights)) if item not in disallowed_elements)
     b_min = sum(weights[item] for item in enforced_elements)
     for index in range(1,floor(max_deviation*capacity)+1): # Note that the sequnce is chosen to start from the middle, i.e, the value of capacity
         if capacity+index <= b_max: candidate_rhs.append(capacity+index)
         if capacity+index >= b_min: candidate_rhs.append(capacity-index)
+    iterationcounter = 0
+    time_per_iteration = {}
     for candidate_capacity in candidate_rhs:
-        if is_cf(weights,costs,candidate_capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,epsilon=epsilon):
-            return candidate_capacity # Since we iterate over b candidate values in strictly non-decreasing order of objective, the first CF is always optimal
-    return False
+        iterationcounter += 1
+        start = time()
+        solution = is_cf(weights,costs,candidate_capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,epsilon=epsilon)
+        if solution:
+            log['solution'] = solution
+            log['Final_UB'] = abs(candidate_capacity-capacity)
+            log['total_iterations'] = iterationcounter
+            log['final_solution_capacity'] = candidate_capacity
+            time_per_iteration[candidate_capacity] = time()-start
+            log['time_per_iteration_in_s'] = time_per_iteration
+            return candidate_capacity,log # Since we iterate over b candidate values in strictly non-decreasing order of objective, the first CF is always optimal
+        time_per_iteration[candidate_capacity] = time()-start
+    return log
 
 def run_relative_cf(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,max_objective_decrease=0.05,epsilon=0.001):
     """ Calculates a relative CF via solving the corresponding Bilinear Mixed-Binary Program. 
