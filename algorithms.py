@@ -67,6 +67,7 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
             # Solve LB problem based on CF cuts
             lb_start = time()
             lb_new,lb_runtime = counterfactual_lb(weights,capacity,cuts=cuts,max_deviation=max_deviation)
+            lb_time += lb_start - time()
 
             # Track optimality status
             if lb_new > lb: 

@@ -109,7 +109,6 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,stro
         counter += 1
         m.optimize()
         if m.Status == GRB.INFEASIBLE: 
-            m.write("error.lp")
             return None,None, GRB.INFINITY, m.Runtime, cuts, cutscore
         incumbent_weights = [new_weights[index].x for index in indices]
 
