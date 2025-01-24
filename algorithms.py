@@ -102,7 +102,6 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
 
     return log
         
-
 def run_rhs_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,epsilon=0.001):
     """Iterates over possible RHS values to find a CF solution starting from the middle."""
     log = {} # This is used to log everything
@@ -125,8 +124,15 @@ def run_rhs_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowe
             log['final_solution_capacity'] = candidate_capacity
             time_per_iteration[candidate_capacity] = time()-start
             log['time_per_iteration_in_s'] = time_per_iteration
-            return candidate_capacity,log # Since we iterate over b candidate values in strictly non-decreasing order of objective, the first CF is always optimal
+            log['solved'] = True
+            return log # Since we iterate over b candidate values in strictly non-decreasing order of objective, the first CF is always optimal
         time_per_iteration[candidate_capacity] = time()-start
+    log['solution'] = None
+    log['Final_UB'] = None
+    log['total_iterations'] = iterationcounter
+    log['final_solution_capacity'] = None
+    log['time_per_iteration_in_s'] = time_per_iteration
+    log['solved'] = False
     return log
 
 def run_relative_cf(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,max_objective_decrease=0.05,epsilon=0.001):
