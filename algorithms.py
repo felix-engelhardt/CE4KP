@@ -138,6 +138,7 @@ def run_rhs_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowe
 def run_relative_cf(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,max_objective_decrease=0.05,epsilon=0.001):
     """ Calculates a relative CF via solving the corresponding Bilinear Mixed-Binary Program. 
         A value of .5 in max_decrese means that the CF solution is at most 50% worse, e.g., 50 instead of 100."""
+    log = {} # This is used to log everything
     
     if max_objective_decrease < -1: print("Warning. max_decrease < -1 immideately leads to infeasible relative CF.")
 
@@ -167,6 +168,14 @@ def run_relative_cf(weights,costs,capacity,enforced_elements=[],disallowed_eleme
     m.optimize()
     
     if m.status == GRB.OPTIMAL:
-        return ([index for index in indices if x[index].x > 1-epsilon], m.getObjective().getValue(), m.Runtime)
+        log['solution'] = [index for index in indices if x[index].x > 1-epsilon]
+        log['Final_UB'] = m.getObjective().getValue()
+        log['final_solution_weights'] = [a[index].x  for index in indices]
+        log['final_solution_capacity'] = b.x
+        return log
     else:
+        log['solution'] = None
+        log['Final_UB'] = None
+        log['final_solution_weights'] = None
+        log['final_solution_capacity'] = None
         return False
