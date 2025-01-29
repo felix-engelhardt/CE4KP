@@ -4,30 +4,37 @@ from gurobipy import GRB
 from time import time
 from math import floor  
 
-def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],parameters=[],max_deviation=0.05,epsilon=0.001):
+def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],parameters=[],max_deviation=0.05,epsilon=0.001,timelimit=60):#3600*2
+    """ Determines a counterfactual explenation for mutable in a,b."""
     sieve = 100 # every 100th candidate value is checked in the first run to find a strong UB 
     solution,c_opt,runtime = bip_solve_knapsack(weights,costs,capacity)
     log = {} # This is used to log everything
+    starttime = time() # Used to measure timelimit
+
+    # preprocessing
+    c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,max_deviation=max_deviation)
+    log['c_min'] = c_min
+    log['c_max'] = c_max
+    log['n_subproblems'] = c_max-c_min
+    incumbent_objective = GRB.INFINITY
+
+    lb = 0
+    lb_time = 0
+    cuts = [] # format: [[indices to include in cut],[...]]
+    cutscore = [] # format: [number of times this cut has not been tight, ...]
+    iterationcounter = 0
+    incumbents,lbs = {},{}
+    time_per_iteration = {}
+    objective_candidates,objectives = [],[]
 
     if is_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,objective=c_opt):
         log['solution'] = "Solution was already CF."
+        incumbent_objective = 0
+        incumbent_weights = list(weights)
+        incumbent_capacity = capacity
     else:
-        # preprocessing
-        c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,max_deviation=max_deviation)
-        log['c_min'] = c_min
-        log['c_max'] = c_max
-        log['n_subproblems'] = c_max-c_min
-
         # variables
         incumbent_weights,incumbent_capacity,incumbent_objective = None,None,GRB.INFINITY
-        objective_candidates,objectives = [],[]
-        lb = 0
-        lb_time = 0
-        cuts = [] # format: [[indices to include in cut],[...]]
-        cutscore = [] # format: [number of times this cut has not been tight, ...]
-        iterationcounter = 0
-        incumbents,lbs = {},{}
-        time_per_iteration = {}
 
         # This is the "sieve" iteration where we only skim across every 100th solution values to find a good UB early on
         for current_obj_candidate in range(c_max,c_min-1,-1): 
@@ -80,20 +87,27 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
             # Track time
             time_per_iteration[current_obj_candidate] = time() -start
         
-            # Check termination criterium
+            # Check termination criteria
             if incumbent_objective <= lb + epsilon: 
+                break
+
+            if time() - starttime > timelimit:
+                print(int(len(iterationcounter)/(c_max-c_min)*100),r"% of values searched before timelimit.")
+                log['timelimit'] = True
                 break
     
     # Log all potentially important information
-    if incumbent_objective != GRB.INFINITY: log['solved'] = True
-    else: log['solved'] = False
+    if incumbent_objective != GRB.INFINITY and 'timelimit' not in log: log['solved'] = True
+    elif 'timelimit' in log: log['solved'] = False
+    else: log['solved'] = "infeasible"
     log['Final_UB'] = incumbent_objective
     log['Final_LB'] = lb
     log['cutscore'] = cutscore
     log['total_iterations'] = iterationcounter
-    log['final_solution_weights'] = incumbent_weights
-    log['final_solution_capacity'] = incumbent_capacity
-    log['incumbents'] = incumbents
+    if incumbent_weights != None:
+        log['final_solution_weights'] = list(incumbent_weights)
+        log['final_solution_capacity'] = incumbent_capacity
+        log['incumbents'] = incumbents
     log['lbs'] = lbs
     log['cutscore'] = cutscore
     log['cuts'] = cuts
@@ -178,4 +192,4 @@ def run_relative_cf(weights,costs,capacity,enforced_elements=[],disallowed_eleme
         log['Final_UB'] = None
         log['final_solution_weights'] = None
         log['final_solution_capacity'] = None
-        return False
+        return log
