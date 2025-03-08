@@ -59,20 +59,15 @@ def is_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_ele
                 return solution
     else: return False
 
-def find_bounds_for_c(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
+def find_bounds_for_c(weights,costs,b,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
+    # todo fix this, not correct any more
     """c_max is set to maximum objective value that can be attained through varying a,b within H, and having x in D 
        c_min is set to maximum objective value that can be attained when varying all weights in favour of our solution elements"""
-    dummy, c_max,dummy = bip_solve_knapsack(weights*(1-max_deviation),costs,capacity*(1+max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
-    modified_weights = weights.copy()
-    for index in range(len(weights)):
-        if index in enforced_elements:
-            modified_weights[index] *= (1-max_deviation)
-        else:
-            modified_weights[index] *= (1+max_deviation)
-    dummy, c_min,dummy = bip_solve_knapsack(modified_weights,costs,capacity*(1-max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
+    dummy, c_max,dummy = bip_solve_cover(weights*(1-max_deviation),costs,b*(1+max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
+    dummy, c_min,dummy = bip_solve_cover(weights*(1+max_deviation),costs,b*(1-max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
     return int(c_min),int(c_max)
 
-def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,strong:bool,cuts=[],cutscore=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,parameters=[]):
+def solve_counterfactual_subproblem(weights,costs,b,target_objective,strong:bool,cuts=[],cutscore=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,parameters=[],epsilon=0.001):
     """ Solves a CF subproblem for one fixed objective values.
     max_deviation = maximum relative change to a,b in %, i.e. 0.05 -> 5%
     """
@@ -84,26 +79,26 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,stro
     # Variables
     x = m.addVars(indices,vtype=GRB.BINARY)
     new_weights = m.addVars(indices,vtype=GRB.CONTINUOUS,lb=weights*(1-max_deviation),ub=weights*(1+max_deviation))
-    new_capacity = m.addVar(vtype=GRB.CONTINUOUS,lb=capacity*(1-max_deviation),ub=capacity*(1+max_deviation))
+    new_b = m.addVar(vtype=GRB.CONTINUOUS,lb=b*(1-max_deviation),ub=b*(1+max_deviation))
     delta_a = m.addVars(indices,vtype=GRB.CONTINUOUS) # Variables encoding norms
     delta_b = m.addVar(vtype=GRB.CONTINUOUS)
     
     # Constraints
     m.addConstr(gp.quicksum(costs[index]*x[index] for index in indices) == target_objective) # Optimality
-    m.addConstr(gp.quicksum(new_weights[index]*x[index] for index in indices) >= new_capacity) # Feasibility in new A,b
+    m.addConstr(gp.quicksum(new_weights[index]*x[index] for index in indices) >= new_b) # Feasibility in new A,b
     m.addConstrs(x[index] == 0 for index in disallowed_elements) # Enforced parameter domains
     m.addConstrs(x[index] == 1 for index in enforced_elements)
     for item in constrained_set: m.addConstr(gp.quicksum(x[index] for index in item["variables"]) <= item['rhs'])
     m.addConstrs(delta_a[index] >= new_weights[index] - weights[index] for index in indices) # Linking/Objective
     m.addConstrs(delta_a[index] >= weights[index] - new_weights[index] for index in indices)
-    m.addConstr(delta_b >= new_capacity - capacity)
-    m.addConstr(delta_b >= capacity - new_capacity)
+    m.addConstr(delta_b >= new_b - b)
+    m.addConstr(delta_b >= b - new_b)
     m.addConstr(gp.quicksum(delta_a[index] for index in indices)+delta_b <= best_known_objective) # Cutting off solution space
     y_constraints = {}
     original_y_range = range(len(cuts))
     for cutindex in original_y_range:
         if "renew_cuts" not in parameters or cutscore[cutindex] < 5:
-            y_constraints[cutindex] = m.addConstr(gp.quicksum(new_weights[index] for index in cuts[cutindex]) <= new_capacity - epsilon) # y cuts added from previous iterations
+            y_constraints[cutindex] = m.addConstr(gp.quicksum(new_weights[index] for index in cuts[cutindex]) <= new_b - epsilon) # y cuts added from previous iterations
 
     # Objective
     m.setObjective(gp.quicksum(delta_a[index] for index in indices)+delta_b,GRB.MINIMIZE)
@@ -117,20 +112,20 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,stro
             return None,None, GRB.INFINITY, m.Runtime, cuts, cutscore
         incumbent_weights = [new_weights[index].x for index in indices]
 
-        if  is_cf(incumbent_weights,costs,new_capacity.x,strong=strong,enforced_elements=enforced_elements):
+        if  is_cf(incumbent_weights,costs,new_b.x,strong=strong,enforced_elements=enforced_elements):
             optimal = True
         else:
             reused = 0
             for cutindex in original_y_range:
                 if "renew_cuts" in parameters and cutscore[cutindex] >= 5:
-                    if gp.quicksum(new_weights[index].x for index in cuts[cutindex]) <= new_capacity.x:
-                        y_constraints[cutindex] = m.addConstr(gp.quicksum(new_weights[index] for index in cuts[cutindex]) <= new_capacity - epsilon) # y cuts added from previous iterations
+                    if gp.quicksum(new_weights[index].x for index in cuts[cutindex]) <= new_b.x:
+                        y_constraints[cutindex] = m.addConstr(gp.quicksum(new_weights[index] for index in cuts[cutindex]) <= new_b - epsilon) # y cuts added from previous iterations
                         cutscore[cutindex] = 0
                         reused += 1
                 
             new_solution, cover_objective, runtime = bip_solve_knapsack(weights=costs,costs=incumbent_weights,b=target_objective-1)
-            if cover_objective > new_capacity.x:
-                y_constraints[len(cuts)] = m.addConstr(gp.quicksum(new_weights[index] for index in new_solution) <= new_capacity - epsilon) # Since any feasible solution has cTy >= v+1
+            if cover_objective > new_b.x:
+                y_constraints[len(cuts)] = m.addConstr(gp.quicksum(new_weights[index] for index in new_solution) <= new_b - epsilon) # Since any feasible solution has cTy >= v+1
                 cuts.append(new_solution)
                 cutscore.append(0)
             else:
@@ -146,7 +141,7 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,stro
                 else:
                     cutscore[cutindex] = 0
 
-        return [new_weights[index].x for index in indices],new_capacity.x, m.getObjective().getValue(), m.Runtime, cuts, cutscore
+        return [new_weights[index].x for index in indices],new_b.x, m.getObjective().getValue(), m.Runtime, cuts, cutscore
     else:
         return None,None, GRB.INFINITY, m.Runtime, cuts, cutscore
 
@@ -171,7 +166,7 @@ def counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05,epsilon=0.001)
     m.addConstr(delta_b >= new_capacity - capacity)
     m.addConstr(delta_b >= capacity - new_capacity)
     for cut in cuts:
-        m.addConstr(gp.quicksum(new_weights[index] for index in cut) >= new_capacity + epsilon) # y cuts added from previous iterations
+        m.addConstr(gp.quicksum(new_weights[index] for index in cut) <= new_capacity - epsilon) # y cuts added from previous iterations
     m.update()
 
     m.setObjective(gp.quicksum(delta_a[index] for index in indices)+delta_b,GRB.MINIMIZE)
