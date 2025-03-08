@@ -45,14 +45,14 @@ def bip_solve_cover(weights,costs,b,enforced_elements=[],disallowed_elements=[],
 def is_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],epsilon=0.001,objective=False) -> bool:
     """Validates whether an instance is a CF by comparing the objective of the nominal problem with the objective of the problem constrained to the favoured solution space."""
     if not objective:
-        dummy,objective,dummy = bip_solve_knapsack(weights,costs,capacity)
-    try: solution,favoured_domain_objective,dummy = bip_solve_knapsack(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,deviate_from_solution=[],epsilon=epsilon)
+        dummy,objective,dummy = bip_solve_cover(weights,costs,capacity)
+    try: solution,favoured_domain_objective,dummy = bip_solve_cover(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,deviate_from_solution=[],epsilon=epsilon)
     except: return False
     if abs(objective-favoured_domain_objective) < epsilon and favoured_domain_objective: 
         if not strong:
             return solution # For weak CFs we are done
         else: # For strong CFs, ensure the solution is unique
-            dummy,alternative_objective,dummy = bip_solve_knapsack(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,deviate_from_solution=solution,epsilon=epsilon)
+            dummy,alternative_objective,dummy = bip_solve_cover(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,deviate_from_solution=solution,epsilon=epsilon)
             if abs(alternative_objective-favoured_domain_objective) < epsilon:
                 return False
             else:    
@@ -90,7 +90,7 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,stro
     
     # Constraints
     m.addConstr(gp.quicksum(costs[index]*x[index] for index in indices) == target_objective) # Optimality
-    m.addConstr(gp.quicksum(new_weights[index]*x[index] for index in indices) <= new_capacity) # Feasibility in new A,b
+    m.addConstr(gp.quicksum(new_weights[index]*x[index] for index in indices) >= new_capacity) # Feasibility in new A,b
     m.addConstrs(x[index] == 0 for index in disallowed_elements) # Enforced parameter domains
     m.addConstrs(x[index] == 1 for index in enforced_elements)
     for item in constrained_set: m.addConstr(gp.quicksum(x[index] for index in item["variables"]) <= item['rhs'])
@@ -103,7 +103,7 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,stro
     original_y_range = range(len(cuts))
     for cutindex in original_y_range:
         if "renew_cuts" not in parameters or cutscore[cutindex] < 5:
-            y_constraints[cutindex] = m.addConstr(gp.quicksum(new_weights[index] for index in cuts[cutindex]) >= new_capacity + 0.01) # y cuts added from previous iterations
+            y_constraints[cutindex] = m.addConstr(gp.quicksum(new_weights[index] for index in cuts[cutindex]) <= new_capacity - epsilon) # y cuts added from previous iterations
 
     # Objective
     m.setObjective(gp.quicksum(delta_a[index] for index in indices)+delta_b,GRB.MINIMIZE)
@@ -120,21 +120,22 @@ def solve_counterfactual_subproblem(weights,costs,capacity,target_objective,stro
         if  is_cf(incumbent_weights,costs,new_capacity.x,strong=strong,enforced_elements=enforced_elements):
             optimal = True
         else:
-            try:
-                reused = 0
-                for cutindex in original_y_range:
-                    if "renew_cuts" in parameters and cutscore[cutindex] >= 5:
-                        if gp.quicksum(new_weights[index].x for index in cuts[cutindex]) <= new_capacity.x:
-                            y_constraints[cutindex] = m.addConstr(gp.quicksum(new_weights[index] for index in cuts[cutindex]) >= new_capacity + 0.01) # y cuts added from previous iterations
-                            cutscore[cutindex] = 0
-                            reused += 1
-                else:
-                    new_solution, cover_objective, runtime = bip_solve_cover(weights=costs,costs=incumbent_weights,rhs=target_objective+1)
-                    y_constraints[len(cuts)] = m.addConstr(gp.quicksum(new_weights[index] for index in new_solution) >= new_capacity + 0.1) # Since any feasible solution has cTy >= v+1
-                    cuts.append(new_solution)
-                    cutscore.append(0)
-            except:
-                return None,None, GRB.INFINITY, m.Runtime, cuts, cutscore
+            reused = 0
+            for cutindex in original_y_range:
+                if "renew_cuts" in parameters and cutscore[cutindex] >= 5:
+                    if gp.quicksum(new_weights[index].x for index in cuts[cutindex]) <= new_capacity.x:
+                        y_constraints[cutindex] = m.addConstr(gp.quicksum(new_weights[index] for index in cuts[cutindex]) <= new_capacity - epsilon) # y cuts added from previous iterations
+                        cutscore[cutindex] = 0
+                        reused += 1
+                
+            new_solution, cover_objective, runtime = bip_solve_knapsack(weights=costs,costs=incumbent_weights,b=target_objective-1)
+            if cover_objective > new_capacity.x:
+                y_constraints[len(cuts)] = m.addConstr(gp.quicksum(new_weights[index] for index in new_solution) <= new_capacity - epsilon) # Since any feasible solution has cTy >= v+1
+                cuts.append(new_solution)
+                cutscore.append(0)
+            else:
+                optimal = True
+                
     m.optimize()
 
     if m.status == GRB.OPTIMAL:
