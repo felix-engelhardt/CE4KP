@@ -1,7 +1,7 @@
 from gurobipy import GRB
 import gurobipy as gp
 
-def bip_solve_knapsack(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],constrained_set=[],deviate_from_solution=[],epsilon=0.001):
+def bip_solve_knapsack(weights,costs,b,enforced_elements=[],disallowed_elements=[],constrained_set=[],deviate_from_solution=[],epsilon=0.001):
     """Simple BIP for a Knapsack instance. Can solve Knapsack problems with variable fixations or constrained sets.
     deviate_from_solution enforced at least one variable to differ from a given solution."""
     indices = list(range(len(weights)))
@@ -9,7 +9,7 @@ def bip_solve_knapsack(weights,costs,capacity,enforced_elements=[],disallowed_el
     m.ModelSense = GRB.MAXIMIZE
     m.Params.OutputFlag = 0
     x = m.addVars(indices,vtype=GRB.BINARY,obj=costs)
-    m.addConstr(gp.quicksum(weights[index]*x[index] for index in indices) <= capacity)  # This is the actual Knapsack constraint
+    m.addConstr(gp.quicksum(weights[index]*x[index] for index in indices) <= b)  # This is the actual Knapsack constraint
     m.addConstrs(x[index] == 1 for index in enforced_elements) # These and the following two constraints model favoured solution spaces
     m.addConstrs(x[index] == 0 for index in disallowed_elements)
     for item in constrained_set: m.addConstr(gp.quicksum(x[index] for index in item["variables"]) <= item['rhs'])
@@ -22,18 +22,23 @@ def bip_solve_knapsack(weights,costs,capacity,enforced_elements=[],disallowed_el
     else:
         return False
 
-def bip_solve_cover(weights,costs,rhs):
+def bip_solve_cover(weights,costs,b,enforced_elements=[],disallowed_elements=[],constrained_set=[],deviate_from_solution=[],epsilon=0.001):
     """Simple BIP for a Cover instance. Exclusively used in the separation problem for general weak/stron CFs."""
     indices = list(range(len(weights)))
     m = gp.Model("Cover")
     m.ModelSense = GRB.MINIMIZE
     m.Params.OutputFlag = 0
     x = m.addVars(indices,vtype=GRB.BINARY,obj=costs)
-    m.addConstr(gp.quicksum(weights[index]*x[index] for index in indices) >= rhs)  
+    m.addConstr(gp.quicksum(weights[index]*x[index] for index in indices) >= b)  
+    m.addConstrs(x[index] == 1 for index in enforced_elements) # These and the following two constraints model favoured solution spaces
+    m.addConstrs(x[index] == 0 for index in disallowed_elements)
+    for item in constrained_set: m.addConstr(gp.quicksum(x[index] for index in item["variables"]) <= item['rhs'])
+    if deviate_from_solution != []: # This ensures that not all variables have the same assignment as in a given solution
+        m.addConstr(gp.quicksum((1-x[index]) for index in deviate_from_solution) + gp.quicksum(x[index] for index in range(len(weights)) if index not in deviate_from_solution) >= 1)
     m.update()
     m.optimize()
     if m.status == GRB.OPTIMAL:
-        return [index for index in indices if x[index].x>0.9], m.getObjective().getValue(), m.Runtime
+        return [index for index in indices if x[index].x>1-epsilon], m.getObjective().getValue(), m.Runtime
     else:
         return False,False,False
 
