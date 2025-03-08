@@ -60,10 +60,10 @@ def is_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_ele
     else: return False
 
 def find_bounds_for_c(weights,costs,b,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
-    # todo fix this, not correct any more
     """c_max is set to maximum objective value that can be attained through varying a,b within H, and having x in D 
        c_min is set to maximum objective value that can be attained when varying all weights in favour of our solution elements"""
-    dummy, c_max,dummy = bip_solve_cover(weights*(1-max_deviation),costs,b*(1+max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
+    if sum(weights*(1-max_deviation)) < b*(1+max_deviation): c_max = sum(costs)
+    else: dummy, c_max,dummy = bip_solve_cover(weights*(1-max_deviation),costs,b*(1+max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
     dummy, c_min,dummy = bip_solve_cover(weights*(1+max_deviation),costs,b*(1-max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
     return int(c_min),int(c_max)
 
