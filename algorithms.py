@@ -149,38 +149,38 @@ def run_rhs_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowe
     log['solved'] = False
     return log
 
-def run_relative_cf(weights,costs,capacity,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,max_objective_decrease=0.05,epsilon=0.001):
+def run_relative_cf(weights,costs,rhs,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,alpha=1.05,epsilon=0.001):
     """ Calculates a relative CF via solving the corresponding Bilinear Mixed-Binary Program. 
-        A value of .5 in max_decrese means that the CF solution is at most 50% worse, e.g., 50 instead of 100."""
+        A value of 1.05 in alpha means that the CF solution is at most 5% more expensive, e.g., 105 instead of 100."""
     log = {} # This is used to log everything
     
-    if max_objective_decrease < -1: print("Warning. max_decrease < -1 immideately leads to infeasible relative CF.")
+    if alpha < 0: print("Warning. max_decrease < 0 immideately leads to infeasible relative CF.")
 
-    solution,c_opt,runtime = bip_solve_knapsack(weights,costs,capacity)
+    solution,c_opt,runtime = bip_solve_knapsack(weights,costs,rhs)
     indices = list(range(len(costs)))
     
     m = gp.Model("Relative Knapsack CF")
-    m.ModelSense = GRB.MAXIMIZE
+    m.ModelSense = GRB.MINIMIZE
     m.Params.OutputFlag = 0
     
     x = m.addVars(indices,vtype=GRB.BINARY,obj=0) # Actual model variables
     a = m.addVars(indices,vtype=GRB.CONTINUOUS,lb=weights*(1-max_deviation),ub=weights*(1+max_deviation),obj=0) # Parameters to be changed
-    b = m.addVar(vtype=GRB.CONTINUOUS,lb=capacity*(1-max_deviation),ub=capacity*(1+max_deviation),obj=0)
+    b = m.addVar(vtype=GRB.CONTINUOUS,lb=rhs*(1-max_deviation),ub=rhs*(1+max_deviation),obj=0)
     delta_a = m.addVars(indices,vtype=GRB.CONTINUOUS,lb=0,ub=weights*max_deviation,obj=1) # These model the objective
-    delta_b = m.addVar(vtype=GRB.CONTINUOUS,lb=0,ub=capacity*max_deviation,obj=1)
+    delta_b = m.addVar(vtype=GRB.CONTINUOUS,lb=0,ub=rhs*max_deviation,obj=1)
     
-    m.addConstr(gp.quicksum(a[index]*x[index] for index in indices) <= b,name="Kp") # This is the main constraint, note a and b are variables, i.e., this is bilinear
+    m.addConstr(gp.quicksum(a[index]*x[index] for index in indices) >= b,name="Kp") # This is the main constraint, note a and b are variables, i.e., this is bilinear
     m.addConstrs(x[index] == 1 for index in enforced_elements) # These three enforce the favoured solution space
     m.addConstrs(x[index] == 0 for index in disallowed_elements)
     for item in constrained_set: m.addConstr(gp.quicksum(x[index] for index in item["variables"]) <= item['rhs'])
-    m.addConstr(gp.quicksum(costs[index]*x[index] for index in indices) >= c_opt*(1-max_objective_decrease)) # This is the relative CF
+    m.addConstr(gp.quicksum(costs[index]*x[index] for index in indices) <= c_opt*alpha) # This is the relative CF
     m.addConstrs(a[index] - weights[index] <= delta_a[index] for index in indices) # These four link the objective variables
     m.addConstrs(weights[index] - a[index] <= delta_a[index] for index in indices)
-    m.addConstr(b - capacity <= delta_b)
-    m.addConstr(capacity - b <= delta_b)
+    m.addConstr(b - rhs <= delta_b)
+    m.addConstr(rhs - b <= delta_b)
     m.update()
     m.optimize()
-    
+
     if m.status == GRB.OPTIMAL:
         log['solution'] = [index for index in indices if x[index].x > 1-epsilon]
         log['Final_UB'] = m.getObjective().getValue()

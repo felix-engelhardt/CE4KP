@@ -24,7 +24,7 @@ if __name__ == "__main__":
     epsilon = 0.0001
     strong = False
     favoured_solution_space_type = argv[5]
-    mutable_parameter_space_size = argv[6]
+    mutable_parameter_space_size = float(argv[6])
 
     for instance_index in range(testsetsize):
         print("\nStarting with instance",instance_index)
@@ -65,13 +65,11 @@ if __name__ == "__main__":
 
         timer = time()
         if str(argv[4]) == 'default':
-            result = run_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,max_deviation=0.05,epsilon=epsilon)
-            tracked_data['strong'] = strong
+            result = run_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,max_deviation=mutable_parameter_space_size,epsilon=epsilon)
         elif str(argv[4]) == 'rhs':
-            result = run_rhs_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,max_deviation=0.05,epsilon=epsilon)
-            tracked_data['strong']  = strong
+            result = run_rhs_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,max_deviation=mutable_parameter_space_size,epsilon=epsilon)
         elif str(argv[4]) == 'relative':
-            result = run_relative_cf(weights,costs,capacity,enforced_elements,disallowed_elements,max_deviation=0.05,max_objective_decrease=0.05)
+            result = run_relative_cf(weights,costs,capacity,enforced_elements,disallowed_elements,constrained_set=constrained_set,max_deviation=mutable_parameter_space_size,alpha=1.1)
         else:
             print("Enter valid solver type: default, rhs or relative")
         tracked_data['result'] = result
