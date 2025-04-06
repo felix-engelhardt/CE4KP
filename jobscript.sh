@@ -17,10 +17,13 @@ module --ignore_cache load "Gurobi/11.0.0"
 instance_type="$1" # uncorrelated or strongly_correlated
 instance_size="$2" # 50,100,200,500
 cf_type="$3" # default, relative or rhs
+favoured_space="$4" # p,n,c or a combination thereof
+mutable_space="$5" # between 0 and 1
+instance_index="$6" # index of the instance in the list of instances
 
 # Create output directory if it does not exist. 
 mkdir -p "results/"
 mkdir -p "results/logs"
  
 #Run code
-python3 main.py ${instance_type} ${instance_size} 1000 ${cf_type}
+python3 main.py ${instance_type} ${instance_size} 1000 ${cf_type} ${favoured_space} ${mutable_space} ${instance_index}
