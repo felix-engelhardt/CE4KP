@@ -154,9 +154,7 @@ def run_relative_cf(weights,costs,rhs,enforced_elements=[],disallowed_elements=[
         A value of 1.05 in alpha means that the CF solution is at most 5% more expensive, e.g., 105 instead of 100."""
     log = {} # This is used to log everything
     
-    if alpha < 0: print("Warning. max_decrease < 0 immideately leads to infeasible relative CF.")
-
-    solution,c_opt,runtime = bip_solve_knapsack(weights,costs,rhs)
+    solution,c_opt,runtime = bip_solve_cover(weights,costs,rhs)
     indices = list(range(len(costs)))
     
     m = gp.Model("Relative Knapsack CF")
@@ -186,8 +184,11 @@ def run_relative_cf(weights,costs,rhs,enforced_elements=[],disallowed_elements=[
         log['Final_UB'] = m.getObjective().getValue()
         log['final_solution_weights'] = [a[index].x  for index in indices]
         log['final_solution_capacity'] = b.x
+        log['solved'] = True
+        log['deviations'] = {index:(a[index].x-weights[index])  for index in indices if abs(a[index].x-weights[index]) > epsilon}
         return log
     else:
+        log['solved'] = False
         log['solution'] = None
         log['Final_UB'] = None
         log['final_solution_weights'] = None
