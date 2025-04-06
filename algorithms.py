@@ -1,5 +1,5 @@
 import gurobipy as gp
-from solver import find_bounds_for_c,solve_counterfactual_subproblem,bip_solve_knapsack, is_cf,counterfactual_lb
+from solver import find_bounds_for_c,solve_counterfactual_subproblem,bip_solve_knapsack, bip_solve_cover,is_cf,counterfactual_lb
 from gurobipy import GRB
 from time import time
 from math import floor  
@@ -7,7 +7,7 @@ from math import floor
 def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],parameters=[],max_deviation=0.05,epsilon=0.001,timelimit=60):#3600*2
     """ Determines a counterfactual explenation for mutable in a,b."""
     sieve = 100 # every 100th candidate value is checked in the first run to find a strong UB 
-    solution,c_opt,runtime = bip_solve_knapsack(weights,costs,capacity)
+    solution,c_opt,runtime = bip_solve_cover(weights,costs,capacity)
     log = {} # This is used to log everything
     starttime = time() # Used to measure timelimit
 
