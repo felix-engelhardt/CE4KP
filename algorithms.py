@@ -9,6 +9,7 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
     sieve = 100 # every 100th candidate value is checked in the first run to find a strong UB 
     solution,c_opt,runtime = bip_solve_cover(weights,costs,capacity)
     log = {} # This is used to log everything
+    log['original_runtime'] = runtime
     starttime = time() # Used to measure timelimit
 
     # preprocessing
@@ -155,6 +156,7 @@ def run_relative_cf(weights,costs,rhs,enforced_elements=[],disallowed_elements=[
     log = {} # This is used to log everything
     
     solution,c_opt,runtime = bip_solve_cover(weights,costs,rhs)
+    log['original_runtime'] = runtime
     indices = list(range(len(costs)))
     
     m = gp.Model("Relative Knapsack CF")
