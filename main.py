@@ -5,7 +5,7 @@ from time import time
 from algorithms import run_cf,run_rhs_cf,run_relative_cf
 from statistics import mean
 
-if __name__ == "__main__":
+if __name__ == "__main__": 
     # Example execution: python3 main.py 'strongly_correlated' 50 1000 'relative' 'p' 0.05
     # Meaning: python3 main.y [instance type] [instance size] [instance value range] [cf type] [favoured solution space] [size of mutable parameter space]
     # Instance Types: "strongly_correlated" and "uncorrelated"
