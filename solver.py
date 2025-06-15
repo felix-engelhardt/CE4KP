@@ -44,6 +44,13 @@ def bip_solve_cover(weights,costs,b:int,enforced_elements=[],disallowed_elements
 
 def is_cf(weights,costs,b:int,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],epsilon=0.001,objective=False) -> bool:
     """Validates whether an instance is a CF by comparing the objective of the nominal problem with the objective of the problem constrained to the favoured solution space."""
+    
+    # If the problem is infeasible, we do no have a CF => return False
+    try: solution,favoured_domain_objective,dummy = bip_solve_cover(weights,costs,b,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,deviate_from_solution=[],epsilon=epsilon)
+    except: 
+        print("Problem infeasible, no CF")
+        return False 
+    
     if not objective: # If no objective is given, solve the nominal problem
         dummy,objective,dummy = bip_solve_cover(weights,costs,b)
     try: solution,favoured_domain_objective,dummy = bip_solve_cover(weights,costs,b,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,deviate_from_solution=[],epsilon=epsilon)
