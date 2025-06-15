@@ -116,7 +116,7 @@ def solve_counterfactual_subproblem(weights,costs,b,target_objective,strong:bool
             return None,None, GRB.INFINITY, m.Runtime, cuts, cutscore
         incumbent_weights = [new_weights[index].x for index in indices]
 
-        if  is_cf(incumbent_weights,costs,b,strong=strong,enforced_elements=enforced_elements):
+        if  is_cf(incumbent_weights,costs,b,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,epsilon=epsilon):
             optimal = True
         else:
             reused = 0
