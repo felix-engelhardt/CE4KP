@@ -22,7 +22,7 @@ def bip_solve_knapsack(weights,costs,b:int,enforced_elements=[],disallowed_eleme
     else:
         return False
 
-def bip_solve_cover(weights,costs,b:int,enforced_elements=[],disallowed_elements=[],constrained_set=[],deviate_from_solution=[],epsilon=0.001):
+def bip_solve_cover(weights,costs,b:int,enforced_elements=[],disallowed_elements=[],constrained_set=[],deviate_from_solution=[],cover_set=[],epsilon=0.001):
     """Simple BIP for a Cover instance. Exclusively used in the separation problem for general weak/strong CFs."""
     indices = list(range(len(weights)))
     m = gp.Model("Cover")
@@ -33,6 +33,7 @@ def bip_solve_cover(weights,costs,b:int,enforced_elements=[],disallowed_elements
     m.addConstrs(x[index] == 1 for index in enforced_elements) # These and the following two constraints model favoured solution spaces
     m.addConstrs(x[index] == 0 for index in disallowed_elements)
     for item in constrained_set: m.addConstr(gp.quicksum(x[index] for index in item["variables"]) <= item['rhs'])
+    for item in cover_set: m.addConstr(gp.quicksum(x[index] for index in item["variables"]) >= item['rhs'])
     if deviate_from_solution != []: # This ensures that not all variables have the same assignment as in a given solution
         m.addConstr(gp.quicksum((1-x[index]) for index in deviate_from_solution) + gp.quicksum(x[index] for index in range(len(weights)) if index not in deviate_from_solution) >= 1)
     m.update()
@@ -53,8 +54,7 @@ def is_cf(weights,costs,b:int,strong:bool,enforced_elements=[],disallowed_elemen
     
     if not objective: # If no objective is given, solve the nominal problem
         dummy,objective,dummy = bip_solve_cover(weights,costs,b)
-    try: solution,favoured_domain_objective,dummy = bip_solve_cover(weights,costs,b,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,deviate_from_solution=[],epsilon=epsilon)
-    except: return False # If the problem is infeasible, we do no have a CF and the return value of bip_solve_cover is False
+    
     if abs(objective-favoured_domain_objective) < epsilon and favoured_domain_objective: 
         if not strong:
             return solution # For weak CFs we are done

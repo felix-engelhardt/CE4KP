@@ -4,7 +4,7 @@ from gurobipy import GRB
 from time import time
 from math import floor  
 
-def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],parameters=[],max_deviation=0.05,epsilon=0.001,timelimit=60):#3600*2
+def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],parameters=[],max_deviation=0.05,epsilon=0.001,timelimit=3600*2):
     """ Determines a counterfactual explenation for mutable in a,b."""
     sieve = 100 # every 100th candidate value is checked in the first run to find a strong UB 
     solution,c_opt,runtime = bip_solve_cover(weights,costs,capacity)
@@ -14,6 +14,7 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
 
     # preprocessing
     c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,max_deviation=max_deviation)
+    print("Start CF: c_min:",c_min,"c_max:",c_max,"c_opt",c_opt)
     log['c_min'] = c_min
     log['c_max'] = c_max
     log['n_subproblems'] = c_max-c_min
@@ -28,7 +29,9 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
     time_per_iteration = {}
     objective_candidates,objectives = [],[]
 
-    if is_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,objective=c_opt):
+    cf_found, solution = is_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set)
+    print("Start: CF found:",cf_found,"with objective",solution)
+    if cf_found:
         log['solution'] = "Solution was already CF."
         incumbent_objective = 0
         incumbent_weights = list(weights)
@@ -37,39 +40,18 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
         # variables
         incumbent_weights,incumbent_capacity,incumbent_objective = None,None,GRB.INFINITY
 
-        # This is the "sieve" iteration where we only skim across every 100th solution values to find a good UB early on
-        for current_obj_candidate in range(c_max,c_min-1,-1): 
-            if current_obj_candidate % sieve != 0 or current_obj_candidate == c_opt: continue
+        # This is the main iteration
+        for current_obj_candidate in range(c_min,c_max+1): 
+
             iterationcounter += 1
             start = time()
-
+            if current_obj_candidate % 10 == 0: 
+                if incumbent_objective != GRB.INFINITY:
+                    print(current_obj_candidate,int(((current_obj_candidate-c_min)/(c_max-c_min))*100/100),"Incumbent:",int(incumbent_objective),"LB:",int(lb))
+                else:
+                    print(current_obj_candidate,int(((current_obj_candidate-c_min)/(c_max-c_min))*100/100),"No Incumbent. LB:",int(lb))
             # Solve CF problem
             new_weights,new_capacity,new_objective,runtime,cuts,cutscore = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,strong,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,parameters=parameters)
-            if new_objective == GRB.INFINITY: continue   
-
-            # Track optimality status
-            if new_objective < incumbent_objective:
-                incumbents[current_obj_candidate] = new_objective
-                incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
-            objective_candidates.append(current_obj_candidate)
-            objectives.append(new_objective)
-
-            time_per_iteration[current_obj_candidate] = time() -start
-        
-            # Check termination criterium
-            if incumbent_objective <= epsilon: 
-                break
-        log['UB after sieve'] = incumbent_objective # Note we do not compute a LB here
-        
-        # This is the main iteration
-        for current_obj_candidate in range(c_max,c_min-1,-1): 
-            if current_obj_candidate % sieve == 0 or current_obj_candidate == c_opt: continue
-            iterationcounter += 1
-            start = time()
-            if current_obj_candidate % 20 == 0: print(int((1-(current_obj_candidate-c_min)/(c_max-c_min))*100)/100)
-
-            # Solve CF problem
-            new_weights,new_capacity,new_objective,runtime,cuts,cutscore = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,parameters=parameters)
             if new_objective == GRB.INFINITY: continue
             
             # Solve LB problem based on CF cuts
@@ -82,6 +64,8 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
                 lb = lb_new 
                 lbs[current_obj_candidate] = lb
             if new_objective < incumbent_objective: 
+                print("    Found new incumbent at ",current_obj_candidate," with objective",new_objective,", LB",lb,"\n")
+                print("    New weights:",new_weights)
                 incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
                 incumbents[current_obj_candidate] = new_objective
 
@@ -90,10 +74,14 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
         
             # Check termination criteria
             if incumbent_objective <= lb + epsilon: 
+                if incumbent_objective == 0:
+                    print("Found final CF solution with objective 0, stopped search.",incumbent_weights,incumbent_capacity,incumbent_objective)
+                else:
+                    print("Found final CF solution with objective",incumbent_objective,"current LB is",lb_new)
                 break
 
             if time() - starttime > timelimit:
-                print(int(len(iterationcounter)/(c_max-c_min)*100),r"% of values searched before timelimit.")
+                print(int(iterationcounter/(c_max-c_min)*100),r"% of values searched before timelimit.")
                 log['timelimit'] = True
                 break
     

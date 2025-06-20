@@ -20,7 +20,7 @@ if __name__ == "__main__":
 
     # parameters
     seed(0) # Hardcoded, if you change this, change the logging as well => tracked_data
-    epsilon = 0.0001
+    epsilon = 0.01
     strong = False
     favoured_solution_space_type = argv[5]
     mutable_parameter_space_size = float(argv[6])
