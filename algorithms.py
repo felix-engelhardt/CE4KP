@@ -22,7 +22,6 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
     lb = 0
     lb_time = 0
     cuts = [] # format: [[indices to include in cut],[...]]
-    cutscore = [] # format: [number of times this cut has not been tight, ...]
     iterationcounter = 0
     incumbents,lbs = {},{}
     time_per_iteration = {}
@@ -49,8 +48,9 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
                 else:
                     print(current_obj_candidate,int(((current_obj_candidate-c_min)/(c_max-c_min))*100/100),"No Incumbent. LB:",int(lb))
             # Solve CF problem
-            new_weights,new_capacity,new_objective,runtime,cuts,cutscore = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,strong,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,parameters=parameters)
-            if new_objective == GRB.INFINITY: continue
+            new_weights,new_capacity,new_objective,runtime,cuts = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,strong,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,parameters=parameters)
+            if new_objective == GRB.INFINITY: 
+                continue
             
             # Solve LB problem based on CF cuts
             lb_start = time()
@@ -93,6 +93,7 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
     log['total_iterations'] = iterationcounter
     if incumbent_weights != None:
         log['final_solution_weights'] = list(incumbent_weights)
+        log['final_solution_delta'] = [incumbent_weights[index]-weights[index] for index in range(len(incumbent_weights))] # This is the deviation from the original weights
         log['final_solution_capacity'] = incumbent_capacity
         log['incumbents'] = incumbents
     log['lbs'] = lbs
