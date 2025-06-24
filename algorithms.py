@@ -6,7 +6,6 @@ from math import floor
 
 def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],parameters=[],max_deviation=0.05,epsilon=0.001,timelimit=3600*2):
     """ Determines a counterfactual explenation for mutable in a,b."""
-    sieve = 100 # every 100th candidate value is checked in the first run to find a strong UB 
     solution,c_opt,runtime = bip_solve_cover(weights,costs,capacity)
     log = {} # This is used to log everything
     log['original_runtime'] = runtime
@@ -27,7 +26,6 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
     iterationcounter = 0
     incumbents,lbs = {},{}
     time_per_iteration = {}
-    objective_candidates,objectives = [],[]
 
     cf_found, solution = is_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set)
     print("Start: CF found:",cf_found,"with objective",solution)
