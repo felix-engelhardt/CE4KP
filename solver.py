@@ -174,8 +174,6 @@ def counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05,epsilon=0.001)
     # Constraints
     m.addConstrs(delta_a[index] >= new_weights[index] - weights[index] for index in indices) # Linking/Objective
     m.addConstrs(delta_a[index] >= weights[index] - new_weights[index] for index in indices)
-    m.addConstr(delta_b >= new_capacity - capacity)
-    m.addConstr(delta_b >= capacity - new_capacity)
     for cut in cuts:
         m.addConstr(gp.quicksum(new_weights[index] for index in cut) <= capacity - 1) # y cuts added from previous iterations
     m.update()

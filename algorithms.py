@@ -144,7 +144,7 @@ def run_relative_cf(weights,costs,rhs,enforced_elements=[],disallowed_elements=[
     log['original_runtime'] = runtime
     indices = list(range(len(costs)))
     
-    m = gp.Model("Relative Knapsack CF")
+    m = gp.Model("Relative Cover CF")
     m.ModelSense = GRB.MINIMIZE
     m.Params.OutputFlag = 0
     
@@ -181,3 +181,39 @@ def run_relative_cf(weights,costs,rhs,enforced_elements=[],disallowed_elements=[
         log['final_solution_weights'] = None
         log['final_solution_capacity'] = None
         return log
+    
+def run_relative_cf_EURO(weights,costs,rhs,cost_reduction,tracked_data,enforced_elements=[]):
+    """ Script used for the example used in Felix' 2025 EURO talk."""
+    
+    solution,c_opt,runtime = bip_solve_cover(weights,costs,rhs)
+    tracked_data['original_runtime'] = runtime
+    tracked_data['original_c_opt'] = c_opt
+
+    indices = list(range(len(costs)))
+    
+    m = gp.Model("Relative Cover CF")
+    m.ModelSense = GRB.MINIMIZE
+    m.Params.OutputFlag = 0
+    
+    x = m.addVars(indices,vtype=GRB.BINARY,obj=0) # Actual model variables
+    delta_b = m.addVar(vtype=GRB.CONTINUOUS,lb=0,ub=rhs,obj=1)
+    
+    m.addConstr(gp.quicksum(weights[index]*x[index] for index in indices) >= rhs-delta_b,name="Cover") # This is the main constraint, note a and b are variables, i.e., this is bilinear
+    m.addConstr(gp.quicksum(costs[index]*x[index] for index in indices) <= c_opt*(1-cost_reduction)) # This is the relative CF
+    if enforced_elements != []: m.addConstrs(x[index] == 1 for index in enforced_elements) # These three enforce the favoured solution space
+
+    m.update()
+    m.optimize()
+
+    if m.status == GRB.OPTIMAL:
+        tracked_data['solution'] = [index for index in indices if x[index].x > 0.9]
+        tracked_data['Final_UB'] = m.getObjective().getValue()
+        tracked_data['final_solution_capacity'] = rhs-delta_b.x
+        tracked_data['solved'] = True
+        return tracked_data
+    else:
+        tracked_data['solved'] = False
+        tracked_data['solution'] = None
+        tracked_data['Final_UB'] = None
+        tracked_data['final_solution_capacity'] = None
+        return tracked_data
