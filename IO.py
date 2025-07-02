@@ -2,8 +2,7 @@ from os import getcwd
 from os.path import join
 from numpy import empty
 import matplotlib.pyplot as plt
-from json import dump
-
+import json as j
 def kplib_reader(
     instance_type: str = "strongly_correlated",
     size: int = 50,
@@ -86,4 +85,13 @@ def simple_CF_plot(x,y):
 def write_as_json(current_data,filename:str):
     """ This is used to log results. """
     with open(join('results', filename)+".json", "w") as file:
-        dump(current_data, file)
+        j.dump(current_data, file)
+
+def read_json(filename: str):
+    """Read a JSON file from the 'results' directory and return its contents as a dictionary."""
+    try:
+        with open(join('results', filename) + ".json", "r") as file:
+            return j.load(file)
+    except (FileNotFoundError, j.JSONDecodeError) as e:
+        print(f"Error reading the file: {e}")
+        return False
