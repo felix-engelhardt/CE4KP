@@ -30,7 +30,13 @@ if __name__ == "__main__":
     tracked_data = {"input":{'instance_type':argv[1],'instance_size':argv[2],'instance_values_range':argv[3],'CF type':argv[4],'favoured_solution_space_types':argv[5],'mutable_parameter_space_size':argv[6],'instance_index':instance_index},"parameters":{"epsilon":epsilon,'strong':strong,'seed':0}}
     
     # Read in data
-    weights, costs, capacity = kplib_reader(argv[1], int(argv[2]), int(argv[3]),instance_index)
+    if int(argv[2]) < 50:
+        weights, costs, capacity = kplib_reader(argv[1], 50, int(argv[3]),instance_index)
+        weights = weights[:int(argv[2])]
+        costs = costs[:int(argv[2])]
+        capacity = int(capacity*int(argv[2])/50)
+    else:
+        weights, costs, capacity = kplib_reader(argv[1], int(argv[2]), int(argv[3]),instance_index)
 
     # randomised enforcing of elements
     if 'p' in favoured_solution_space_type:
