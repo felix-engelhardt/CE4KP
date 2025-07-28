@@ -10,9 +10,8 @@
 #SBATCH --mail-user=engelhardt@combi.rwth-aachen.de
 #SBATCH --partition=c23mm
 
-module --ignore_cache load "GCCcore/.12.3.0"
-module --ignore_cache load "GCCcore/.13.2.0"
-module --ignore_cache load "Gurobi/11.0.0"
+module --ignore_cache load "GCCcore/13.3.0"
+module --ignore_cache load "Gurobi/12.0.0"
  
 instance_type="$1" # uncorrelated or strongly_correlated
 instance_size="$2" # 50,100,200,500
