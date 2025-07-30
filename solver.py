@@ -80,15 +80,29 @@ def is_cf(weights,costs,b:int,strong:bool,enforced_elements=[],disallowed_elemen
         return False, counterexample
 
     if abs(objective-favoured_domain_objective) < epsilon and favoured_domain_objective: 
-        if not strong:
+        if not strong: # strong untested
             return solution # For weak CFs we are done
-        else: # For strong CFs, ensure the solution is unique
-            dummy,alternative_objective,dummy = bip_solve_cover(weights,costs,b,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,deviate_from_solution=solution,epsilon=epsilon)
+        else: # For strong CFs, ensure no optimal solution exists that is not in the favoured solution space
+            print("Checking for strong CF",strong)
+            local_constrained_set = constrained_set.deepcopy()
+            local_disallowed_elements = disallowed_elements.deepcopy()
+            local_cover_set = []
+            if local_disallowed_elements != []: # The inversion of disallowed elements is a cover constraint with b = 1
+                local_cover_set.append({'variables':enforced_elements,'rhs':1}) 
+            if enforced_elements != []: # The inversion of enforced elements is a capacity constraint on the enforced set
+                local_constrained_set.append({'variables':enforced_elements,'rhs':len(enforced_elements)-1}) 
+            if enforced_elements != []: # The inversion of enforced elements is a capacity constraint on the enforced set
+                local_constrained_set.append({'variables':enforced_elements,'rhs':len(enforced_elements)-1}) 
+            dummy,alternative_objective,dummy = bip_solve_cover(weights,costs,b,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=local_constrained_set,deviate_from_solution=solution,cover_set=local_cover_set,epsilon=epsilon)
             if abs(alternative_objective-favoured_domain_objective) < epsilon:
+                print("No strong CF")
                 return False
-            else:    
+            else:  
+                print("Strong CF found, objective:",objective,"favoured domain objective:",favoured_domain_objective,"alternative objective:",alternative_objective)
                 return solution
-    else: return False
+    else:
+        print("Minimum Violation:") # TODO directly seperate tge problem here, return minimum violator!
+        return False
 
 def find_bounds_for_c(weights,costs,b,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
     """c_max is set to maximum objective value that can be attained through varying a,b within H, and having x in D 
