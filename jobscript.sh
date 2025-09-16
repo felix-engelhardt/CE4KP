@@ -7,7 +7,7 @@
 
 # Parameters
 #SBATCH --cpus-per-task=1
-#SBATCH --time=2:10:00
+#SBATCH --time=12:10:00
 #SBATCH --mem-per-cpu=2540
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user=engelhardt@combi.rwth-aachen.de
