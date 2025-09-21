@@ -2,17 +2,13 @@ from IO import kplib_reader,write_as_json
 from sys import argv
 from random import seed,sample
 from time import time
-from algorithms import run_cf,run_rhs_cf,run_relative_cf
+from algorithms import run_cf
 from statistics import mean
 
 if __name__ == "__main__": 
     # Example execution: python3 main.py 'strongly_correlated' 50 1000 'relative' 'p' 0.05
-    # Meaning: python3 main.y [instance type] [instance size] [instance value range] [cf type] [favoured solution space] [size of mutable parameter space]
+    # Meaning: python3 main.y [instance type] [instance size] [favoured solution space] [size of mutable parameter space]
     # Instance Types: "strongly_correlated" and "uncorrelated"
-    # Solver Types: 
-    # * 'default' (weak/strong CF for A,b mutable), 
-    # * 'rhs' (weak/strong CF for only b mutable) 
-    # * 'relative' (relative CF for A,b mutable)
     # Favoured solution space types:
     # * p positive fixations
     # * n negative fixations
@@ -22,21 +18,22 @@ if __name__ == "__main__":
     seed(0) # Hardcoded, if you change this, change the logging as well => tracked_data
     epsilon = 0.01
     strong = False
-    favoured_solution_space_type = argv[5]
-    mutable_parameter_space_size = float(argv[6])
-    instance_index = int(argv[7])
-    
+    favoured_solution_space_type = argv[3]
+    mutable_parameter_space_size = float(argv[4])
+    instance_index = int(argv[5])
+    is_strong = bool(int(argv[6]))
+
     # This captures all relevant data
-    tracked_data = {"input":{'instance_type':argv[1],'instance_size':argv[2],'instance_values_range':argv[3],'CF type':argv[4],'favoured_solution_space_types':argv[5],'mutable_parameter_space_size':argv[6],'instance_index':instance_index},"parameters":{"epsilon":epsilon,'strong':strong,'seed':0}}
+    tracked_data = {"input":{'instance_type':argv[1],'instance_size':argv[2],'favoured_solution_space_types':argv[3],'mutable_parameter_space_size':argv[4],'instance_index':instance_index},"Is strong?":is_strong,"parameters":{"epsilon":epsilon,'strong':strong,'seed':0}}
     
     # Read in data
     if int(argv[2]) < 50:
-        weights, costs, capacity = kplib_reader(argv[1], 50, int(argv[3]),instance_index)
+        weights, costs, capacity = kplib_reader(argv[1], 50, 1000,instance_index)
         weights = weights[:int(argv[2])]
         costs = costs[:int(argv[2])]
         capacity = int(capacity*int(argv[2])/50)
     else:
-        weights, costs, capacity = kplib_reader(argv[1], int(argv[2]), int(argv[3]),instance_index)
+        weights, costs, capacity = kplib_reader(argv[1], int(argv[2]), 1000,instance_index)
 
     # randomised enforcing of elements
     if 'p' in favoured_solution_space_type:
@@ -67,17 +64,10 @@ if __name__ == "__main__":
     tracked_data['constrained_set'] = constrained_set
 
     timer = time()
-    if str(argv[4]) == 'default':
-        result = run_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,max_deviation=mutable_parameter_space_size,epsilon=epsilon)
-    elif str(argv[4]) == 'rhs':
-        result = run_rhs_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,max_deviation=mutable_parameter_space_size,epsilon=epsilon)
-    elif str(argv[4]) == 'relative':
-        result = run_relative_cf(weights,costs,capacity,enforced_elements,disallowed_elements,constrained_set=constrained_set,max_deviation=mutable_parameter_space_size,alpha=1.00)
-    else:
-        print("Enter valid solver type: default, rhs or relative")
+    result = run_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,max_deviation=mutable_parameter_space_size,epsilon=epsilon)
     tracked_data['result'] = result
     tracked_data['total_runtime_in_s'] = time()-timer
-    name = str(instance_index)+'_'+str(argv[1])+'_'+str(argv[2])+'_'+str(argv[3])+'_'+str(argv[4])+'_'+str(argv[5])+'_'+str(argv[6])
+    name = str(instance_index)+'_'+str(argv[1])+'_'+str(argv[2])+'_1000_'+str(argv[3])+'_'+str(argv[4])+'_'+str(argv[5])
     tracked_data['instance'] = {'weights':list(weights),'costs':list(costs),'capacity':capacity}
     write_as_json(tracked_data,name)
     print("Finished execution for instance",name)
