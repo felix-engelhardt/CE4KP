@@ -1,13 +1,13 @@
 #!/usr/bin/bash
 
 # Logging
-#SBATCH --job-name=CE4IP
-#SBATCH --output=CE4IP_Output-%j.txt
-#SBATCH --error=CE4IP_Error-%j.log
+#SBATCH --job-name=CE4IP-%j
+#SBATCH --output=_Output-%j.txt
+#SBATCH --error=_Error-%j.log
 
 # Parameters
 #SBATCH --cpus-per-task=1
-#SBATCH --time=10:30:00
+#SBATCH --time=12:00:00
 #SBATCH --mem-per-cpu=2540
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user=engelhardt@combi.rwth-aachen.de

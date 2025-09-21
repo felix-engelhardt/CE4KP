@@ -1,5 +1,6 @@
 from gurobipy import GRB
 import gurobipy as gp
+from time import time
 
 def bip_solve_knapsack(weights,costs,b:int,enforced_elements=[],disallowed_elements=[],constrained_set=[],deviate_from_solution=[]):
     """Simple BIP for a Knapsack instance. Can solve Knapsack problems with variable fixations or constrained sets.
@@ -18,7 +19,7 @@ def bip_solve_knapsack(weights,costs,b:int,enforced_elements=[],disallowed_eleme
     m.update()
     m.optimize()
     if m.status == GRB.OPTIMAL:
-        return [index for index in indices if x[index].x > 1-epsilon], m.getObjective().getValue(), m.Runtime
+        return [index for index in indices if x[index].x > 0.999], int(m.getObjective().getValue()), m.Runtime
     else:
         return False
 
@@ -39,7 +40,7 @@ def bip_solve_cover(weights,costs,b:int,enforced_elements=[],disallowed_elements
     m.update()
     m.optimize()
     if m.status == GRB.OPTIMAL:
-        return [index for index in indices if x[index].x>0.999], m.getObjective().getValue(), m.Runtime
+        return [index for index in indices if x[index].x>0.999], int(m.getObjective().getValue()), m.Runtime
     else:
         return False,False,False
 
@@ -55,7 +56,7 @@ def seperate_minimal_inequality(weights:list,costs:list,b:int,favoured_domain_ob
     m.update()
     m.optimize()
     if m.status == GRB.OPTIMAL:
-        return [index for index in indices if x[index].x>0.999], m.getObjective().getValue(), m.Runtime
+        return [index for index in indices if x[index].x>0.999], int(m.getObjective().getValue()), m.Runtime
     else:
         return False,False,False
 
@@ -108,7 +109,7 @@ def find_bounds_for_c(weights,costs,b,enforced_elements=[],disallowed_elements=[
     dummy, c_min,dummy = bip_solve_cover(weights*(1+max_deviation),costs,b*(1-max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
     return int(c_min),int(c_max)
 
-def solve_counterfactual_subproblem(weights,costs,b,target_objective,strong:bool,cuts=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,parameters=[],epsilon=0.001):
+def solve_counterfactual_subproblem(weights,costs,b,target_objective,strong:bool,cuts=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,timerlimit=None):
     """ Solves a CE subproblem for one fixed objective values.
     max_deviation = maximum relative change to a,b in %, i.e. 0.05 -> 5%
     """
@@ -146,7 +147,10 @@ def solve_counterfactual_subproblem(weights,costs,b,target_objective,strong:bool
         m.optimize()
         if m.Status == GRB.INFEASIBLE: 
             return None,None, GRB.INFINITY, m.Runtime, cuts
-        incumbent_weights = [new_weights[index].x for index in indices]
+        if timerlimit != None and time() > timerlimit:
+            print("Timelimit reached, stopping subproblem solve.")
+            return None,None, GRB.INFINITY, m.Runtime, cuts
+        incumbent_weights = [int(new_weights[index].x) for index in indices]
 
         cf_found, solution_or_counterexample = is_cf(incumbent_weights,costs,b,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set)
 

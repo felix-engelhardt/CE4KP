@@ -6,7 +6,7 @@ from solver import bip_solve_cover,find_bounds_for_c,is_cf,solve_counterfactual_
 from statistics import mean
 from gurobipy import GRB
 
-def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],parameters=[],max_deviation=0.05,epsilon=0.001,timelimit=3600*2):
+def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],parameters=[],max_deviation=0.05,epsilon=0.001,timelimit=10*3600):
     """ Determines a counterfactual explenation for mutable in a,b."""
     solution,c_opt,runtime = bip_solve_cover(weights,costs,capacity)
     log = {} # This is used to log everything
@@ -42,6 +42,10 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
 
         # This is the main iteration
         for current_obj_candidate in range(c_min,c_max+1): 
+            if time() - starttime > timelimit:
+                print(int(iterationcounter/(c_max-c_min)*100),r"% of values searched before timelimit.")
+                log['timelimit'] = True
+                break
 
             iterationcounter += 1
             start = time()
@@ -51,7 +55,7 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
                 print(current_obj_candidate,int(((current_obj_candidate-c_min)/(c_max-c_min))*100/100),"No Incumbent. LB:",int(lb))
         
             # Solve CF problem
-            new_weights,new_capacity,new_objective,runtime,cuts = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,strong,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,parameters=parameters)
+            new_weights,new_capacity,new_objective,runtime,cuts = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,strong,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,timerlimit=starttime+timelimit)
             
             # Solve LB problem based on CF cuts
             lb_start = time()
@@ -77,11 +81,6 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
                     print("Found final CF solution with objective 0, stopped search.",incumbent_weights,incumbent_capacity,incumbent_objective)
                 else:
                     print("Found final CF solution with objective",incumbent_objective,"current LB is",lb_new)
-                break
-
-            if time() - starttime > timelimit:
-                print(int(iterationcounter/(c_max-c_min)*100),r"% of values searched before timelimit.")
-                log['timelimit'] = True
                 break
     
     # Log all potentially important information
