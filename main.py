@@ -2,8 +2,106 @@ from IO import kplib_reader,write_as_json
 from sys import argv
 from random import seed,sample
 from time import time
-from algorithms import run_cf, bip_solve_cover
+from solver import bip_solve_cover,find_bounds_for_c,is_cf,solve_counterfactual_subproblem,counterfactual_lb
 from statistics import mean
+from gurobipy import GRB
+
+def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],parameters=[],max_deviation=0.05,epsilon=0.001,timelimit=3600*2):
+    """ Determines a counterfactual explenation for mutable in a,b."""
+    solution,c_opt,runtime = bip_solve_cover(weights,costs,capacity)
+    log = {} # This is used to log everything
+    log['original_runtime'] = runtime
+    starttime = time() # Used to measure timelimit
+
+    # preprocessing
+    c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,max_deviation=max_deviation)
+    print("Beginning optimisation:\nPotential objective range for CE: c_min:",c_min,"c_max:",c_max,"c_opt",c_opt,"\n")
+    log['c_min'] = c_min
+    log['c_max'] = c_max
+    log['n_subproblems'] = c_max-c_min
+    incumbent_objective = GRB.INFINITY
+
+    lb = 0
+    lb_time = 0
+    cuts = [] # format: [[indices to include in cut],[...]]
+    iterationcounter = 0
+    incumbents,lbs = {},{}
+    time_per_iteration = {}
+
+    cf_found, solution = is_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set)
+    
+    if cf_found:
+        print("Solution was already CE: CE found:",cf_found,"with objective",solution)
+        log['solution'] = "Solution was already CF with cost 0."
+        incumbent_objective = 0
+        incumbent_weights = list(weights)
+        incumbent_capacity = capacity
+    else:
+        # variables
+        incumbent_weights,incumbent_capacity,incumbent_objective = None,None,GRB.INFINITY
+
+        # This is the main iteration
+        for current_obj_candidate in range(c_min,c_max+1): 
+
+            iterationcounter += 1
+            start = time()
+            if incumbent_objective != GRB.INFINITY:
+                print(current_obj_candidate,int(((current_obj_candidate-c_min)/(c_max-c_min))*100/100),"Incumbent:",int(incumbent_objective),"LB:",int(lb))
+            else:
+                print(current_obj_candidate,int(((current_obj_candidate-c_min)/(c_max-c_min))*100/100),"No Incumbent. LB:",int(lb))
+        
+            # Solve CF problem
+            new_weights,new_capacity,new_objective,runtime,cuts = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,strong,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,parameters=parameters)
+            
+            # Solve LB problem based on CF cuts
+            lb_start = time()
+            lb_new,lb_runtime = counterfactual_lb(weights,capacity,cuts=cuts,max_deviation=max_deviation)
+            lb_time += lb_start - time()
+
+            # Track optimality status
+            if lb_new > lb: 
+                lb = lb_new 
+                lbs[current_obj_candidate] = lb
+            if new_objective < incumbent_objective: 
+                print("    Found new incumbent at ",current_obj_candidate," with objective",new_objective,", LB",lb,"\n")
+                print("    New weights:",new_weights)
+                incumbent_weights,incumbent_capacity,incumbent_objective = new_weights,new_capacity,new_objective
+                incumbents[current_obj_candidate] = new_objective
+
+            # Track time
+            time_per_iteration[current_obj_candidate] = time() -start
+        
+            # Check termination criteria
+            if incumbent_objective <= lb + epsilon: 
+                if incumbent_objective == 0:
+                    print("Found final CF solution with objective 0, stopped search.",incumbent_weights,incumbent_capacity,incumbent_objective)
+                else:
+                    print("Found final CF solution with objective",incumbent_objective,"current LB is",lb_new)
+                break
+
+            if time() - starttime > timelimit:
+                print(int(iterationcounter/(c_max-c_min)*100),r"% of values searched before timelimit.")
+                log['timelimit'] = True
+                break
+    
+    # Log all potentially important information
+    if incumbent_objective != GRB.INFINITY and 'timelimit' not in log: log['solved'] = True
+    elif 'timelimit' in log: log['solved'] = False
+    else: log['solved'] = "infeasible"
+    log['Final_UB'] = incumbent_objective
+    log['Final_LB'] = lb
+    log['total_iterations'] = iterationcounter
+    if incumbent_weights != None:
+        log['final_solution_weights'] = list(incumbent_weights)
+        log['final_solution_delta'] = [incumbent_weights[index]-weights[index] for index in range(len(incumbent_weights))] # This is the deviation from the original weights
+        log['final_solution_capacity'] = incumbent_capacity
+        log['incumbents'] = incumbents
+    log['lbs'] = lbs
+    log['cuts'] = cuts
+    log['total_time_for_LBs'] = lb_time
+    log['time_per_iteration_in_s'] = time_per_iteration
+
+    return log
 
 if __name__ == "__main__": 
     # Example execution: python3 main.py 'strongly_correlated' 50 1000 'relative' 'p' 0.05
