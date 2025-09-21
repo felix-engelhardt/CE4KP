@@ -73,36 +73,32 @@ def is_cf(weights,costs,b:int,strong:bool,enforced_elements=[],disallowed_elemen
     counterexample,nominal_objective,dummy = seperate_minimal_inequality(weights,costs,b,favoured_domain_objective=favoured_domain_objective) 
 
     if counterexample == False:
-        print("CF found in check cf. Favoured domain objective:",favoured_domain_objective)
-        return True, solution
-    else:
-        print("No CF but Counterexample found, objective:",nominal_objective,"favoured domain objective:",favoured_domain_objective)
-        return False, counterexample
+        if not strong:
+            print("Weak CE found in check cf. Favoured domain objective:",favoured_domain_objective)
+            return True, solution
+        else:
+            # Invert all favoured solution space types, note that this only works for single favoured solution space types
+            if enforced_elements != []: # The inversion of enforced elements is a capacity constraint on the enforced set
+                local_constrained_set = [{'variables':enforced_elements,'rhs':len(enforced_elements)-1} ]
+                local_cover_set = []
+            elif disallowed_elements != []: # The inversion of disallowed elements is a cover constraint with b = 1
+                local_constrained_set = []
+                local_cover_set = [{'variables':disallowed_elements,'rhs':1}]
+            elif constrained_set != []: # The inversion of a constraint set is a cover set
+                local_constrained_set = []
+                local_cover_set = [{'variables':item['variables'],'rhs':item['rhs']+1} for item in constrained_set] 
+            
+            alt_solution,other_domain_objective,dummy = bip_solve_cover(weights,costs,b,constrained_set=local_constrained_set,cover_set=local_cover_set)
 
-    if abs(objective-favoured_domain_objective) < epsilon and favoured_domain_objective: 
-        if not strong: # strong untested
-            return solution # For weak CFs we are done
-        else: # For strong CFs, ensure no optimal solution exists that is not in the favoured solution space
-            print("Checking for strong CF",strong)
-            local_constrained_set = constrained_set.deepcopy()
-            local_disallowed_elements = disallowed_elements.deepcopy()
-            local_cover_set = []
-            if local_disallowed_elements != []: # The inversion of disallowed elements is a cover constraint with b = 1
-                local_cover_set.append({'variables':enforced_elements,'rhs':1}) 
-            if enforced_elements != []: # The inversion of enforced elements is a capacity constraint on the enforced set
-                local_constrained_set.append({'variables':enforced_elements,'rhs':len(enforced_elements)-1}) 
-            if enforced_elements != []: # The inversion of enforced elements is a capacity constraint on the enforced set
-                local_constrained_set.append({'variables':enforced_elements,'rhs':len(enforced_elements)-1}) 
-            dummy,alternative_objective,dummy = bip_solve_cover(weights,costs,b,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=local_constrained_set,deviate_from_solution=solution,cover_set=local_cover_set,epsilon=epsilon)
-            if abs(alternative_objective-favoured_domain_objective) < epsilon:
-                print("No strong CF")
-                return False
+            if abs(other_domain_objective-favoured_domain_objective) < 0.001:
+                print("Weak but no strong CE, adding ineqality to seperate non-favoured solution.")
+                return False, alt_solution
             else:  
-                print("Strong CF found, objective:",objective,"favoured domain objective:",favoured_domain_objective,"alternative objective:",alternative_objective)
-                return solution
+                print("Strong CE found at objective value:",favoured_domain_objective)
+                return True, solution
     else:
-        print("Minimum Violation:") # TODO directly seperate tge problem here, return minimum violator!
-        return False
+        print("No CE but Counterexample found at objective value:",nominal_objective," with favoured domain objective:",favoured_domain_objective)
+        return False, counterexample
 
 def find_bounds_for_c(weights,costs,b,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
     """c_max is set to maximum objective value that can be attained through varying a,b within H, and having x in D 
@@ -165,10 +161,10 @@ def solve_counterfactual_subproblem(weights,costs,b,target_objective,strong:bool
             else:
                 cuts.append(solution_or_counterexample)
                 m.update()
-                print("No CF found, adding cut",len(cuts),solution_or_counterexample)
+                print("No CE found, adding cut",len(cuts),solution_or_counterexample)
                 
     if m.status == GRB.OPTIMAL:
-        return [new_weights[index].x for index in indices],b, m.getObjective().getValue(), m.Runtime, cuts
+        return [int(new_weights[index].x) for index in indices],b, int(m.getObjective().getValue()), m.Runtime, cuts
     else:
         return None,None, GRB.INFINITY, m.Runtime, cuts
 

@@ -2,7 +2,7 @@ from IO import kplib_reader,write_as_json
 from sys import argv
 from random import seed,sample
 from time import time
-from algorithms import run_cf
+from algorithms import run_cf, bip_solve_cover
 from statistics import mean
 
 if __name__ == "__main__": 
@@ -37,30 +37,30 @@ if __name__ == "__main__":
     else:
         weights, costs, capacity = kplib_reader(argv[1], int(argv[2]), 1000,instance_index)
 
+    # We begin with computing a nominal solution
+    solution,objective,dummy = bip_solve_cover(weights,costs,capacity) 
+    print("\nSolved nominal problem\nNominal solution has objective",objective,"with items",solution,"and costs",costs)
+
     # randomised enforcing of elements
     if 'p' in favoured_solution_space_type:
-        if 'n' not in favoured_solution_space_type: fraction = 5
-        else: fraction = 10
-        enforced_elements = sample(range(len(weights)),round(capacity/mean(weights)/fraction))
+        enforced_elements = sample([item for item in range(len(weights)) if item not in solution],round(capacity/mean(weights)/10))
+        print("Enforcing elements",enforced_elements,"\n")
     else:
         enforced_elements = []    
     tracked_data['enforced_elements'] = enforced_elements
 
     # randomised disallowal of elements
     if 'n' in favoured_solution_space_type:
-        if 'p' not in favoured_solution_space_type: fraction = 5
-        else: fraction = 10
-        remaining_to_sample = [index for index in range(len(weights)) if index not in enforced_elements]
-        disallowed_elements = sample(remaining_to_sample,round(capacity/mean(weights)/fraction))
+        disallowed_elements = sample([item for item in range(len(weights)) if item not in enforced_elements if item in solution],round(capacity/mean(weights)/10))
+        print("Disallowing elements",disallowed_elements,"\n")
     else:
         disallowed_elements = []
     tracked_data['disallowed_elements'] = disallowed_elements
 
     # randomised constraints on elements
     if 'c' in favoured_solution_space_type:
-        if ('p' in favoured_solution_space_type) or ('n' in favoured_solution_space_type): fraction = 10
-        else: fraction = 5
-        constrained_set = [{'variables':sample(range(len(weights)),round(capacity/mean(weights)/fraction)),'rhs':1}]
+        constrained_set = [{'variables':sample([item for item in range(len(weights))],round(len(weights)/10)),'rhs':1}]
+        print("Constraints on", constrained_set," / pick at least one.\n")
     else:
         constrained_set = []
     tracked_data['constrained_set'] = constrained_set

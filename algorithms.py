@@ -13,7 +13,7 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
 
     # preprocessing
     c_min,c_max = find_bounds_for_c(weights,costs,capacity,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,max_deviation=max_deviation)
-    print("Start CF: c_min:",c_min,"c_max:",c_max,"c_opt",c_opt)
+    print("Beginning optimisation:\nPotential objective range for CE: c_min:",c_min,"c_max:",c_max,"c_opt",c_opt,"\n")
     log['c_min'] = c_min
     log['c_max'] = c_max
     log['n_subproblems'] = c_max-c_min
@@ -27,9 +27,11 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
     time_per_iteration = {}
 
     cf_found, solution = is_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set)
-    print("Start: CF found:",cf_found,"with objective",solution)
+    
+    print(cf_found,solution)
     if cf_found:
-        log['solution'] = "Solution was already CF."
+        print("Solution was already CE: CE found:",cf_found,"with objective",solution)
+        log['solution'] = "Solution was already CF with cost 0."
         incumbent_objective = 0
         incumbent_weights = list(weights)
         incumbent_capacity = capacity
