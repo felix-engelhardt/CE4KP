@@ -44,7 +44,7 @@ def bip_solve_cover(weights,costs,b:int,enforced_elements=[],disallowed_elements
         return False,False,False
 
 def seperate_minimal_inequality(weights:list,costs:list,b:int,favoured_domain_objective:int):
-    """This finds a smallest violating subset for general weak/strong CFs. Returns true is a CF exists, otherwise returns false and a minimal counterexample."""
+    """This finds a smallest violating subset for general weak/strong CEs. Returns true is a CE exists, otherwise returns false and a minimal counterexample."""
     indices = list(range(len(weights)))
     m = gp.Model("Separation")
     m.ModelSense = GRB.MINIMIZE
@@ -60,8 +60,8 @@ def seperate_minimal_inequality(weights:list,costs:list,b:int,favoured_domain_ob
         return False,False,False
 
 def is_cf(weights,costs,b:int,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],objective=False) -> tuple[bool,list]:
-    """ Validates whether an instance is a CF by comparing the objective of the nominal problem with the objective of the problem constrained to the favoured solution space.
-        If a CF exists, return true and a solution, otherwise, returns and a minimal counterexample solution."""
+    """ Validates whether an instance is a CE by comparing the objective of the nominal problem with the objective of the problem constrained to the favoured solution space.
+        If a CE exists, return true and a solution, otherwise, returns and a minimal counterexample solution."""
     
     # If the problem does not contain a feasible solution in the favoured solution space, we do no have a CF => return False
     solution,favoured_domain_objective,dummy = bip_solve_cover(weights,costs,b,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set)
@@ -113,11 +113,11 @@ def find_bounds_for_c(weights,costs,b,enforced_elements=[],disallowed_elements=[
     return int(c_min),int(c_max)
 
 def solve_counterfactual_subproblem(weights,costs,b,target_objective,strong:bool,cuts=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,parameters=[],epsilon=0.001):
-    """ Solves a CF subproblem for one fixed objective values.
+    """ Solves a CE subproblem for one fixed objective values.
     max_deviation = maximum relative change to a,b in %, i.e. 0.05 -> 5%
     """
     indices = list(range(len(weights)))
-    m = gp.Model("CF-Knapsack-Subproblem")
+    m = gp.Model("CE-Knapsack-Subproblem")
     m.Params.OutputFlag = 0
     m.Params.LazyConstraints = 1 
 
@@ -152,10 +152,10 @@ def solve_counterfactual_subproblem(weights,costs,b,target_objective,strong:bool
             return None,None, GRB.INFINITY, m.Runtime, cuts
         incumbent_weights = [new_weights[index].x for index in indices]
 
-        cf_found, solution_or_counterexample = is_cf(incumbent_weights,costs,b,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,epsilon=epsilon)
+        cf_found, solution_or_counterexample = is_cf(incumbent_weights,costs,b,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set)
 
         if cf_found:    
-            print("ACTUALLY found a CF. Cost",m.getObjective().getValue(),"Solution:",solution_or_counterexample)
+            print("ACTUALLY found a CE. Cost",m.getObjective().getValue(),"Solution:",solution_or_counterexample)
             optimal = True
         else: # Save the old solution to check if it changes
             y_constraints[len(cuts)] = m.addConstr(gp.quicksum(new_weights[index] for index in solution_or_counterexample) <= b-1) # Since any feasible solution has cTy >= v+1

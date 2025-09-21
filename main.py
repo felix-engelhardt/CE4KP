@@ -17,14 +17,16 @@ if __name__ == "__main__":
     # parameters
     seed(0) # Hardcoded, if you change this, change the logging as well => tracked_data
     epsilon = 0.01
-    strong = False
+    strong = bool(int(argv[6]))
     favoured_solution_space_type = argv[3]
     mutable_parameter_space_size = float(argv[4])
     instance_index = int(argv[5])
-    is_strong = bool(int(argv[6]))
+
+    if len(favoured_solution_space_type) > 1 and strong:
+        print("ERROR: Strong CFs with multiple favoured solution space types are not supported. Please choose only one of p, n or c.")
 
     # This captures all relevant data
-    tracked_data = {"input":{'instance_type':argv[1],'instance_size':argv[2],'favoured_solution_space_types':argv[3],'mutable_parameter_space_size':argv[4],'instance_index':instance_index},"Is strong?":is_strong,"parameters":{"epsilon":epsilon,'strong':strong,'seed':0}}
+    tracked_data = {"input":{'instance_type':argv[1],'instance_size':argv[2],'favoured_solution_space_types':argv[3],'mutable_parameter_space_size':argv[4],'instance_index':instance_index},"Is strong?":strong,"parameters":{"epsilon":epsilon,'strong':strong,'seed':0}}
     
     # Read in data
     if int(argv[2]) < 50:

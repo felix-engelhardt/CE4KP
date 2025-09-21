@@ -49,8 +49,6 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
         
             # Solve CF problem
             new_weights,new_capacity,new_objective,runtime,cuts = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,strong,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,parameters=parameters)
-            if new_objective == GRB.INFINITY: 
-                continue
             
             # Solve LB problem based on CF cuts
             lb_start = time()
