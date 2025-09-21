@@ -3,6 +3,7 @@ from os.path import join
 from numpy import empty
 import matplotlib.pyplot as plt
 import json as j
+
 def kplib_reader(
     instance_type: str = "strongly_correlated",
     size: int = 50,
@@ -72,7 +73,6 @@ def kplib_reader(
                     costs[counter - 4] = int(item[0])
                     weights[counter - 4] = int(item[1])
             return weights, costs, objective
-
 
 def simple_CF_plot(x,y):
     plt.plot(x, y, marker='o', linestyle='-', color='b', label='Line 1')
