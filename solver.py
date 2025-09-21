@@ -1,7 +1,7 @@
 from gurobipy import GRB
 import gurobipy as gp
 
-def bip_solve_knapsack(weights,costs,b:int,enforced_elements=[],disallowed_elements=[],constrained_set=[],deviate_from_solution=[],epsilon=0.001):
+def bip_solve_knapsack(weights,costs,b:int,enforced_elements=[],disallowed_elements=[],constrained_set=[],deviate_from_solution=[]):
     """Simple BIP for a Knapsack instance. Can solve Knapsack problems with variable fixations or constrained sets.
     deviate_from_solution enforces that at least one variable to differs from a given solution."""
     indices = list(range(len(weights)))
@@ -22,7 +22,7 @@ def bip_solve_knapsack(weights,costs,b:int,enforced_elements=[],disallowed_eleme
     else:
         return False
 
-def bip_solve_cover(weights,costs,b:int,enforced_elements=[],disallowed_elements=[],constrained_set=[],deviate_from_solution=[],cover_set=[],epsilon=0.001):
+def bip_solve_cover(weights,costs,b:int,enforced_elements=[],disallowed_elements=[],constrained_set=[],deviate_from_solution=[],cover_set=[]):
     """Simple BIP for a Cover instance. Exclusively used in the separation problem for general weak/strong CFs."""
     indices = list(range(len(weights)))
     m = gp.Model("Cover")
@@ -39,11 +39,11 @@ def bip_solve_cover(weights,costs,b:int,enforced_elements=[],disallowed_elements
     m.update()
     m.optimize()
     if m.status == GRB.OPTIMAL:
-        return [index for index in indices if x[index].x>1-epsilon], m.getObjective().getValue(), m.Runtime
+        return [index for index in indices if x[index].x>0.999], m.getObjective().getValue(), m.Runtime
     else:
         return False,False,False
 
-def seperate_minimal_inequality(weights:list,costs:list,b:int,favoured_domain_objective:int,epsilon=0.001):
+def seperate_minimal_inequality(weights:list,costs:list,b:int,favoured_domain_objective:int):
     """This finds a smallest violating subset for general weak/strong CFs. Returns true is a CF exists, otherwise returns false and a minimal counterexample."""
     indices = list(range(len(weights)))
     m = gp.Model("Separation")
@@ -55,18 +55,18 @@ def seperate_minimal_inequality(weights:list,costs:list,b:int,favoured_domain_ob
     m.update()
     m.optimize()
     if m.status == GRB.OPTIMAL:
-        return [index for index in indices if x[index].x>1-epsilon], m.getObjective().getValue(), m.Runtime
+        return [index for index in indices if x[index].x>0.999], m.getObjective().getValue(), m.Runtime
     else:
         return False,False,False
 
-def is_cf(weights,costs,b:int,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],epsilon=0.001,objective=False) -> tuple[bool,list]:
+def is_cf(weights,costs,b:int,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],objective=False) -> tuple[bool,list]:
     """ Validates whether an instance is a CF by comparing the objective of the nominal problem with the objective of the problem constrained to the favoured solution space.
         If a CF exists, return true and a solution, otherwise, returns and a minimal counterexample solution."""
     
     # If the problem does not contain a feasible solution in the favoured solution space, we do no have a CF => return False
-    solution,favoured_domain_objective,dummy = bip_solve_cover(weights,costs,b,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,epsilon=epsilon)
+    solution,favoured_domain_objective,dummy = bip_solve_cover(weights,costs,b,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set)
     if solution == False: 
-        print("Problem infeasible, no CF")
+        print("Problem infeasible, no CE")
         return False, []
     
     # Otherwise, solve the separation problem for the favoured solution space
@@ -172,7 +172,7 @@ def solve_counterfactual_subproblem(weights,costs,b,target_objective,strong:bool
     else:
         return None,None, GRB.INFINITY, m.Runtime, cuts
 
-def counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05,epsilon=0.001):
+def counterfactual_lb(weights,capacity,cuts=[],max_deviation=0.05):
     """ Determines a CF lower bound for the 1-norm
     max_deviation = maximum relative change to a,b in %, i.e. 0.05 -> 5%
     """
