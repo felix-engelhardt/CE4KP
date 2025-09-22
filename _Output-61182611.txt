@@ -1,0 +1,967 @@
+Requirement already satisfied: numpy in /home/fe111727/.local/lib/python3.12/site-packages (2.3.2)
+Requirement already satisfied: matplotlib in /home/fe111727/.local/lib/python3.12/site-packages (3.10.3)
+Requirement already satisfied: contourpy>=1.0.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (4.59.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (1.4.8)
+Requirement already satisfied: numpy>=1.23 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (2.3.2)
+Requirement already satisfied: packaging>=20.0 in /cvmfs/software.hpc.rwth.de/Linux/RH9/x86_64/intel/sapphirerapids/software/Python/3.12.3-GCCcore-13.3.0/lib/python3.12/site-packages (from matplotlib) (24.0)
+Requirement already satisfied: pillow>=8 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (11.3.0)
+Requirement already satisfied: pyparsing>=2.3.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (3.2.3)
+Requirement already satisfied: python-dateutil>=2.7 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (2.9.0.post0)
+Requirement already satisfied: six>=1.5 in /home/fe111727/.local/lib/python3.12/site-packages (from python-dateutil>=2.7->matplotlib) (1.17.0)
+Set parameter TSPort to value 50039
+Set parameter TokenServer to value "license.itc.rwth-aachen.de"
+
+Solved nominal problem
+Nominal solution has objective 5621 with items [0, 4, 5, 11, 12, 14] and costs [ 672.  529.  679.  307.  914.  924.  754.  261.  621.  428.  350. 1053.
+ 1097.  145.  961.  704.  482.  384.  775.  557.]
+Disallowing elements [11] 
+
+Beginning optimisation:
+Potential objective range for CE: c_min: 5123 c_max: 6327 c_opt 5621 
+
+No CE but Counterexample found at objective value: 5021  with favoured domain objective: 5699
+5123 0 No Incumbent. LB: 0
+5124 0 No Incumbent. LB: 0
+5125 0 No Incumbent. LB: 0
+5126 0 No Incumbent. LB: 0
+5127 0 No Incumbent. LB: 0
+5128 0 No Incumbent. LB: 0
+5129 0 No Incumbent. LB: 0
+5130 0 No Incumbent. LB: 0
+5131 0 No Incumbent. LB: 0
+5132 0 No Incumbent. LB: 0
+5133 0 No Incumbent. LB: 0
+5134 0 No Incumbent. LB: 0
+5135 0 No Incumbent. LB: 0
+5136 0 No Incumbent. LB: 0
+5137 0 No Incumbent. LB: 0
+5138 0 No Incumbent. LB: 0
+5139 0 No Incumbent. LB: 0
+5140 0 No Incumbent. LB: 0
+5141 0 No Incumbent. LB: 0
+5142 0 No Incumbent. LB: 0
+5143 0 No Incumbent. LB: 0
+5144 0 No Incumbent. LB: 0
+5145 0 No Incumbent. LB: 0
+5146 0 No Incumbent. LB: 0
+5147 0 No Incumbent. LB: 0
+5148 0 No Incumbent. LB: 0
+5149 0 No Incumbent. LB: 0
+5150 0 No Incumbent. LB: 0
+5151 0 No Incumbent. LB: 0
+5152 0 No Incumbent. LB: 0
+5153 0 No Incumbent. LB: 0
+5154 0 No Incumbent. LB: 0
+5155 0 No Incumbent. LB: 0
+5156 0 No Incumbent. LB: 0
+5157 0 No Incumbent. LB: 0
+5158 0 No Incumbent. LB: 0
+5159 0 No Incumbent. LB: 0
+5160 0 No Incumbent. LB: 0
+5161 0 No Incumbent. LB: 0
+5162 0 No Incumbent. LB: 0
+5163 0 No Incumbent. LB: 0
+5164 0 No Incumbent. LB: 0
+5165 0 No Incumbent. LB: 0
+5166 0 No Incumbent. LB: 0
+5167 0 No Incumbent. LB: 0
+5168 0 No Incumbent. LB: 0
+5169 0 No Incumbent. LB: 0
+5170 0 No Incumbent. LB: 0
+5171 0 No Incumbent. LB: 0
+5172 0 No Incumbent. LB: 0
+5173 0 No Incumbent. LB: 0
+5174 0 No Incumbent. LB: 0
+5175 0 No Incumbent. LB: 0
+5176 0 No Incumbent. LB: 0
+5177 0 No Incumbent. LB: 0
+5178 0 No Incumbent. LB: 0
+5179 0 No Incumbent. LB: 0
+5180 0 No Incumbent. LB: 0
+5181 0 No Incumbent. LB: 0
+5182 0 No Incumbent. LB: 0
+5183 0 No Incumbent. LB: 0
+5184 0 No Incumbent. LB: 0
+5185 0 No Incumbent. LB: 0
+5186 0 No Incumbent. LB: 0
+5187 0 No Incumbent. LB: 0
+5188 0 No Incumbent. LB: 0
+5189 0 No Incumbent. LB: 0
+5190 0 No Incumbent. LB: 0
+5191 0 No Incumbent. LB: 0
+5192 0 No Incumbent. LB: 0
+5193 0 No Incumbent. LB: 0
+5194 0 No Incumbent. LB: 0
+5195 0 No Incumbent. LB: 0
+5196 0 No Incumbent. LB: 0
+5197 0 No Incumbent. LB: 0
+5198 0 No Incumbent. LB: 0
+5199 0 No Incumbent. LB: 0
+5200 0 No Incumbent. LB: 0
+5201 0 No Incumbent. LB: 0
+5202 0 No Incumbent. LB: 0
+5203 0 No Incumbent. LB: 0
+5204 0 No Incumbent. LB: 0
+5205 0 No Incumbent. LB: 0
+5206 0 No Incumbent. LB: 0
+5207 0 No Incumbent. LB: 0
+5208 0 No Incumbent. LB: 0
+5209 0 No Incumbent. LB: 0
+5210 0 No Incumbent. LB: 0
+5211 0 No Incumbent. LB: 0
+5212 0 No Incumbent. LB: 0
+5213 0 No Incumbent. LB: 0
+5214 0 No Incumbent. LB: 0
+5215 0 No Incumbent. LB: 0
+5216 0 No Incumbent. LB: 0
+5217 0 No Incumbent. LB: 0
+5218 0 No Incumbent. LB: 0
+5219 0 No Incumbent. LB: 0
+5220 0 No Incumbent. LB: 0
+5221 0 No Incumbent. LB: 0
+5222 0 No Incumbent. LB: 0
+5223 0 No Incumbent. LB: 0
+5224 0 No Incumbent. LB: 0
+5225 0 No Incumbent. LB: 0
+5226 0 No Incumbent. LB: 0
+5227 0 No Incumbent. LB: 0
+5228 0 No Incumbent. LB: 0
+5229 0 No Incumbent. LB: 0
+5230 0 No Incumbent. LB: 0
+5231 0 No Incumbent. LB: 0
+5232 0 No Incumbent. LB: 0
+5233 0 No Incumbent. LB: 0
+5234 0 No Incumbent. LB: 0
+5235 0 No Incumbent. LB: 0
+5236 0 No Incumbent. LB: 0
+5237 0 No Incumbent. LB: 0
+5238 0 No Incumbent. LB: 0
+5239 0 No Incumbent. LB: 0
+5240 0 No Incumbent. LB: 0
+5241 0 No Incumbent. LB: 0
+5242 0 No Incumbent. LB: 0
+5243 0 No Incumbent. LB: 0
+5244 0 No Incumbent. LB: 0
+5245 0 No Incumbent. LB: 0
+5246 0 No Incumbent. LB: 0
+5247 0 No Incumbent. LB: 0
+5248 0 No Incumbent. LB: 0
+5249 0 No Incumbent. LB: 0
+5250 0 No Incumbent. LB: 0
+5251 0 No Incumbent. LB: 0
+5252 0 No Incumbent. LB: 0
+5253 0 No Incumbent. LB: 0
+5254 0 No Incumbent. LB: 0
+5255 0 No Incumbent. LB: 0
+5256 0 No Incumbent. LB: 0
+5257 0 No Incumbent. LB: 0
+5258 0 No Incumbent. LB: 0
+5259 0 No Incumbent. LB: 0
+5260 0 No Incumbent. LB: 0
+5261 0 No Incumbent. LB: 0
+5262 0 No Incumbent. LB: 0
+5263 0 No Incumbent. LB: 0
+5264 0 No Incumbent. LB: 0
+5265 0 No Incumbent. LB: 0
+5266 0 No Incumbent. LB: 0
+5267 0 No Incumbent. LB: 0
+5268 0 No Incumbent. LB: 0
+5269 0 No Incumbent. LB: 0
+5270 0 No Incumbent. LB: 0
+5271 0 No Incumbent. LB: 0
+5272 0 No Incumbent. LB: 0
+5273 0 No Incumbent. LB: 0
+5274 0 No Incumbent. LB: 0
+5275 0 No Incumbent. LB: 0
+5276 0 No Incumbent. LB: 0
+5277 0 No Incumbent. LB: 0
+5278 0 No Incumbent. LB: 0
+5279 0 No Incumbent. LB: 0
+5280 0 No Incumbent. LB: 0
+5281 0 No Incumbent. LB: 0
+5282 0 No Incumbent. LB: 0
+5283 0 No Incumbent. LB: 0
+5284 0 No Incumbent. LB: 0
+5285 0 No Incumbent. LB: 0
+5286 0 No Incumbent. LB: 0
+5287 0 No Incumbent. LB: 0
+5288 0 No Incumbent. LB: 0
+5289 0 No Incumbent. LB: 0
+5290 0 No Incumbent. LB: 0
+5291 0 No Incumbent. LB: 0
+5292 0 No Incumbent. LB: 0
+5293 0 No Incumbent. LB: 0
+5294 0 No Incumbent. LB: 0
+5295 0 No Incumbent. LB: 0
+5296 0 No Incumbent. LB: 0
+5297 0 No Incumbent. LB: 0
+5298 0 No Incumbent. LB: 0
+5299 0 No Incumbent. LB: 0
+5300 0 No Incumbent. LB: 0
+5301 0 No Incumbent. LB: 0
+5302 0 No Incumbent. LB: 0
+5303 0 No Incumbent. LB: 0
+5304 0 No Incumbent. LB: 0
+5305 0 No Incumbent. LB: 0
+5306 0 No Incumbent. LB: 0
+5307 0 No Incumbent. LB: 0
+5308 0 No Incumbent. LB: 0
+5309 0 No Incumbent. LB: 0
+5310 0 No Incumbent. LB: 0
+5311 0 No Incumbent. LB: 0
+5312 0 No Incumbent. LB: 0
+5313 0 No Incumbent. LB: 0
+5314 0 No Incumbent. LB: 0
+5315 0 No Incumbent. LB: 0
+5316 0 No Incumbent. LB: 0
+5317 0 No Incumbent. LB: 0
+5318 0 No Incumbent. LB: 0
+5319 0 No Incumbent. LB: 0
+5320 0 No Incumbent. LB: 0
+5321 0 No Incumbent. LB: 0
+5322 0 No Incumbent. LB: 0
+5323 0 No Incumbent. LB: 0
+5324 0 No Incumbent. LB: 0
+5325 0 No Incumbent. LB: 0
+5326 0 No Incumbent. LB: 0
+5327 0 No Incumbent. LB: 0
+5328 0 No Incumbent. LB: 0
+5329 0 No Incumbent. LB: 0
+5330 0 No Incumbent. LB: 0
+5331 0 No Incumbent. LB: 0
+5332 0 No Incumbent. LB: 0
+5333 0 No Incumbent. LB: 0
+5334 0 No Incumbent. LB: 0
+5335 0 No Incumbent. LB: 0
+5336 0 No Incumbent. LB: 0
+5337 0 No Incumbent. LB: 0
+5338 0 No Incumbent. LB: 0
+5339 0 No Incumbent. LB: 0
+5340 0 No Incumbent. LB: 0
+5341 0 No Incumbent. LB: 0
+5342 0 No Incumbent. LB: 0
+5343 0 No Incumbent. LB: 0
+5344 0 No Incumbent. LB: 0
+5345 0 No Incumbent. LB: 0
+5346 0 No Incumbent. LB: 0
+5347 0 No Incumbent. LB: 0
+5348 0 No Incumbent. LB: 0
+5349 0 No Incumbent. LB: 0
+5350 0 No Incumbent. LB: 0
+5351 0 No Incumbent. LB: 0
+5352 0 No Incumbent. LB: 0
+5353 0 No Incumbent. LB: 0
+5354 0 No Incumbent. LB: 0
+5355 0 No Incumbent. LB: 0
+5356 0 No Incumbent. LB: 0
+5357 0 No Incumbent. LB: 0
+5358 0 No Incumbent. LB: 0
+5359 0 No Incumbent. LB: 0
+5360 0 No Incumbent. LB: 0
+5361 0 No Incumbent. LB: 0
+5362 0 No Incumbent. LB: 0
+5363 0 No Incumbent. LB: 0
+5364 0 No Incumbent. LB: 0
+5365 0 No Incumbent. LB: 0
+5366 0 No Incumbent. LB: 0
+5367 0 No Incumbent. LB: 0
+5368 0 No Incumbent. LB: 0
+5369 0 No Incumbent. LB: 0
+5370 0 No Incumbent. LB: 0
+5371 0 No Incumbent. LB: 0
+5372 0 No Incumbent. LB: 0
+5373 0 No Incumbent. LB: 0
+5374 0 No Incumbent. LB: 0
+5375 0 No Incumbent. LB: 0
+Strong CE found at objective value: 5375
+ACTUALLY found a CE. Cost 224.0 Solution: [4, 5, 12, 14, 15, 18]
+    Found new incumbent at  5375  with objective 224 , LB 0 
+
+    New weights: [572, 429, 579, 207, 842, 865, 654, 161, 521, 328, 250, 953, 1046, 45, 904, 634, 382, 284, 708, 457]
+5376 0 Incumbent: 224 LB: 0
+5377 0 Incumbent: 224 LB: 0
+5378 0 Incumbent: 224 LB: 0
+5379 0 Incumbent: 224 LB: 0
+5380 0 Incumbent: 224 LB: 0
+5381 0 Incumbent: 224 LB: 0
+5382 0 Incumbent: 224 LB: 0
+5383 0 Incumbent: 224 LB: 0
+5384 0 Incumbent: 224 LB: 0
+5385 0 Incumbent: 224 LB: 0
+5386 0 Incumbent: 224 LB: 0
+5387 0 Incumbent: 224 LB: 0
+5388 0 Incumbent: 224 LB: 0
+5389 0 Incumbent: 224 LB: 0
+5390 0 Incumbent: 224 LB: 0
+5391 0 Incumbent: 224 LB: 0
+5392 0 Incumbent: 224 LB: 0
+5393 0 Incumbent: 224 LB: 0
+5394 0 Incumbent: 224 LB: 0
+5395 0 Incumbent: 224 LB: 0
+5396 0 Incumbent: 224 LB: 0
+5397 0 Incumbent: 224 LB: 0
+5398 0 Incumbent: 224 LB: 0
+5399 0 Incumbent: 224 LB: 0
+5400 0 Incumbent: 224 LB: 0
+5401 0 Incumbent: 224 LB: 0
+5402 0 Incumbent: 224 LB: 0
+5403 0 Incumbent: 224 LB: 0
+5404 0 Incumbent: 224 LB: 0
+5405 0 Incumbent: 224 LB: 0
+5406 0 Incumbent: 224 LB: 0
+5407 0 Incumbent: 224 LB: 0
+5408 0 Incumbent: 224 LB: 0
+5409 0 Incumbent: 224 LB: 0
+5410 0 Incumbent: 224 LB: 0
+5411 0 Incumbent: 224 LB: 0
+5412 0 Incumbent: 224 LB: 0
+5413 0 Incumbent: 224 LB: 0
+5414 0 Incumbent: 224 LB: 0
+5415 0 Incumbent: 224 LB: 0
+5416 0 Incumbent: 224 LB: 0
+5417 0 Incumbent: 224 LB: 0
+5418 0 Incumbent: 224 LB: 0
+5419 0 Incumbent: 224 LB: 0
+5420 0 Incumbent: 224 LB: 0
+5421 0 Incumbent: 224 LB: 0
+5422 0 Incumbent: 224 LB: 0
+5423 0 Incumbent: 224 LB: 0
+5424 0 Incumbent: 224 LB: 0
+5425 0 Incumbent: 224 LB: 0
+Strong CE found at objective value: 5425
+ACTUALLY found a CE. Cost 174.0 Solution: [4, 5, 6, 12, 14, 18]
+    Found new incumbent at  5425  with objective 174 , LB 0 
+
+    New weights: [572, 429, 579, 207, 814, 841, 686, 161, 521, 328, 250, 953, 1046, 45, 904, 604, 382, 284, 708, 457]
+5426 0 Incumbent: 174 LB: 0
+5427 0 Incumbent: 174 LB: 0
+5428 0 Incumbent: 174 LB: 0
+5429 0 Incumbent: 174 LB: 0
+5430 0 Incumbent: 174 LB: 0
+5431 0 Incumbent: 174 LB: 0
+5432 0 Incumbent: 174 LB: 0
+5433 0 Incumbent: 174 LB: 0
+5434 0 Incumbent: 174 LB: 0
+5435 0 Incumbent: 174 LB: 0
+5436 0 Incumbent: 174 LB: 0
+5437 0 Incumbent: 174 LB: 0
+5438 0 Incumbent: 174 LB: 0
+5439 0 Incumbent: 174 LB: 0
+5440 0 Incumbent: 174 LB: 0
+5441 0 Incumbent: 174 LB: 0
+5442 0 Incumbent: 174 LB: 0
+5443 0 Incumbent: 174 LB: 0
+5444 0 Incumbent: 174 LB: 0
+5445 0 Incumbent: 174 LB: 0
+5446 0 Incumbent: 174 LB: 0
+5447 0 Incumbent: 174 LB: 0
+5448 0 Incumbent: 174 LB: 0
+5449 0 Incumbent: 174 LB: 0
+5450 0 Incumbent: 174 LB: 0
+5451 0 Incumbent: 174 LB: 0
+5452 0 Incumbent: 174 LB: 0
+5453 0 Incumbent: 174 LB: 0
+5454 0 Incumbent: 174 LB: 0
+5455 0 Incumbent: 174 LB: 0
+5456 0 Incumbent: 174 LB: 0
+5457 0 Incumbent: 174 LB: 0
+5458 0 Incumbent: 174 LB: 0
+5459 0 Incumbent: 174 LB: 0
+5460 0 Incumbent: 174 LB: 0
+5461 0 Incumbent: 174 LB: 0
+5462 0 Incumbent: 174 LB: 0
+5463 0 Incumbent: 174 LB: 0
+5464 0 Incumbent: 174 LB: 0
+5465 0 Incumbent: 174 LB: 0
+5466 0 Incumbent: 174 LB: 0
+5467 0 Incumbent: 174 LB: 0
+5468 0 Incumbent: 174 LB: 0
+5469 0 Incumbent: 174 LB: 0
+5470 0 Incumbent: 174 LB: 0
+5471 0 Incumbent: 174 LB: 0
+5472 0 Incumbent: 174 LB: 0
+5473 0 Incumbent: 174 LB: 0
+5474 0 Incumbent: 174 LB: 0
+5475 0 Incumbent: 174 LB: 0
+5476 0 Incumbent: 174 LB: 0
+5477 0 Incumbent: 174 LB: 0
+5478 0 Incumbent: 174 LB: 0
+5479 0 Incumbent: 174 LB: 0
+5480 0 Incumbent: 174 LB: 0
+5481 0 Incumbent: 174 LB: 0
+5482 0 Incumbent: 174 LB: 0
+5483 0 Incumbent: 174 LB: 0
+5484 0 Incumbent: 174 LB: 0
+5485 0 Incumbent: 174 LB: 0
+5486 0 Incumbent: 174 LB: 0
+5487 0 Incumbent: 174 LB: 0
+5488 0 Incumbent: 174 LB: 0
+5489 0 Incumbent: 174 LB: 0
+5490 0 Incumbent: 174 LB: 0
+5491 0 Incumbent: 174 LB: 0
+5492 0 Incumbent: 174 LB: 0
+5493 0 Incumbent: 174 LB: 0
+5494 0 Incumbent: 174 LB: 0
+5495 0 Incumbent: 174 LB: 0
+5496 0 Incumbent: 174 LB: 0
+5497 0 Incumbent: 174 LB: 0
+5498 0 Incumbent: 174 LB: 0
+5499 0 Incumbent: 174 LB: 0
+5500 0 Incumbent: 174 LB: 0
+5501 0 Incumbent: 174 LB: 0
+5502 0 Incumbent: 174 LB: 0
+5503 0 Incumbent: 174 LB: 0
+5504 0 Incumbent: 174 LB: 0
+5505 0 Incumbent: 174 LB: 0
+5506 0 Incumbent: 174 LB: 0
+5507 0 Incumbent: 174 LB: 0
+5508 0 Incumbent: 174 LB: 0
+5509 0 Incumbent: 174 LB: 0
+5510 0 Incumbent: 174 LB: 0
+5511 0 Incumbent: 174 LB: 0
+5512 0 Incumbent: 174 LB: 0
+5513 0 Incumbent: 174 LB: 0
+5514 0 Incumbent: 174 LB: 0
+5515 0 Incumbent: 174 LB: 0
+5516 0 Incumbent: 174 LB: 0
+5517 0 Incumbent: 174 LB: 0
+5518 0 Incumbent: 174 LB: 0
+5519 0 Incumbent: 174 LB: 0
+5520 0 Incumbent: 174 LB: 0
+5521 0 Incumbent: 174 LB: 0
+5522 0 Incumbent: 174 LB: 0
+5523 0 Incumbent: 174 LB: 0
+5524 0 Incumbent: 174 LB: 0
+5525 0 Incumbent: 174 LB: 0
+No CE but Counterexample found at objective value: 5002  with favoured domain objective: 5525
+No CE found, adding cut 1 [2, 5, 6, 11, 12, 14]
+No CE but Counterexample found at objective value: 5004  with favoured domain objective: 5525
+No CE found, adding cut 2 [4, 5, 6, 11, 12, 18]
+No CE but Counterexample found at objective value: 5023  with favoured domain objective: 5525
+No CE found, adding cut 3 [1, 4, 5, 11, 12, 14]
+No CE but Counterexample found at objective value: 5001  with favoured domain objective: 5525
+No CE found, adding cut 4 [2, 5, 11, 12, 14, 18]
+No CE but Counterexample found at objective value: 5026  with favoured domain objective: 5525
+No CE found, adding cut 5 [4, 5, 11, 12, 14, 19]
+Strong CE found at objective value: 5525
+ACTUALLY found a CE. Cost 174.0 Solution: [0, 2, 4, 5, 6, 8, 14]
+5526 0 Incumbent: 174 LB: 0
+No CE but Counterexample found at objective value: 5004  with favoured domain objective: 5526
+No CE found, adding cut 6 [0, 4, 11, 12, 14, 18]
+No CE but Counterexample found at objective value: 5036  with favoured domain objective: 5526
+No CE found, adding cut 7 [5, 11, 12, 14, 15, 18]
+No CE but Counterexample found at objective value: 5017  with favoured domain objective: 5526
+No CE found, adding cut 8 [4, 11, 12, 14, 15, 18]
+5527 0 Incumbent: 174 LB: 0
+5528 0 Incumbent: 174 LB: 0
+5529 0 Incumbent: 174 LB: 0
+Strong CE found at objective value: 5529
+ACTUALLY found a CE. Cost 170.0 Solution: [0, 1, 4, 5, 6, 14, 18]
+    Found new incumbent at  5529  with objective 170 , LB 0 
+
+    New weights: [600, 447, 579, 207, 830, 824, 686, 161, 521, 328, 250, 953, 997, 45, 904, 604, 382, 284, 708, 457]
+5530 0 Incumbent: 170 LB: 0
+No CE but Counterexample found at objective value: 5008  with favoured domain objective: 5530
+No CE found, adding cut 9 [4, 6, 11, 12, 14, 15]
+5531 0 Incumbent: 170 LB: 0
+5532 0 Incumbent: 170 LB: 0
+5533 0 Incumbent: 170 LB: 0
+Strong CE found at objective value: 5533
+ACTUALLY found a CE. Cost 166.0 Solution: [2, 4, 8, 12, 14, 15, 19]
+    Found new incumbent at  5533  with objective 166 , LB 0 
+
+    New weights: [572, 429, 607, 207, 820, 824, 654, 161, 547, 328, 250, 953, 1018, 45, 904, 624, 382, 284, 675, 479]
+5534 0 Incumbent: 166 LB: 0
+5535 0 Incumbent: 166 LB: 0
+5536 0 Incumbent: 166 LB: 0
+No CE but Counterexample found at objective value: 5001  with favoured domain objective: 5536
+No CE found, adding cut 10 [2, 4, 6, 11, 12, 14]
+No CE but Counterexample found at objective value: 5005  with favoured domain objective: 5536
+No CE found, adding cut 11 [5, 6, 11, 12, 14, 15]
+No CE but Counterexample found at objective value: 5001  with favoured domain objective: 5536
+No CE found, adding cut 12 [2, 4, 11, 12, 14, 18]
+Strong CE found at objective value: 5536
+ACTUALLY found a CE. Cost 163.0 Solution: [1, 2, 4, 5, 6, 14, 18]
+    Found new incumbent at  5536  with objective 163 , LB 0 
+
+    New weights: [572, 450, 607, 207, 851, 826, 686, 161, 521, 328, 250, 953, 997, 45, 904, 604, 382, 284, 675, 457]
+5537 0 Incumbent: 163 LB: 0
+Strong CE found at objective value: 5537
+ACTUALLY found a CE. Cost 162.0 Solution: [0, 4, 6, 8, 12, 15, 18]
+    Found new incumbent at  5537  with objective 162 , LB 0 
+
+    New weights: [600, 429, 579, 207, 830, 824, 686, 161, 547, 328, 250, 953, 997, 45, 861, 631, 382, 284, 708, 457]
+5538 0 Incumbent: 162 LB: 0
+5539 0 Incumbent: 162 LB: 0
+Strong CE found at objective value: 5539
+ACTUALLY found a CE. Cost 162.0 Solution: [0, 4, 5, 8, 10, 12, 14]
+5540 0 Incumbent: 162 LB: 0
+Strong CE found at objective value: 5540
+ACTUALLY found a CE. Cost 159.0 Solution: [4, 6, 12, 14, 16, 18, 19]
+    Found new incumbent at  5540  with objective 159 , LB 0 
+
+    New weights: [572, 429, 579, 207, 816, 824, 686, 161, 521, 328, 250, 953, 1022, 45, 904, 604, 401, 284, 691, 479]
+5541 0 Incumbent: 159 LB: 0
+5542 0 Incumbent: 159 LB: 0
+5543 0 Incumbent: 159 LB: 0
+Strong CE found at objective value: 5543
+ACTUALLY found a CE. Cost 156.0 Solution: [2, 5, 8, 12, 14, 15, 19]
+    Found new incumbent at  5543  with objective 156 , LB 0 
+
+    New weights: [572, 429, 607, 207, 814, 865, 654, 161, 543, 328, 250, 953, 1010, 45, 861, 634, 382, 284, 675, 479]
+5544 0 Incumbent: 156 LB: 0
+Strong CE found at objective value: 5544
+ACTUALLY found a CE. Cost 155.0 Solution: [2, 4, 6, 8, 12, 15, 18]
+    Found new incumbent at  5544  with objective 155 , LB 0 
+
+    New weights: [572, 429, 607, 207, 814, 824, 686, 161, 547, 328, 250, 953, 1036, 45, 861, 634, 382, 284, 675, 457]
+5545 0 Incumbent: 155 LB: 0
+5546 0 Incumbent: 155 LB: 0
+Strong CE found at objective value: 5546
+ACTUALLY found a CE. Cost 153.0 Solution: [2, 4, 5, 6, 8, 12, 19]
+    Found new incumbent at  5546  with objective 153 , LB 0 
+
+    New weights: [572, 429, 607, 207, 854, 854, 661, 161, 547, 328, 250, 953, 997, 45, 861, 604, 382, 284, 675, 479]
+5547 0 Incumbent: 153 LB: 0
+Strong CE found at objective value: 5547
+ACTUALLY found a CE. Cost 152.0 Solution: [0, 5, 6, 8, 12, 15, 18]
+    Found new incumbent at  5547  with objective 152 , LB 0 
+
+    New weights: [587, 429, 579, 207, 814, 865, 686, 161, 547, 328, 250, 953, 997, 45, 861, 634, 382, 284, 683, 457]
+5548 0 Incumbent: 152 LB: 0
+Strong CE found at objective value: 5548
+ACTUALLY found a CE. Cost 151.0 Solution: [0, 1, 4, 6, 8, 12, 14]
+    Found new incumbent at  5548  with objective 151 , LB 0 
+
+    New weights: [572, 450, 579, 207, 843, 824, 686, 161, 547, 328, 250, 953, 997, 45, 904, 604, 382, 284, 675, 457]
+5549 0 Incumbent: 151 LB: 0
+5550 0 Incumbent: 151 LB: 0
+Strong CE found at objective value: 5550
+ACTUALLY found a CE. Cost 149.0 Solution: [1, 4, 5, 10, 12, 14, 18]
+    Found new incumbent at  5550  with objective 149 , LB 0 
+
+    New weights: [572, 450, 579, 207, 846, 849, 654, 161, 521, 328, 262, 953, 997, 45, 896, 604, 382, 284, 699, 457]
+5551 0 Incumbent: 149 LB: 0
+5552 0 Incumbent: 149 LB: 0
+5553 0 Incumbent: 149 LB: 0
+Strong CE found at objective value: 5553
+ACTUALLY found a CE. Cost 146.0 Solution: [4, 5, 7, 8, 12, 14, 18]
+    Found new incumbent at  5553  with objective 146 , LB 0 
+
+    New weights: [572, 429, 579, 207, 845, 842, 654, 169, 547, 328, 250, 953, 997, 45, 904, 604, 382, 284, 695, 457]
+5554 0 Incumbent: 146 LB: 0
+Strong CE found at objective value: 5554
+ACTUALLY found a CE. Cost 145.0 Solution: [2, 5, 6, 8, 12, 15, 18]
+    Found new incumbent at  5554  with objective 145 , LB 0 
+
+    New weights: [572, 429, 595, 207, 814, 865, 686, 161, 547, 328, 250, 953, 997, 45, 861, 634, 382, 284, 675, 457]
+5555 0 Incumbent: 145 LB: 0
+No CE but Counterexample found at objective value: 5051  with favoured domain objective: 5555
+No CE found, adding cut 13 [4, 6, 11, 12, 14, 18]
+5556 0 Incumbent: 145 LB: 0
+Strong CE found at objective value: 5556
+ACTUALLY found a CE. Cost 143.0 Solution: [0, 1, 2, 4, 12, 14, 15]
+    Found new incumbent at  5556  with objective 143 , LB 0 
+
+    New weights: [600, 442, 607, 207, 854, 824, 654, 161, 521, 328, 250, 953, 1001, 45, 861, 634, 382, 284, 675, 457]
+5557 0 Incumbent: 143 LB: 0
+Strong CE found at objective value: 5557
+ACTUALLY found a CE. Cost 142.0 Solution: [2, 4, 5, 6, 8, 14, 15]
+    Found new incumbent at  5557  with objective 142 , LB 0 
+
+    New weights: [572, 429, 607, 207, 818, 865, 654, 161, 547, 328, 250, 953, 997, 45, 901, 607, 382, 284, 675, 457]
+5558 0 Incumbent: 142 LB: 0
+Strong CE found at objective value: 5558
+ACTUALLY found a CE. Cost 141.0 Solution: [0, 1, 5, 6, 8, 12, 14]
+    Found new incumbent at  5558  with objective 141 , LB 0 
+
+    New weights: [600, 450, 579, 207, 814, 865, 655, 161, 528, 328, 250, 953, 997, 45, 904, 604, 382, 284, 675, 457]
+5559 0 Incumbent: 141 LB: 0
+5560 0 Incumbent: 141 LB: 0
+Strong CE found at objective value: 5560
+ACTUALLY found a CE. Cost 139.0 Solution: [0, 4, 5, 8, 12, 18, 19]
+    Found new incumbent at  5560  with objective 139 , LB 0 
+
+    New weights: [600, 429, 579, 207, 854, 865, 654, 161, 540, 328, 250, 953, 997, 45, 861, 604, 382, 284, 675, 468]
+5561 0 Incumbent: 139 LB: 0
+5562 0 Incumbent: 139 LB: 0
+5563 0 Incumbent: 139 LB: 0
+5564 0 Incumbent: 139 LB: 0
+Weak but no strong CE, adding ineqality to seperate non-favoured solution.
+No CE found, adding cut 14 [5, 6, 11, 12, 14, 18]
+Strong CE found at objective value: 5564
+ACTUALLY found a CE. Cost 135.0 Solution: [1, 4, 5, 8, 12, 15, 18]
+    Found new incumbent at  5564  with objective 135 , LB 0 
+
+    New weights: [572, 450, 579, 207, 854, 842, 654, 161, 547, 328, 250, 953, 997, 45, 861, 634, 382, 284, 675, 457]
+5565 0 Incumbent: 135 LB: 0
+5566 0 Incumbent: 135 LB: 0
+Strong CE found at objective value: 5566
+ACTUALLY found a CE. Cost 133.0 Solution: [0, 1, 2, 5, 12, 14, 15]
+    Found new incumbent at  5566  with objective 133 , LB 0 
+
+    New weights: [600, 450, 607, 207, 814, 850, 654, 161, 521, 328, 250, 953, 997, 45, 861, 634, 382, 284, 675, 457]
+5567 0 Incumbent: 133 LB: 0
+Strong CE found at objective value: 5567
+ACTUALLY found a CE. Cost 132.0 Solution: [2, 4, 5, 8, 12, 18, 19]
+    Found new incumbent at  5567  with objective 132 , LB 0 
+
+    New weights: [572, 429, 607, 207, 854, 854, 654, 161, 533, 328, 250, 953, 997, 45, 861, 604, 382, 284, 675, 479]
+5568 0 Incumbent: 132 LB: 0
+Strong CE found at objective value: 5568
+ACTUALLY found a CE. Cost 131.0 Solution: [0, 4, 5, 12, 15, 16, 18]
+    Found new incumbent at  5568  with objective 131 , LB 0 
+
+    New weights: [580, 429, 579, 207, 854, 858, 654, 161, 521, 328, 250, 953, 997, 45, 861, 634, 401, 284, 675, 457]
+5569 0 Incumbent: 131 LB: 0
+Strong CE found at objective value: 5569
+ACTUALLY found a CE. Cost 130.0 Solution: [0, 1, 2, 4, 5, 6, 12]
+    Found new incumbent at  5569  with objective 130 , LB 0 
+
+    New weights: [579, 450, 607, 207, 854, 858, 654, 161, 521, 328, 250, 953, 997, 45, 861, 604, 382, 284, 675, 457]
+5570 0 Incumbent: 130 LB: 0
+5571 0 Incumbent: 130 LB: 0
+No CE but Counterexample found at objective value: 5062  with favoured domain objective: 5571
+No CE found, adding cut 15 [4, 5, 8, 11, 12, 14]
+5572 0 Incumbent: 130 LB: 0
+5573 0 Incumbent: 130 LB: 0
+5574 0 Incumbent: 130 LB: 0
+5575 0 Incumbent: 130 LB: 0
+Strong CE found at objective value: 5575
+ACTUALLY found a CE. Cost 124.0 Solution: [2, 4, 5, 12, 15, 16, 18]
+    Found new incumbent at  5575  with objective 124 , LB 0 
+
+    New weights: [572, 429, 601, 207, 833, 833, 654, 161, 521, 328, 250, 953, 997, 45, 861, 634, 401, 284, 700, 457]
+5576 0 Incumbent: 124 LB: 0
+5577 0 Incumbent: 124 LB: 0
+5578 0 Incumbent: 124 LB: 0
+Strong CE found at objective value: 5578
+ACTUALLY found a CE. Cost 123.0 Solution: [2, 4, 5, 8, 14, 15, 18]
+    Found new incumbent at  5578  with objective 123 , LB 0 
+
+    New weights: [572, 429, 607, 207, 827, 824, 654, 161, 538, 328, 250, 953, 995, 45, 861, 634, 382, 284, 708, 457]
+5579 0 Incumbent: 123 LB: 0
+5580 0 Incumbent: 123 LB: 0
+Strong CE found at objective value: 5580
+ACTUALLY found a CE. Cost 119.0 Solution: [0, 2, 4, 12, 14, 16, 18]
+    Found new incumbent at  5580  with objective 119 , LB 0 
+
+    New weights: [600, 429, 607, 207, 842, 824, 654, 161, 521, 328, 250, 953, 997, 45, 861, 604, 401, 284, 691, 457]
+5581 0 Incumbent: 119 LB: 0
+5582 0 Incumbent: 119 LB: 0
+5583 0 Incumbent: 119 LB: 0
+5584 0 Incumbent: 119 LB: 0
+Strong CE found at objective value: 5584
+ACTUALLY found a CE. Cost 115.0 Solution: [0, 4, 6, 12, 14, 15, 16]
+    Found new incumbent at  5584  with objective 115 , LB 0 
+
+    New weights: [600, 429, 579, 207, 824, 824, 670, 161, 521, 328, 250, 953, 1015, 45, 861, 628, 401, 284, 675, 457]
+5585 0 Incumbent: 115 LB: 0
+5586 0 Incumbent: 115 LB: 0
+5587 0 Incumbent: 115 LB: 0
+5588 0 Incumbent: 115 LB: 0
+5589 0 Incumbent: 115 LB: 0
+Strong CE found at objective value: 5589
+ACTUALLY found a CE. Cost 114.0 Solution: [4, 5, 6, 14, 15, 18, 19]
+    Found new incumbent at  5589  with objective 114 , LB 0 
+
+    New weights: [572, 429, 579, 207, 835, 835, 654, 161, 520, 328, 250, 953, 994, 45, 861, 634, 382, 284, 701, 479]
+5590 0 Incumbent: 114 LB: 0
+Strong CE found at objective value: 5590
+ACTUALLY found a CE. Cost 109.0 Solution: [0, 2, 5, 12, 14, 16, 18]
+    Found new incumbent at  5590  with objective 109 , LB 0 
+
+    New weights: [600, 429, 607, 207, 814, 824, 654, 161, 521, 328, 250, 953, 997, 45, 889, 604, 401, 284, 681, 457]
+5591 0 Incumbent: 109 LB: 0
+Strong CE found at objective value: 5591
+ACTUALLY found a CE. Cost 108.0 Solution: [2, 4, 6, 12, 14, 15, 16]
+    Found new incumbent at  5591  with objective 108 , LB 0 
+
+    New weights: [572, 429, 607, 207, 842, 824, 657, 161, 521, 328, 250, 953, 997, 45, 861, 634, 401, 284, 675, 457]
+5592 0 Incumbent: 108 LB: 0
+Strong CE found at objective value: 5592
+ACTUALLY found a CE. Cost 107.0 Solution: [4, 5, 8, 12, 15, 18, 19]
+    Found new incumbent at  5592  with objective 107 , LB 0 
+
+    New weights: [572, 429, 579, 207, 814, 824, 654, 161, 547, 328, 250, 953, 998, 45, 861, 634, 382, 284, 708, 474]
+5593 0 Incumbent: 107 LB: 0
+Strong CE found at objective value: 5593
+ACTUALLY found a CE. Cost 106.0 Solution: [2, 5, 6, 8, 12, 14, 19]
+    Found new incumbent at  5593  with objective 106 , LB 0 
+
+    New weights: [572, 429, 607, 207, 814, 830, 682, 161, 543, 328, 250, 953, 997, 45, 861, 604, 382, 284, 675, 479]
+5594 0 Incumbent: 106 LB: 0
+Strong CE found at objective value: 5594
+ACTUALLY found a CE. Cost 105.0 Solution: [0, 5, 6, 12, 14, 15, 16]
+    Found new incumbent at  5594  with objective 105 , LB 0 
+
+    New weights: [600, 429, 579, 207, 814, 852, 660, 161, 521, 328, 250, 953, 997, 45, 861, 634, 395, 284, 675, 457]
+5595 0 Incumbent: 105 LB: 0
+Strong CE found at objective value: 5595
+ACTUALLY found a CE. Cost 104.0 Solution: [0, 2, 4, 6, 12, 15, 18]
+    Found new incumbent at  5595  with objective 104 , LB 0 
+
+    New weights: [600, 429, 581, 207, 826, 824, 686, 161, 521, 328, 250, 953, 997, 45, 861, 634, 382, 284, 675, 457]
+5596 0 Incumbent: 104 LB: 0
+5597 0 Incumbent: 104 LB: 0
+Strong CE found at objective value: 5597
+ACTUALLY found a CE. Cost 102.0 Solution: [0, 2, 4, 5, 6, 12, 19]
+    Found new incumbent at  5597  with objective 102 , LB 0 
+
+    New weights: [572, 429, 607, 207, 833, 833, 679, 161, 521, 328, 250, 953, 997, 45, 861, 604, 382, 284, 675, 478]
+5598 0 Incumbent: 102 LB: 0
+5599 0 Incumbent: 102 LB: 0
+5600 0 Incumbent: 102 LB: 0
+5601 0 Incumbent: 102 LB: 0
+Strong CE found at objective value: 5601
+ACTUALLY found a CE. Cost 98.0 Solution: [1, 2, 4, 5, 6, 12, 15]
+    Found new incumbent at  5601  with objective 98 , LB 0 
+
+    New weights: [572, 429, 601, 207, 826, 826, 686, 161, 521, 328, 250, 953, 997, 45, 861, 634, 382, 284, 675, 457]
+5602 0 Incumbent: 98 LB: 0
+5603 0 Incumbent: 98 LB: 0
+5604 0 Incumbent: 98 LB: 0
+Strong CE found at objective value: 5604
+ACTUALLY found a CE. Cost 95.0 Solution: [2, 4, 8, 12, 14, 18, 19]
+    Found new incumbent at  5604  with objective 95 , LB 0 
+
+    New weights: [572, 429, 607, 207, 816, 824, 654, 161, 547, 328, 250, 953, 997, 45, 861, 604, 382, 284, 708, 463]
+5605 0 Incumbent: 95 LB: 0
+Strong CE found at objective value: 5605
+ACTUALLY found a CE. Cost 94.0 Solution: [0, 2, 5, 6, 12, 15, 18]
+    Found new incumbent at  5605  with objective 94 , LB 0 
+
+    New weights: [600, 429, 581, 207, 814, 852, 654, 161, 521, 328, 250, 953, 997, 45, 861, 634, 382, 284, 681, 457]
+5606 0 Incumbent: 94 LB: 0
+Strong CE found at objective value: 5606
+ACTUALLY found a CE. Cost 93.0 Solution: [0, 1, 2, 4, 6, 12, 14]
+    Found new incumbent at  5606  with objective 93 , LB 0 
+
+    New weights: [600, 450, 607, 207, 814, 824, 654, 161, 521, 328, 250, 953, 1013, 45, 861, 604, 382, 284, 675, 457]
+5607 0 Incumbent: 93 LB: 0
+Strong CE found at objective value: 5607
+ACTUALLY found a CE. Cost 92.0 Solution: [0, 4, 5, 12, 14, 16, 19]
+    Found new incumbent at  5607  with objective 92 , LB 0 
+
+    New weights: [600, 429, 579, 207, 814, 847, 654, 161, 521, 328, 250, 953, 997, 45, 861, 604, 401, 284, 675, 479]
+5608 0 Incumbent: 92 LB: 0
+Strong CE found at objective value: 5608
+ACTUALLY found a CE. Cost 91.0 Solution: [4, 6, 8, 12, 14, 15, 19]
+    Found new incumbent at  5608  with objective 91 , LB 0 
+
+    New weights: [572, 429, 579, 207, 814, 824, 667, 161, 547, 328, 250, 953, 997, 45, 861, 634, 382, 284, 675, 479]
+5609 0 Incumbent: 91 LB: 0
+5610 0 Incumbent: 91 LB: 0
+5611 0 Incumbent: 91 LB: 0
+Strong CE found at objective value: 5611
+ACTUALLY found a CE. Cost 88.0 Solution: [1, 5, 8, 12, 14, 15, 18]
+    Found new incumbent at  5611  with objective 88 , LB 0 
+
+    New weights: [572, 450, 579, 207, 814, 824, 654, 161, 524, 328, 250, 953, 997, 45, 886, 634, 382, 284, 684, 457]
+5612 0 Incumbent: 88 LB: 0
+Strong CE found at objective value: 5612
+ACTUALLY found a CE. Cost 87.0 Solution: [2, 4, 12, 14, 15, 16, 18]
+    Found new incumbent at  5612  with objective 87 , LB 0 
+
+    New weights: [572, 429, 607, 207, 825, 824, 654, 161, 521, 328, 250, 953, 997, 45, 861, 604, 397, 284, 708, 457]
+5613 0 Incumbent: 87 LB: 0
+5614 0 Incumbent: 87 LB: 0
+Strong CE found at objective value: 5614
+ACTUALLY found a CE. Cost 85.0 Solution: [2, 5, 8, 12, 14, 18, 19]
+    Found new incumbent at  5614  with objective 85 , LB 0 
+
+    New weights: [572, 429, 604, 207, 814, 825, 654, 161, 547, 328, 250, 953, 997, 45, 861, 604, 382, 284, 708, 457]
+5615 0 Incumbent: 85 LB: 0
+Strong CE found at objective value: 5615
+ACTUALLY found a CE. Cost 84.0 Solution: [0, 5, 12, 14, 15, 16, 18]
+    Found new incumbent at  5615  with objective 84 , LB 0 
+
+    New weights: [573, 429, 579, 207, 814, 825, 654, 161, 521, 328, 250, 953, 997, 45, 861, 634, 401, 284, 708, 457]
+5616 0 Incumbent: 84 LB: 0
+Strong CE found at objective value: 5616
+ACTUALLY found a CE. Cost 83.0 Solution: [0, 1, 2, 5, 6, 12, 14]
+    Found new incumbent at  5616  with objective 83 , LB 0 
+
+    New weights: [600, 429, 606, 207, 814, 824, 654, 161, 521, 328, 250, 953, 1025, 45, 861, 604, 382, 284, 675, 457]
+5617 0 Incumbent: 83 LB: 0
+5618 0 Incumbent: 83 LB: 0
+Strong CE found at objective value: 5618
+ACTUALLY found a CE. Cost 81.0 Solution: [0, 4, 5, 6, 12, 16, 18]
+    Found new incumbent at  5618  with objective 81 , LB 0 
+
+    New weights: [581, 429, 579, 207, 833, 833, 679, 161, 521, 328, 250, 953, 997, 45, 861, 604, 401, 284, 675, 457]
+5619 0 Incumbent: 81 LB: 0
+5620 0 Incumbent: 81 LB: 0
+5621 0 Incumbent: 81 LB: 0
+Weak but no strong CE, adding ineqality to seperate non-favoured solution.
+No CE found, adding cut 16 [0, 4, 5, 11, 12, 14]
+5622 0 Incumbent: 81 LB: 23
+5623 0 Incumbent: 81 LB: 23
+5624 0 Incumbent: 81 LB: 23
+5625 0 Incumbent: 81 LB: 23
+5626 0 Incumbent: 81 LB: 23
+5627 0 Incumbent: 81 LB: 23
+5628 0 Incumbent: 81 LB: 23
+5629 0 Incumbent: 81 LB: 23
+5630 0 Incumbent: 81 LB: 23
+5631 0 Incumbent: 81 LB: 23
+5632 0 Incumbent: 81 LB: 23
+5633 0 Incumbent: 81 LB: 23
+5634 0 Incumbent: 81 LB: 23
+5635 0 Incumbent: 81 LB: 23
+5636 0 Incumbent: 81 LB: 23
+5637 0 Incumbent: 81 LB: 23
+5638 0 Incumbent: 81 LB: 23
+5639 0 Incumbent: 81 LB: 23
+5640 0 Incumbent: 81 LB: 23
+5641 0 Incumbent: 81 LB: 23
+No CE but Counterexample found at objective value: 5005  with favoured domain objective: 5641
+No CE found, adding cut 17 [2, 4, 5, 11, 12, 14]
+5642 0 Incumbent: 81 LB: 30
+5643 0 Incumbent: 81 LB: 30
+5644 0 Incumbent: 81 LB: 30
+5645 0 Incumbent: 81 LB: 30
+5646 0 Incumbent: 81 LB: 30
+5647 0 Incumbent: 81 LB: 30
+5648 0 Incumbent: 81 LB: 30
+Strong CE found at objective value: 5648
+ACTUALLY found a CE. Cost 81.0 Solution: [1, 2, 5, 6, 12, 14, 15]
+5649 0 Incumbent: 81 LB: 30
+Strong CE found at objective value: 5649
+ACTUALLY found a CE. Cost 80.0 Solution: [4, 5, 8, 9, 12, 14, 15]
+    Found new incumbent at  5649  with objective 80 , LB 30.0 
+
+    New weights: [572, 429, 579, 207, 814, 824, 654, 161, 541, 328, 250, 923, 997, 45, 861, 634, 382, 284, 675, 457]
+5650 0 Incumbent: 80 LB: 30
+Strong CE found at objective value: 5650
+ACTUALLY found a CE. Cost 79.0 Solution: [4, 5, 6, 12, 15, 16, 18]
+    Found new incumbent at  5650  with objective 79 , LB 30.0 
+
+    New weights: [572, 429, 572, 207, 814, 824, 686, 161, 521, 328, 250, 953, 997, 45, 838, 604, 399, 284, 675, 457]
+5651 0 Incumbent: 79 LB: 30
+Weak but no strong CE, adding ineqality to seperate non-favoured solution.
+No CE found, adding cut 18 [1, 6, 11, 12, 14, 16, 18]
+Strong CE found at objective value: 5651
+ACTUALLY found a CE. Cost 78.0 Solution: [1, 4, 6, 8, 12, 14, 18]
+    Found new incumbent at  5651  with objective 78 , LB 30.0 
+
+    New weights: [572, 429, 579, 207, 814, 824, 669, 161, 521, 328, 250, 923, 997, 45, 861, 604, 382, 284, 708, 457]
+5652 0 Incumbent: 78 LB: 30
+Strong CE found at objective value: 5652
+ACTUALLY found a CE. Cost 77.0 Solution: [0, 1, 4, 12, 14, 15, 18]
+    Found new incumbent at  5652  with objective 77 , LB 30.0 
+
+    New weights: [572, 429, 579, 207, 814, 824, 654, 161, 521, 328, 250, 923, 997, 45, 861, 618, 382, 284, 708, 457]
+5653 0 Incumbent: 77 LB: 30
+Weak but no strong CE, adding ineqality to seperate non-favoured solution.
+No CE found, adding cut 19 [4, 5, 11, 12, 14, 15]
+5654 0 Incumbent: 77 LB: 55
+5655 0 Incumbent: 77 LB: 55
+5656 0 Incumbent: 77 LB: 55
+5657 0 Incumbent: 77 LB: 55
+5658 0 Incumbent: 77 LB: 55
+5659 0 Incumbent: 77 LB: 55
+5660 0 Incumbent: 77 LB: 55
+5661 0 Incumbent: 77 LB: 55
+5662 0 Incumbent: 77 LB: 55
+5663 0 Incumbent: 77 LB: 55
+5664 0 Incumbent: 77 LB: 55
+5665 0 Incumbent: 77 LB: 55
+5666 0 Incumbent: 77 LB: 55
+5667 0 Incumbent: 77 LB: 55
+5668 0 Incumbent: 77 LB: 55
+5669 0 Incumbent: 77 LB: 55
+5670 0 Incumbent: 77 LB: 55
+5671 0 Incumbent: 77 LB: 55
+5672 0 Incumbent: 77 LB: 55
+5673 0 Incumbent: 77 LB: 55
+5674 0 Incumbent: 77 LB: 55
+5675 0 Incumbent: 77 LB: 55
+5676 0 Incumbent: 77 LB: 55
+5677 0 Incumbent: 77 LB: 55
+5678 0 Incumbent: 77 LB: 55
+Strong CE found at objective value: 5678
+ACTUALLY found a CE. Cost 76.0 Solution: [2, 4, 5, 8, 12, 14, 16]
+    Found new incumbent at  5678  with objective 76 , LB 55.0 
+
+    New weights: [572, 429, 596, 207, 814, 824, 654, 161, 525, 328, 250, 906, 997, 45, 861, 596, 382, 284, 675, 457]
+5679 0 Incumbent: 76 LB: 55
+Strong CE found at objective value: 5679
+ACTUALLY found a CE. Cost 75.0 Solution: [4, 6, 8, 12, 14, 18, 19]
+    Found new incumbent at  5679  with objective 75 , LB 55.0 
+
+    New weights: [572, 429, 579, 207, 814, 816, 654, 161, 541, 328, 250, 906, 997, 45, 861, 604, 382, 284, 675, 457]
+5680 0 Incumbent: 75 LB: 55
+Strong CE found at objective value: 5680
+ACTUALLY found a CE. Cost 74.0 Solution: [0, 4, 12, 14, 15, 18, 19]
+    Found new incumbent at  5680  with objective 74 , LB 55.0 
+
+    New weights: [572, 429, 579, 207, 814, 783, 654, 161, 521, 328, 250, 939, 997, 45, 861, 604, 382, 284, 694, 457]
+5681 0 Incumbent: 74 LB: 55
+5682 0 Incumbent: 74 LB: 55
+Strong CE found at objective value: 5682
+ACTUALLY found a CE. Cost 72.0 Solution: [0, 2, 4, 5, 8, 12, 18]
+    Found new incumbent at  5682  with objective 72 , LB 55.0 
+
+    New weights: [589, 429, 579, 207, 814, 824, 654, 161, 521, 328, 250, 906, 997, 45, 853, 604, 382, 284, 675, 457]
+5683 0 Incumbent: 72 LB: 55
+5684 0 Incumbent: 72 LB: 55
+5685 0 Incumbent: 72 LB: 55
+5686 0 Incumbent: 72 LB: 55
+Strong CE found at objective value: 5686
+ACTUALLY found a CE. Cost 68.0 Solution: [4, 5, 6, 7, 12, 14, 18]
+    Found new incumbent at  5686  with objective 68 , LB 55.0 
+
+    New weights: [572, 429, 579, 207, 814, 824, 667, 161, 521, 328, 250, 906, 997, 45, 861, 596, 382, 284, 675, 457]
+5687 0 Incumbent: 68 LB: 55
+Strong CE found at objective value: 5687
+ACTUALLY found a CE. Cost 67.0 Solution: [2, 4, 12, 14, 15, 18, 19]
+    Found new incumbent at  5687  with objective 67 , LB 55.0 
+
+    New weights: [572, 429, 579, 207, 814, 816, 654, 161, 521, 328, 250, 906, 997, 45, 861, 604, 382, 284, 687, 457]
+5688 0 Incumbent: 67 LB: 55
+5689 0 Incumbent: 67 LB: 55
+Strong CE found at objective value: 5689
+ACTUALLY found a CE. Cost 65.0 Solution: [5, 6, 8, 12, 14, 18, 19]
+    Found new incumbent at  5689  with objective 65 , LB 55.0 
+
+    New weights: [572, 429, 579, 207, 814, 824, 654, 161, 521, 328, 250, 906, 997, 45, 861, 596, 382, 284, 685, 457]
+5690 0 Incumbent: 65 LB: 55
+Strong CE found at objective value: 5690
+ACTUALLY found a CE. Cost 64.0 Solution: [0, 5, 12, 14, 15, 18, 19]
+    Found new incumbent at  5690  with objective 64 , LB 55.0 
+
+    New weights: [581, 429, 579, 207, 806, 824, 654, 161, 521, 328, 250, 906, 997, 45, 861, 604, 382, 284, 675, 457]
+5691 0 Incumbent: 64 LB: 55
+5692 0 Incumbent: 64 LB: 55
+5693 0 Incumbent: 64 LB: 55
+Strong CE found at objective value: 5693
+ACTUALLY found a CE. Cost 61.0 Solution: [0, 4, 5, 10, 12, 14, 18]
+    Found new incumbent at  5693  with objective 61 , LB 55.0 
+
+    New weights: [572, 429, 579, 207, 814, 824, 654, 161, 521, 328, 256, 906, 997, 45, 861, 596, 382, 284, 675, 457]
+5694 0 Incumbent: 61 LB: 55
+5695 0 Incumbent: 61 LB: 55
+5696 0 Incumbent: 61 LB: 55
+5697 0 Incumbent: 61 LB: 55
+Strong CE found at objective value: 5697
+ACTUALLY found a CE. Cost 57.0 Solution: [5, 6, 12, 14, 15, 16, 18]
+    Found new incumbent at  5697  with objective 57 , LB 55.0 
+
+    New weights: [572, 429, 579, 207, 806, 824, 656, 161, 521, 328, 250, 906, 997, 45, 861, 604, 382, 284, 675, 457]
+5698 0 Incumbent: 57 LB: 55
+Strong CE found at objective value: 5698
+ACTUALLY found a CE. Cost 56.0 Solution: [0, 2, 4, 6, 8, 12, 14]
+    Found new incumbent at  5698  with objective 56 , LB 55.0 
+
+    New weights: [573, 429, 579, 207, 814, 824, 654, 161, 521, 328, 250, 906, 997, 45, 861, 596, 382, 284, 675, 457]
+5699 0 Incumbent: 56 LB: 55
+Strong CE found at objective value: 5699
+ACTUALLY found a CE. Cost 55.0 Solution: [4, 5, 6, 8, 9, 12, 14]
+    Found new incumbent at  5699  with objective 55 , LB 55.0 
+
+    New weights: [572, 429, 579, 207, 814, 824, 654, 161, 521, 328, 250, 906, 997, 45, 861, 596, 382, 284, 675, 457]
+Found final CF solution with objective 55 current LB is 55.0
+Finished execution for instance 10_strongly_correlated_20_1000_n_0.05_10

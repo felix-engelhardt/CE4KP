@@ -1,0 +1,1301 @@
+Requirement already satisfied: numpy in /home/fe111727/.local/lib/python3.12/site-packages (2.3.2)
+Requirement already satisfied: matplotlib in /home/fe111727/.local/lib/python3.12/site-packages (3.10.3)
+Requirement already satisfied: contourpy>=1.0.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (4.59.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (1.4.8)
+Requirement already satisfied: numpy>=1.23 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (2.3.2)
+Requirement already satisfied: packaging>=20.0 in /cvmfs/software.hpc.rwth.de/Linux/RH9/x86_64/intel/sapphirerapids/software/Python/3.12.3-GCCcore-13.3.0/lib/python3.12/site-packages (from matplotlib) (24.0)
+Requirement already satisfied: pillow>=8 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (11.3.0)
+Requirement already satisfied: pyparsing>=2.3.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (3.2.3)
+Requirement already satisfied: python-dateutil>=2.7 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (2.9.0.post0)
+Requirement already satisfied: six>=1.5 in /home/fe111727/.local/lib/python3.12/site-packages (from python-dateutil>=2.7->matplotlib) (1.17.0)
+Set parameter TSPort to value 50039
+Set parameter TokenServer to value "license.itc.rwth-aachen.de"
+
+Solved nominal problem
+Nominal solution has objective 2334 with items [0, 7, 8, 9, 10, 13, 19] and costs [572. 429. 579. 207. 814. 824. 654. 161. 521. 328. 250. 953. 997.  45.
+ 861. 604. 382. 284. 675. 457.]
+Enforcing elements [11] 
+
+Beginning optimisation:
+Potential objective range for CE: c_min: 2715 c_max: 3526 c_opt 2334 
+
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+2715 0 No Incumbent. LB: 0
+2716 0 No Incumbent. LB: 0
+2717 0 No Incumbent. LB: 0
+2718 0 No Incumbent. LB: 0
+2719 0 No Incumbent. LB: 0
+2720 0 No Incumbent. LB: 0
+2721 0 No Incumbent. LB: 0
+2722 0 No Incumbent. LB: 0
+2723 0 No Incumbent. LB: 0
+2724 0 No Incumbent. LB: 0
+2725 0 No Incumbent. LB: 0
+2726 0 No Incumbent. LB: 0
+2727 0 No Incumbent. LB: 0
+2728 0 No Incumbent. LB: 0
+2729 0 No Incumbent. LB: 0
+2730 0 No Incumbent. LB: 0
+2731 0 No Incumbent. LB: 0
+2732 0 No Incumbent. LB: 0
+2733 0 No Incumbent. LB: 0
+2734 0 No Incumbent. LB: 0
+2735 0 No Incumbent. LB: 0
+2736 0 No Incumbent. LB: 0
+2737 0 No Incumbent. LB: 0
+2738 0 No Incumbent. LB: 0
+2739 0 No Incumbent. LB: 0
+2740 0 No Incumbent. LB: 0
+2741 0 No Incumbent. LB: 0
+2742 0 No Incumbent. LB: 0
+2743 0 No Incumbent. LB: 0
+2744 0 No Incumbent. LB: 0
+2745 0 No Incumbent. LB: 0
+2746 0 No Incumbent. LB: 0
+2747 0 No Incumbent. LB: 0
+2748 0 No Incumbent. LB: 0
+2749 0 No Incumbent. LB: 0
+2750 0 No Incumbent. LB: 0
+2751 0 No Incumbent. LB: 0
+2752 0 No Incumbent. LB: 0
+2753 0 No Incumbent. LB: 0
+2754 0 No Incumbent. LB: 0
+2755 0 No Incumbent. LB: 0
+2756 0 No Incumbent. LB: 0
+2757 0 No Incumbent. LB: 0
+2758 0 No Incumbent. LB: 0
+2759 0 No Incumbent. LB: 0
+2760 0 No Incumbent. LB: 0
+2761 0 No Incumbent. LB: 0
+2762 0 No Incumbent. LB: 0
+2763 0 No Incumbent. LB: 0
+2764 0 No Incumbent. LB: 0
+2765 0 No Incumbent. LB: 0
+2766 0 No Incumbent. LB: 0
+2767 0 No Incumbent. LB: 0
+2768 0 No Incumbent. LB: 0
+2769 0 No Incumbent. LB: 0
+2770 0 No Incumbent. LB: 0
+2771 0 No Incumbent. LB: 0
+2772 0 No Incumbent. LB: 0
+2773 0 No Incumbent. LB: 0
+2774 0 No Incumbent. LB: 0
+2775 0 No Incumbent. LB: 0
+2776 0 No Incumbent. LB: 0
+2777 0 No Incumbent. LB: 0
+2778 0 No Incumbent. LB: 0
+2779 0 No Incumbent. LB: 0
+2780 0 No Incumbent. LB: 0
+2781 0 No Incumbent. LB: 0
+2782 0 No Incumbent. LB: 0
+2783 0 No Incumbent. LB: 0
+2784 0 No Incumbent. LB: 0
+2785 0 No Incumbent. LB: 0
+2786 0 No Incumbent. LB: 0
+2787 0 No Incumbent. LB: 0
+2788 0 No Incumbent. LB: 0
+2789 0 No Incumbent. LB: 0
+2790 0 No Incumbent. LB: 0
+2791 0 No Incumbent. LB: 0
+2792 0 No Incumbent. LB: 0
+2793 0 No Incumbent. LB: 0
+2794 0 No Incumbent. LB: 0
+2795 0 No Incumbent. LB: 0
+2796 0 No Incumbent. LB: 0
+2797 0 No Incumbent. LB: 0
+2798 0 No Incumbent. LB: 0
+2799 0 No Incumbent. LB: 0
+2800 0 No Incumbent. LB: 0
+2801 0 No Incumbent. LB: 0
+2802 0 No Incumbent. LB: 0
+2803 0 No Incumbent. LB: 0
+2804 0 No Incumbent. LB: 0
+2805 0 No Incumbent. LB: 0
+2806 0 No Incumbent. LB: 0
+2807 0 No Incumbent. LB: 0
+2808 0 No Incumbent. LB: 0
+2809 0 No Incumbent. LB: 0
+2810 0 No Incumbent. LB: 0
+2811 0 No Incumbent. LB: 0
+2812 0 No Incumbent. LB: 0
+2813 0 No Incumbent. LB: 0
+2814 0 No Incumbent. LB: 0
+2815 0 No Incumbent. LB: 0
+2816 0 No Incumbent. LB: 0
+2817 0 No Incumbent. LB: 0
+2818 0 No Incumbent. LB: 0
+2819 0 No Incumbent. LB: 0
+2820 0 No Incumbent. LB: 0
+2821 0 No Incumbent. LB: 0
+2822 0 No Incumbent. LB: 0
+2823 0 No Incumbent. LB: 0
+2824 0 No Incumbent. LB: 0
+2825 0 No Incumbent. LB: 0
+2826 0 No Incumbent. LB: 0
+2827 0 No Incumbent. LB: 0
+2828 0 No Incumbent. LB: 0
+2829 0 No Incumbent. LB: 0
+2830 0 No Incumbent. LB: 0
+2831 0 No Incumbent. LB: 0
+2832 0 No Incumbent. LB: 0
+2833 0 No Incumbent. LB: 0
+2834 0 No Incumbent. LB: 0
+2835 0 No Incumbent. LB: 0
+2836 0 No Incumbent. LB: 0
+2837 0 No Incumbent. LB: 0
+2838 0 No Incumbent. LB: 0
+2839 0 No Incumbent. LB: 0
+2840 0 No Incumbent. LB: 0
+2841 0 No Incumbent. LB: 0
+2842 0 No Incumbent. LB: 0
+2843 0 No Incumbent. LB: 0
+2844 0 No Incumbent. LB: 0
+2845 0 No Incumbent. LB: 0
+2846 0 No Incumbent. LB: 0
+2847 0 No Incumbent. LB: 0
+2848 0 No Incumbent. LB: 0
+2849 0 No Incumbent. LB: 0
+2850 0 No Incumbent. LB: 0
+2851 0 No Incumbent. LB: 0
+2852 0 No Incumbent. LB: 0
+2853 0 No Incumbent. LB: 0
+2854 0 No Incumbent. LB: 0
+2855 0 No Incumbent. LB: 0
+2856 0 No Incumbent. LB: 0
+2857 0 No Incumbent. LB: 0
+2858 0 No Incumbent. LB: 0
+2859 0 No Incumbent. LB: 0
+2860 0 No Incumbent. LB: 0
+2861 0 No Incumbent. LB: 0
+2862 0 No Incumbent. LB: 0
+2863 0 No Incumbent. LB: 0
+2864 0 No Incumbent. LB: 0
+2865 0 No Incumbent. LB: 0
+2866 0 No Incumbent. LB: 0
+2867 0 No Incumbent. LB: 0
+2868 0 No Incumbent. LB: 0
+2869 0 No Incumbent. LB: 0
+2870 0 No Incumbent. LB: 0
+2871 0 No Incumbent. LB: 0
+2872 0 No Incumbent. LB: 0
+2873 0 No Incumbent. LB: 0
+2874 0 No Incumbent. LB: 0
+2875 0 No Incumbent. LB: 0
+2876 0 No Incumbent. LB: 0
+2877 0 No Incumbent. LB: 0
+2878 0 No Incumbent. LB: 0
+2879 0 No Incumbent. LB: 0
+2880 0 No Incumbent. LB: 0
+2881 0 No Incumbent. LB: 0
+2882 0 No Incumbent. LB: 0
+2883 0 No Incumbent. LB: 0
+2884 0 No Incumbent. LB: 0
+2885 0 No Incumbent. LB: 0
+2886 0 No Incumbent. LB: 0
+2887 0 No Incumbent. LB: 0
+2888 0 No Incumbent. LB: 0
+2889 0 No Incumbent. LB: 0
+2890 0 No Incumbent. LB: 0
+2891 0 No Incumbent. LB: 0
+2892 0 No Incumbent. LB: 0
+2893 0 No Incumbent. LB: 0
+2894 0 No Incumbent. LB: 0
+2895 0 No Incumbent. LB: 0
+2896 0 No Incumbent. LB: 0
+2897 0 No Incumbent. LB: 0
+2898 0 No Incumbent. LB: 0
+2899 0 No Incumbent. LB: 0
+2900 0 No Incumbent. LB: 0
+2901 0 No Incumbent. LB: 0
+2902 0 No Incumbent. LB: 0
+2903 0 No Incumbent. LB: 0
+2904 0 No Incumbent. LB: 0
+2905 0 No Incumbent. LB: 0
+2906 0 No Incumbent. LB: 0
+2907 0 No Incumbent. LB: 0
+2908 0 No Incumbent. LB: 0
+2909 0 No Incumbent. LB: 0
+2910 0 No Incumbent. LB: 0
+2911 0 No Incumbent. LB: 0
+2912 0 No Incumbent. LB: 0
+2913 0 No Incumbent. LB: 0
+2914 0 No Incumbent. LB: 0
+2915 0 No Incumbent. LB: 0
+2916 0 No Incumbent. LB: 0
+2917 0 No Incumbent. LB: 0
+2918 0 No Incumbent. LB: 0
+2919 0 No Incumbent. LB: 0
+2920 0 No Incumbent. LB: 0
+2921 0 No Incumbent. LB: 0
+2922 0 No Incumbent. LB: 0
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 1 [0, 3, 7, 9, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 2 [2, 8, 9, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 3 [0, 7, 8, 9, 10, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 4 [1, 7, 8, 9, 10, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2922
+No CE found, adding cut 5 [2, 7, 8, 9, 10, 13, 16, 17]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2922
+No CE found, adding cut 6 [2, 6, 7, 8, 9, 10, 13, 16]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 7 [0, 1, 3, 7, 8, 9, 10, 13, 17]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 8 [0, 1, 3, 7, 8, 13, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 9 [1, 4, 7, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 10 [1, 4, 7, 9, 13, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2922
+No CE found, adding cut 11 [2, 3, 4, 7, 8, 10, 13, 17]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 12 [0, 1, 2, 3, 7, 8, 9, 13]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2922
+No CE found, adding cut 13 [7, 8, 9, 13, 17, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 14 [0, 1, 2, 3, 7, 8, 10, 13]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 2922
+No CE found, adding cut 15 [3, 8, 9, 10, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2922
+No CE found, adding cut 16 [4, 7, 8, 9, 10, 13, 16]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 17 [0, 4, 7, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 18 [7, 8, 10, 13, 17, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2922
+No CE found, adding cut 19 [0, 7, 8, 10, 13, 16, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 20 [2, 7, 8, 13, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 21 [0, 4, 7, 9, 13, 16, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2922
+No CE found, adding cut 22 [6, 7, 8, 9, 13, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 23 [2, 3, 7, 9, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4587  with favoured domain objective: 2922
+No CE found, adding cut 24 [0, 8, 10, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2922
+No CE found, adding cut 25 [4, 8, 9, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4587  with favoured domain objective: 2922
+No CE found, adding cut 26 [7, 8, 13, 16, 17, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2922
+No CE found, adding cut 27 [6, 7, 8, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2922
+No CE found, adding cut 28 [0, 1, 3, 7, 8, 10, 13, 16, 17]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 29 [2, 3, 7, 10, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 2922
+No CE found, adding cut 30 [3, 7, 9, 10, 13, 16, 17, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2922
+No CE found, adding cut 31 [2, 3, 7, 9, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 32 [1, 7, 8, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2922
+No CE found, adding cut 33 [1, 7, 8, 9, 13, 16, 19]
+No CE but Counterexample found at objective value: 4584  with favoured domain objective: 2922
+No CE found, adding cut 34 [0, 7, 9, 10, 13, 17, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2922
+No CE found, adding cut 35 [0, 2, 7, 9, 13, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2922
+No CE found, adding cut 36 [2, 4, 7, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2922
+No CE found, adding cut 37 [0, 1, 7, 9, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 38 [1, 3, 4, 7, 8, 13, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 2922
+No CE found, adding cut 39 [0, 7, 9, 13, 16, 17, 18, 19]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 2922
+No CE found, adding cut 40 [2, 4, 7, 9, 10, 13, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 41 [0, 8, 9, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 2922
+No CE found, adding cut 42 [2, 7, 8, 10, 13, 16, 18]
+No CE but Counterexample found at objective value: 4585  with favoured domain objective: 2922
+No CE found, adding cut 43 [3, 7, 8, 10, 13, 15, 16, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2922
+No CE found, adding cut 44 [2, 3, 7, 8, 10, 13, 15, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 45 [2, 8, 10, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 2922
+No CE found, adding cut 46 [1, 2, 3, 7, 8, 10, 13, 16, 17]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2922
+No CE found, adding cut 47 [2, 7, 10, 13, 16, 17, 18, 19]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 2922
+No CE found, adding cut 48 [0, 2, 3, 7, 8, 13, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2922
+No CE found, adding cut 49 [4, 7, 9, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2922
+No CE found, adding cut 50 [0, 3, 7, 8, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2922
+No CE found, adding cut 51 [0, 7, 8, 10, 13, 15, 17, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 2922
+No CE found, adding cut 52 [0, 1, 2, 7, 8, 10, 13, 17]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 2922
+No CE found, adding cut 53 [0, 3, 6, 7, 8, 10, 13, 19]
+No CE but Counterexample found at objective value: 4584  with favoured domain objective: 2922
+No CE found, adding cut 54 [0, 1, 3, 7, 8, 10, 13, 18]
+No CE but Counterexample found at objective value: 4589  with favoured domain objective: 2922
+No CE found, adding cut 55 [0, 3, 7, 8, 9, 13, 17, 19]
+2923 0 No Incumbent. LB: 0
+2924 0 No Incumbent. LB: 0
+2925 0 No Incumbent. LB: 0
+2926 0 No Incumbent. LB: 0
+2927 0 No Incumbent. LB: 0
+2928 0 No Incumbent. LB: 0
+2929 0 No Incumbent. LB: 0
+2930 0 No Incumbent. LB: 0
+2931 0 No Incumbent. LB: 0
+2932 0 No Incumbent. LB: 0
+2933 0 No Incumbent. LB: 0
+2934 0 No Incumbent. LB: 0
+2935 0 No Incumbent. LB: 0
+2936 0 No Incumbent. LB: 0
+2937 0 No Incumbent. LB: 0
+2938 0 No Incumbent. LB: 0
+2939 0 No Incumbent. LB: 0
+2940 0 No Incumbent. LB: 0
+2941 0 No Incumbent. LB: 0
+2942 0 No Incumbent. LB: 0
+2943 0 No Incumbent. LB: 0
+2944 0 No Incumbent. LB: 0
+2945 0 No Incumbent. LB: 0
+2946 0 No Incumbent. LB: 0
+2947 0 No Incumbent. LB: 0
+2948 0 No Incumbent. LB: 0
+2949 0 No Incumbent. LB: 0
+2950 0 No Incumbent. LB: 0
+2951 0 No Incumbent. LB: 0
+2952 0 No Incumbent. LB: 0
+2953 0 No Incumbent. LB: 0
+2954 0 No Incumbent. LB: 0
+2955 0 No Incumbent. LB: 0
+2956 0 No Incumbent. LB: 0
+2957 0 No Incumbent. LB: 0
+2958 0 No Incumbent. LB: 0
+2959 0 No Incumbent. LB: 0
+2960 0 No Incumbent. LB: 0
+2961 0 No Incumbent. LB: 0
+2962 0 No Incumbent. LB: 0
+2963 0 No Incumbent. LB: 0
+2964 0 No Incumbent. LB: 0
+2965 0 No Incumbent. LB: 0
+2966 0 No Incumbent. LB: 0
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 56 [0, 3, 7, 8, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 57 [1, 3, 4, 7, 8, 9, 13, 16]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2966
+No CE found, adding cut 58 [0, 1, 3, 7, 8, 9, 13, 18]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2966
+No CE found, adding cut 59 [0, 2, 7, 8, 13, 15, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 2966
+No CE found, adding cut 60 [0, 1, 2, 7, 8, 9, 13, 17]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2966
+No CE found, adding cut 61 [0, 3, 7, 8, 9, 10, 13, 16, 17]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 2966
+No CE found, adding cut 62 [0, 2, 3, 7, 8, 9, 10, 13]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 63 [0, 1, 4, 7, 8, 10, 13]
+No CE but Counterexample found at objective value: 4585  with favoured domain objective: 2966
+No CE found, adding cut 64 [2, 7, 9, 13, 16, 17, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 65 [0, 2, 3, 7, 8, 9, 13, 16]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2966
+No CE found, adding cut 66 [1, 3, 7, 8, 13, 17, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 67 [0, 2, 3, 7, 8, 10, 13, 16]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 2966
+No CE found, adding cut 68 [1, 2, 7, 9, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 2966
+No CE found, adding cut 69 [4, 7, 9, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 2966
+No CE found, adding cut 70 [4, 7, 9, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 71 [4, 7, 10, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2966
+No CE found, adding cut 72 [7, 8, 9, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 73 [1, 3, 7, 8, 9, 10, 13, 17, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 74 [1, 3, 7, 8, 10, 13, 16, 17, 18]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2966
+No CE found, adding cut 75 [0, 1, 3, 7, 8, 9, 10, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 2966
+No CE found, adding cut 76 [3, 7, 8, 10, 13, 15, 18, 19]
+No CE but Counterexample found at objective value: 4584  with favoured domain objective: 2966
+No CE found, adding cut 77 [3, 6, 7, 8, 9, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 2966
+No CE found, adding cut 78 [3, 6, 7, 8, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4589  with favoured domain objective: 2966
+No CE found, adding cut 79 [1, 4, 7, 8, 13, 17, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 2966
+No CE found, adding cut 80 [1, 2, 3, 7, 8, 10, 13, 18]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2966
+No CE found, adding cut 81 [0, 1, 7, 8, 10, 13, 17, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 82 [1, 2, 3, 7, 8, 9, 13, 18]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 2966
+No CE found, adding cut 83 [0, 3, 7, 8, 13, 18, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 2966
+No CE found, adding cut 84 [7, 8, 9, 10, 16, 18, 19]
+No CE but Counterexample found at objective value: 4585  with favoured domain objective: 2966
+No CE found, adding cut 85 [0, 3, 7, 8, 9, 10, 13, 18]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2966
+No CE found, adding cut 86 [1, 4, 7, 8, 9, 10, 13, 17]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 2966
+No CE found, adding cut 87 [1, 4, 7, 8, 9, 13, 16, 17]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2966
+No CE found, adding cut 88 [1, 4, 7, 8, 10, 13, 16, 17]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 89 [3, 4, 7, 8, 9, 13, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2966
+No CE found, adding cut 90 [3, 4, 7, 8, 10, 13, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 2966
+No CE found, adding cut 91 [1, 7, 9, 10, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 2966
+No CE found, adding cut 92 [3, 4, 7, 8, 13, 16, 19]
+No CE but Counterexample found at objective value: 4585  with favoured domain objective: 2966
+No CE found, adding cut 93 [4, 7, 8, 9, 13, 15, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 94 [3, 4, 7, 8, 9, 10, 13, 16]
+No CE but Counterexample found at objective value: 4585  with favoured domain objective: 2966
+No CE found, adding cut 95 [4, 7, 8, 10, 13, 15, 19]
+No CE but Counterexample found at objective value: 4589  with favoured domain objective: 2966
+No CE found, adding cut 96 [0, 6, 7, 8, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 2966
+No CE found, adding cut 97 [0, 3, 4, 7, 9, 10, 13, 19]
+No CE but Counterexample found at objective value: 4585  with favoured domain objective: 2966
+No CE found, adding cut 98 [0, 3, 4, 7, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4585  with favoured domain objective: 2966
+No CE found, adding cut 99 [0, 4, 7, 8, 13, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 100 [1, 2, 3, 7, 8, 13, 16, 18]
+No CE but Counterexample found at objective value: 4585  with favoured domain objective: 2966
+No CE found, adding cut 101 [1, 2, 3, 4, 7, 10, 13, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3044
+No CE found, adding cut 102 [1, 2, 3, 4, 7, 9, 13, 19]
+No CE but Counterexample found at objective value: 4593  with favoured domain objective: 2966
+No CE found, adding cut 103 [0, 4, 7, 8, 9, 10, 13]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 104 [0, 4, 7, 8, 10, 13, 16]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 2966
+No CE found, adding cut 105 [0, 4, 7, 8, 9, 13, 16]
+No CE but Counterexample found at objective value: 4584  with favoured domain objective: 2966
+No CE found, adding cut 106 [1, 2, 4, 7, 8, 9, 13]
+No CE but Counterexample found at objective value: 4595  with favoured domain objective: 2966
+No CE found, adding cut 107 [3, 7, 8, 9, 13, 17, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 108 [2, 3, 7, 8, 9, 13, 17, 19]
+No CE but Counterexample found at objective value: 4584  with favoured domain objective: 2966
+No CE found, adding cut 109 [3, 7, 8, 9, 10, 13, 16, 17, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 110 [2, 3, 7, 8, 9, 10, 13, 16, 17]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 2966
+No CE found, adding cut 111 [1, 2, 4, 7, 8, 10, 13]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 2966
+No CE found, adding cut 112 [1, 2, 4, 7, 8, 13, 16]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 2966
+No CE found, adding cut 113 [4, 7, 8, 9, 13, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 2966
+No CE found, adding cut 114 [4, 7, 8, 9, 10, 13, 16, 17]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 2966
+No CE found, adding cut 115 [3, 4, 7, 9, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 2966
+No CE found, adding cut 116 [4, 7, 8, 10, 13, 17, 19]
+2967 0 No Incumbent. LB: 42
+2968 0 No Incumbent. LB: 42
+2969 0 No Incumbent. LB: 42
+2970 0 No Incumbent. LB: 42
+2971 0 No Incumbent. LB: 42
+2972 0 No Incumbent. LB: 42
+2973 0 No Incumbent. LB: 42
+2974 0 No Incumbent. LB: 42
+2975 0 No Incumbent. LB: 42
+2976 0 No Incumbent. LB: 42
+2977 0 No Incumbent. LB: 42
+2978 0 No Incumbent. LB: 42
+2979 0 No Incumbent. LB: 42
+2980 0 No Incumbent. LB: 42
+2981 0 No Incumbent. LB: 42
+2982 0 No Incumbent. LB: 42
+2983 0 No Incumbent. LB: 42
+2984 0 No Incumbent. LB: 42
+2985 0 No Incumbent. LB: 42
+2986 0 No Incumbent. LB: 42
+2987 0 No Incumbent. LB: 42
+2988 0 No Incumbent. LB: 42
+2989 0 No Incumbent. LB: 42
+2990 0 No Incumbent. LB: 42
+2991 0 No Incumbent. LB: 42
+2992 0 No Incumbent. LB: 42
+2993 0 No Incumbent. LB: 42
+2994 0 No Incumbent. LB: 42
+2995 0 No Incumbent. LB: 42
+2996 0 No Incumbent. LB: 42
+2997 0 No Incumbent. LB: 42
+2998 0 No Incumbent. LB: 42
+2999 0 No Incumbent. LB: 42
+3000 0 No Incumbent. LB: 42
+3001 0 No Incumbent. LB: 42
+3002 0 No Incumbent. LB: 42
+3003 0 No Incumbent. LB: 42
+3004 0 No Incumbent. LB: 42
+3005 0 No Incumbent. LB: 42
+3006 0 No Incumbent. LB: 42
+3007 0 No Incumbent. LB: 42
+3008 0 No Incumbent. LB: 42
+3009 0 No Incumbent. LB: 42
+3010 0 No Incumbent. LB: 42
+3011 0 No Incumbent. LB: 42
+3012 0 No Incumbent. LB: 42
+3013 0 No Incumbent. LB: 42
+3014 0 No Incumbent. LB: 42
+3015 0 No Incumbent. LB: 42
+3016 0 No Incumbent. LB: 42
+3017 0 No Incumbent. LB: 42
+3018 0 No Incumbent. LB: 42
+3019 0 No Incumbent. LB: 42
+3020 0 No Incumbent. LB: 42
+3021 0 No Incumbent. LB: 42
+3022 0 No Incumbent. LB: 42
+3023 0 No Incumbent. LB: 42
+3024 0 No Incumbent. LB: 42
+3025 0 No Incumbent. LB: 42
+3026 0 No Incumbent. LB: 42
+3027 0 No Incumbent. LB: 42
+3028 0 No Incumbent. LB: 42
+3029 0 No Incumbent. LB: 42
+3030 0 No Incumbent. LB: 42
+3031 0 No Incumbent. LB: 42
+3032 0 No Incumbent. LB: 42
+3033 0 No Incumbent. LB: 42
+3034 0 No Incumbent. LB: 42
+3035 0 No Incumbent. LB: 42
+3036 0 No Incumbent. LB: 42
+3037 0 No Incumbent. LB: 42
+3038 0 No Incumbent. LB: 42
+3039 0 No Incumbent. LB: 42
+3040 0 No Incumbent. LB: 42
+3041 0 No Incumbent. LB: 42
+3042 0 No Incumbent. LB: 42
+3043 0 No Incumbent. LB: 42
+3044 0 No Incumbent. LB: 42
+3045 0 No Incumbent. LB: 42
+3046 0 No Incumbent. LB: 42
+3047 0 No Incumbent. LB: 42
+3048 0 No Incumbent. LB: 42
+3049 0 No Incumbent. LB: 42
+3050 0 No Incumbent. LB: 42
+3051 0 No Incumbent. LB: 42
+3052 0 No Incumbent. LB: 42
+3053 0 No Incumbent. LB: 42
+3054 0 No Incumbent. LB: 42
+3055 0 No Incumbent. LB: 42
+3056 0 No Incumbent. LB: 42
+3057 0 No Incumbent. LB: 42
+3058 0 No Incumbent. LB: 42
+3059 0 No Incumbent. LB: 42
+3060 0 No Incumbent. LB: 42
+3061 0 No Incumbent. LB: 42
+3062 0 No Incumbent. LB: 42
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 117 [4, 6, 7, 8, 9, 13, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3062
+No CE found, adding cut 118 [2, 4, 7, 8, 9, 10, 13]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3062
+No CE found, adding cut 119 [0, 1, 7, 8, 9, 13, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 120 [1, 2, 7, 8, 9, 13, 17, 18]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3062
+No CE found, adding cut 121 [1, 4, 7, 8, 9, 13, 18]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3062
+No CE found, adding cut 122 [2, 6, 7, 8, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3062
+No CE found, adding cut 123 [0, 1, 7, 8, 10, 13, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 124 [1, 7, 8, 9, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 125 [1, 3, 7, 8, 9, 10, 18, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3062
+No CE found, adding cut 126 [4, 6, 7, 8, 10, 13, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 127 [1, 2, 4, 7, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 128 [4, 7, 8, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 129 [1, 4, 7, 8, 10, 13, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3062
+No CE found, adding cut 130 [2, 4, 7, 8, 9, 13, 16]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 131 [2, 3, 4, 7, 9, 10, 13, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3062
+No CE found, adding cut 132 [1, 2, 7, 8, 10, 13, 17, 18]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3062
+No CE found, adding cut 133 [0, 2, 8, 9, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 134 [0, 4, 8, 9, 10, 13, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3062
+No CE found, adding cut 135 [0, 1, 3, 7, 9, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3062
+No CE found, adding cut 136 [0, 1, 3, 4, 7, 8, 10, 13]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3062
+No CE found, adding cut 137 [0, 7, 8, 13, 15, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 138 [0, 1, 7, 8, 13, 16, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3062
+No CE found, adding cut 139 [2, 3, 7, 8, 9, 10, 16, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 140 [2, 3, 7, 8, 9, 10, 13, 18]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3062
+No CE found, adding cut 141 [2, 3, 4, 7, 9, 13, 16, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 142 [0, 4, 7, 9, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3062
+No CE found, adding cut 143 [1, 3, 4, 7, 8, 9, 10, 13, 17]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3062
+No CE found, adding cut 144 [4, 6, 7, 8, 13, 16, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3062
+No CE found, adding cut 145 [2, 3, 4, 7, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3062
+No CE found, adding cut 146 [1, 4, 7, 8, 13, 16, 18]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 147 [1, 3, 4, 7, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3062
+No CE found, adding cut 148 [0, 2, 4, 7, 9, 13, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3062
+No CE found, adding cut 149 [0, 4, 7, 9, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 3062
+No CE found, adding cut 150 [0, 4, 7, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 151 [0, 2, 7, 8, 9, 10, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 152 [0, 7, 8, 9, 10, 13, 17, 18]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3062
+No CE found, adding cut 153 [0, 3, 8, 9, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 3062
+No CE found, adding cut 154 [3, 7, 8, 10, 13, 17, 18, 19]
+3063 0 No Incumbent. LB: 74
+3064 0 No Incumbent. LB: 74
+3065 0 No Incumbent. LB: 74
+3066 0 No Incumbent. LB: 74
+3067 0 No Incumbent. LB: 74
+3068 0 No Incumbent. LB: 74
+3069 0 No Incumbent. LB: 74
+3070 0 No Incumbent. LB: 74
+3071 0 No Incumbent. LB: 74
+3072 0 No Incumbent. LB: 74
+3073 0 No Incumbent. LB: 74
+3074 0 No Incumbent. LB: 74
+3075 0 No Incumbent. LB: 74
+3076 0 No Incumbent. LB: 74
+3077 0 No Incumbent. LB: 74
+3078 0 No Incumbent. LB: 74
+3079 0 No Incumbent. LB: 74
+3080 0 No Incumbent. LB: 74
+3081 0 No Incumbent. LB: 74
+3082 0 No Incumbent. LB: 74
+3083 0 No Incumbent. LB: 74
+3084 0 No Incumbent. LB: 74
+3085 0 No Incumbent. LB: 74
+3086 0 No Incumbent. LB: 74
+3087 0 No Incumbent. LB: 74
+3088 0 No Incumbent. LB: 74
+3089 0 No Incumbent. LB: 74
+3090 0 No Incumbent. LB: 74
+3091 0 No Incumbent. LB: 74
+3092 0 No Incumbent. LB: 74
+3093 0 No Incumbent. LB: 74
+3094 0 No Incumbent. LB: 74
+3095 0 No Incumbent. LB: 74
+3096 0 No Incumbent. LB: 74
+3097 0 No Incumbent. LB: 74
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 155 [0, 3, 4, 7, 8, 13, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 156 [4, 7, 8, 9, 10, 13, 18]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 157 [0, 2, 4, 7, 13, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 158 [0, 7, 8, 9, 10, 13, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 159 [2, 6, 7, 8, 13, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 160 [2, 4, 8, 9, 10, 13, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 161 [0, 7, 8, 9, 10, 16, 17, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 162 [0, 2, 7, 8, 10, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 163 [1, 2, 7, 8, 10, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 164 [7, 8, 9, 10, 13, 15, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 165 [1, 2, 7, 8, 13, 16, 17, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 166 [0, 1, 7, 8, 9, 10, 13, 16]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 167 [1, 2, 3, 4, 7, 8, 10, 13]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 168 [2, 3, 7, 8, 9, 13, 16, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 169 [0, 7, 8, 10, 13, 16, 17, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 170 [0, 2, 7, 8, 9, 13, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 171 [1, 2, 7, 8, 13, 16, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 172 [0, 2, 8, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 173 [0, 2, 3, 7, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 174 [2, 7, 8, 9, 10, 13, 17, 18]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 175 [0, 2, 3, 7, 8, 13, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 176 [0, 7, 8, 9, 13, 16, 17, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 177 [2, 7, 8, 9, 10, 13, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 178 [1, 2, 3, 7, 9, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 179 [0, 2, 7, 8, 13, 16, 18]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 180 [0, 4, 7, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 181 [3, 4, 7, 10, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 182 [0, 7, 8, 9, 13, 16, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3097
+No CE found, adding cut 183 [2, 4, 7, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 184 [3, 4, 7, 8, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4585  with favoured domain objective: 3097
+No CE found, adding cut 185 [1, 2, 7, 8, 9, 10, 13, 16]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 186 [0, 1, 7, 9, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 187 [0, 1, 2, 7, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 188 [7, 8, 9, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 189 [0, 1, 3, 7, 8, 10, 13, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 190 [6, 7, 8, 9, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 191 [2, 7, 8, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 192 [2, 7, 8, 10, 13, 16, 17, 18]
+No CE but Counterexample found at objective value: 4584  with favoured domain objective: 3097
+No CE found, adding cut 193 [0, 1, 7, 8, 10, 13, 15, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 194 [1, 3, 7, 8, 10, 13, 15, 16, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3097
+No CE found, adding cut 195 [0, 7, 8, 9, 10, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 196 [4, 8, 9, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 197 [0, 1, 8, 9, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 198 [2, 4, 8, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 199 [0, 2, 7, 8, 9, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 200 [3, 7, 8, 9, 10, 16, 18, 19]
+No CE but Counterexample found at objective value: 4584  with favoured domain objective: 3097
+No CE found, adding cut 201 [2, 7, 8, 9, 10, 16, 17, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3097
+No CE found, adding cut 202 [7, 8, 9, 10, 13, 14, 16, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 203 [3, 4, 7, 8, 9, 13, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 204 [0, 1, 3, 7, 8, 9, 13, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 205 [0, 2, 3, 7, 8, 9, 10, 13, 17]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 206 [1, 2, 3, 4, 7, 8, 9, 13]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 207 [1, 3, 4, 7, 8, 10, 13, 16, 17]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 208 [4, 7, 8, 10, 13, 16, 18]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 209 [2, 3, 4, 7, 8, 13, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 210 [0, 1, 4, 7, 8, 10, 13, 17]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 211 [2, 7, 8, 9, 13, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 212 [4, 7, 8, 9, 10, 16, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 213 [0, 3, 7, 8, 13, 17, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 214 [7, 8, 9, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 215 [0, 3, 4, 7, 8, 9, 10, 13]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 216 [2, 7, 8, 9, 13, 16, 17, 18]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 217 [0, 7, 8, 10, 16, 18, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3097
+No CE found, adding cut 218 [1, 3, 7, 8, 9, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 219 [1, 3, 6, 7, 8, 9, 10, 13, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 220 [1, 2, 3, 7, 8, 10, 13, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3097
+No CE found, adding cut 221 [3, 4, 7, 8, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 222 [4, 8, 9, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 223 [0, 4, 7, 8, 13, 17, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 224 [4, 7, 8, 9, 13, 16, 18]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 225 [1, 7, 8, 9, 10, 13, 15, 17, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 226 [0, 1, 3, 7, 8, 13, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 227 [0, 2, 3, 7, 8, 10, 13, 16, 17]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 228 [1, 2, 7, 8, 10, 13, 15, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 229 [2, 7, 8, 9, 10, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 230 [1, 2, 8, 9, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4585  with favoured domain objective: 3097
+No CE found, adding cut 231 [0, 7, 8, 9, 16, 18, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3097
+No CE found, adding cut 232 [7, 8, 10, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 233 [0, 1, 7, 8, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 234 [1, 3, 7, 8, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 235 [0, 1, 6, 7, 8, 10, 13, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 236 [0, 4, 7, 9, 13, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 237 [3, 4, 7, 9, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 238 [2, 3, 7, 8, 13, 17, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 239 [0, 3, 7, 8, 9, 10, 13, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 240 [0, 3, 4, 7, 8, 10, 13, 16]
+No CE but Counterexample found at objective value: 4585  with favoured domain objective: 3097
+No CE found, adding cut 241 [1, 7, 8, 9, 10, 13, 16, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 242 [7, 8, 9, 10, 16, 17, 18, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 243 [2, 7, 8, 10, 16, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 244 [4, 7, 9, 10, 13, 17, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 245 [0, 7, 8, 9, 10, 13, 15, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 246 [0, 1, 7, 9, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 247 [1, 3, 7, 9, 10, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 248 [2, 4, 7, 9, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 249 [2, 4, 7, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 250 [0, 1, 2, 7, 9, 13, 16, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 251 [1, 2, 7, 9, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 252 [0, 2, 3, 7, 8, 9, 10, 19]
+No CE but Counterexample found at objective value: 4584  with favoured domain objective: 3097
+No CE found, adding cut 253 [2, 3, 4, 7, 8, 9, 10, 13]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 3097
+No CE found, adding cut 254 [0, 2, 3, 7, 8, 9, 13, 16, 17]
+No CE but Counterexample found at objective value: 4584  with favoured domain objective: 3097
+No CE found, adding cut 255 [0, 3, 7, 8, 9, 10, 13, 17, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 256 [3, 7, 8, 9, 10, 13, 15, 16, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 257 [0, 2, 3, 7, 8, 10, 13, 18]
+No CE but Counterexample found at objective value: 4594  with favoured domain objective: 3097
+No CE found, adding cut 258 [7, 8, 9, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 3097
+No CE found, adding cut 259 [3, 4, 7, 8, 13, 18, 19]
+No CE but Counterexample found at objective value: 4584  with favoured domain objective: 3097
+No CE found, adding cut 260 [1, 3, 7, 8, 9, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 261 [0, 1, 2, 7, 8, 13, 19]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 3097
+No CE found, adding cut 262 [2, 4, 7, 8, 13, 17, 19]
+No CE but Counterexample found at objective value: 4588  with favoured domain objective: 3097
+No CE found, adding cut 263 [2, 4, 7, 9, 13, 18, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 264 [1, 3, 7, 8, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 265 [1, 2, 4, 7, 8, 10, 13, 17]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 266 [0, 1, 7, 8, 9, 13, 17, 19]
+No CE but Counterexample found at objective value: 4584  with favoured domain objective: 3097
+No CE found, adding cut 267 [1, 8, 9, 10, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 268 [1, 2, 3, 7, 8, 13, 16, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3097
+No CE found, adding cut 269 [4, 7, 10, 13, 16, 17, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 270 [1, 2, 7, 8, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 271 [1, 2, 6, 7, 8, 10, 13, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 272 [0, 1, 7, 10, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 273 [0, 3, 7, 8, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 274 [1, 2, 7, 9, 10, 13, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 275 [1, 4, 7, 9, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 276 [2, 3, 7, 8, 9, 10, 13, 19]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 3097
+No CE found, adding cut 277 [0, 2, 3, 4, 7, 10, 13, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3287
+No CE found, adding cut 278 [0, 3, 7, 8, 9, 10, 16, 17, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 279 [0, 2, 7, 9, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 3097
+No CE found, adding cut 280 [2, 7, 8, 9, 10, 13, 15, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 281 [0, 7, 8, 10, 13, 15, 16, 19]
+No CE but Counterexample found at objective value: 4587  with favoured domain objective: 3097
+No CE found, adding cut 282 [0, 2, 4, 7, 8, 10, 13]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 3097
+No CE found, adding cut 283 [0, 2, 7, 8, 10, 13, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 284 [2, 3, 7, 8, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4583  with favoured domain objective: 3097
+No CE found, adding cut 285 [1, 4, 7, 8, 10, 13, 19]
+No CE but Counterexample found at objective value: 4584  with favoured domain objective: 3097
+No CE found, adding cut 286 [1, 2, 7, 10, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 287 [1, 2, 7, 8, 9, 13, 17, 19]
+No CE but Counterexample found at objective value: 4585  with favoured domain objective: 3097
+No CE found, adding cut 288 [2, 3, 7, 8, 9, 10, 13, 17, 18]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 289 [2, 7, 8, 10, 13, 15, 16, 19]
+No CE but Counterexample found at objective value: 4588  with favoured domain objective: 3097
+No CE found, adding cut 290 [0, 4, 7, 8, 9, 10, 13, 17]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 291 [2, 4, 7, 8, 9, 10, 13, 17]
+No CE but Counterexample found at objective value: 4588  with favoured domain objective: 3097
+No CE found, adding cut 292 [0, 1, 7, 8, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 293 [0, 1, 2, 3, 7, 9, 10, 13, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 294 [0, 3, 4, 7, 8, 9, 13, 16]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 295 [0, 1, 3, 7, 8, 9, 10, 13, 16]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 296 [0, 2, 3, 7, 8, 9, 13, 18]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3097
+No CE found, adding cut 297 [0, 1, 2, 7, 8, 9, 10, 13]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 298 [0, 7, 8, 9, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3097
+No CE found, adding cut 299 [0, 2, 4, 7, 8, 9, 13]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3097
+No CE found, adding cut 300 [0, 4, 7, 8, 10, 13, 16, 17]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3097
+No CE found, adding cut 301 [0, 2, 7, 8, 10, 13, 17, 18]
+No CE but Counterexample found at objective value: 4588  with favoured domain objective: 3097
+No CE found, adding cut 302 [0, 6, 7, 8, 9, 10, 13, 19]
+No CE but Counterexample found at objective value: 4585  with favoured domain objective: 3097
+No CE found, adding cut 303 [0, 3, 7, 8, 9, 13, 16, 19]
+No CE but Counterexample found at objective value: 4584  with favoured domain objective: 3097
+No CE found, adding cut 304 [0, 2, 7, 8, 9, 13, 19]
+3098 0 No Incumbent. LB: 259
+3099 0 No Incumbent. LB: 259
+3100 0 No Incumbent. LB: 259
+3101 0 No Incumbent. LB: 259
+3102 0 No Incumbent. LB: 259
+3103 0 No Incumbent. LB: 259
+3104 0 No Incumbent. LB: 259
+3105 0 No Incumbent. LB: 259
+3106 0 No Incumbent. LB: 259
+3107 0 No Incumbent. LB: 259
+3108 0 No Incumbent. LB: 259
+3109 0 No Incumbent. LB: 259
+3110 0 No Incumbent. LB: 259
+3111 0 No Incumbent. LB: 259
+3112 0 No Incumbent. LB: 259
+3113 0 No Incumbent. LB: 259
+3114 0 No Incumbent. LB: 259
+3115 0 No Incumbent. LB: 259
+3116 0 No Incumbent. LB: 259
+3117 0 No Incumbent. LB: 259
+3118 0 No Incumbent. LB: 259
+3119 0 No Incumbent. LB: 259
+3120 0 No Incumbent. LB: 259
+3121 0 No Incumbent. LB: 259
+3122 0 No Incumbent. LB: 259
+3123 0 No Incumbent. LB: 259
+3124 0 No Incumbent. LB: 259
+3125 0 No Incumbent. LB: 259
+3126 0 No Incumbent. LB: 259
+3127 0 No Incumbent. LB: 259
+3128 0 No Incumbent. LB: 259
+3129 0 No Incumbent. LB: 259
+3130 0 No Incumbent. LB: 259
+3131 0 No Incumbent. LB: 259
+3132 0 No Incumbent. LB: 259
+3133 0 No Incumbent. LB: 259
+3134 0 No Incumbent. LB: 259
+3135 0 No Incumbent. LB: 259
+3136 0 No Incumbent. LB: 259
+3137 0 No Incumbent. LB: 259
+3138 0 No Incumbent. LB: 259
+3139 0 No Incumbent. LB: 259
+3140 0 No Incumbent. LB: 259
+3141 0 No Incumbent. LB: 259
+3142 0 No Incumbent. LB: 259
+3143 0 No Incumbent. LB: 259
+3144 0 No Incumbent. LB: 259
+3145 0 No Incumbent. LB: 259
+3146 0 No Incumbent. LB: 259
+3147 0 No Incumbent. LB: 259
+3148 0 No Incumbent. LB: 259
+3149 0 No Incumbent. LB: 259
+3150 0 No Incumbent. LB: 259
+3151 0 No Incumbent. LB: 259
+3152 0 No Incumbent. LB: 259
+3153 0 No Incumbent. LB: 259
+3154 0 No Incumbent. LB: 259
+3155 0 No Incumbent. LB: 259
+3156 0 No Incumbent. LB: 259
+3157 0 No Incumbent. LB: 259
+3158 0 No Incumbent. LB: 259
+3159 0 No Incumbent. LB: 259
+3160 0 No Incumbent. LB: 259
+3161 0 No Incumbent. LB: 259
+3162 0 No Incumbent. LB: 259
+3163 0 No Incumbent. LB: 259
+3164 0 No Incumbent. LB: 259
+3165 0 No Incumbent. LB: 259
+3166 0 No Incumbent. LB: 259
+3167 0 No Incumbent. LB: 259
+3168 0 No Incumbent. LB: 259
+3169 0 No Incumbent. LB: 259
+3170 0 No Incumbent. LB: 259
+3171 0 No Incumbent. LB: 259
+3172 0 No Incumbent. LB: 259
+3173 0 No Incumbent. LB: 259
+3174 0 No Incumbent. LB: 259
+3175 0 No Incumbent. LB: 259
+3176 0 No Incumbent. LB: 259
+3177 0 No Incumbent. LB: 259
+3178 0 No Incumbent. LB: 259
+3179 0 No Incumbent. LB: 259
+3180 0 No Incumbent. LB: 259
+3181 0 No Incumbent. LB: 259
+3182 0 No Incumbent. LB: 259
+3183 0 No Incumbent. LB: 259
+3184 0 No Incumbent. LB: 259
+3185 0 No Incumbent. LB: 259
+3186 0 No Incumbent. LB: 259
+3187 0 No Incumbent. LB: 259
+3188 0 No Incumbent. LB: 259
+3189 0 No Incumbent. LB: 259
+3190 0 No Incumbent. LB: 259
+3191 0 No Incumbent. LB: 259
+3192 0 No Incumbent. LB: 259
+3193 0 No Incumbent. LB: 259
+3194 0 No Incumbent. LB: 259
+3195 0 No Incumbent. LB: 259
+3196 0 No Incumbent. LB: 259
+3197 0 No Incumbent. LB: 259
+3198 0 No Incumbent. LB: 259
+3199 0 No Incumbent. LB: 259
+3200 0 No Incumbent. LB: 259
+3201 0 No Incumbent. LB: 259
+3202 0 No Incumbent. LB: 259
+3203 0 No Incumbent. LB: 259
+3204 0 No Incumbent. LB: 259
+3205 0 No Incumbent. LB: 259
+3206 0 No Incumbent. LB: 259
+3207 0 No Incumbent. LB: 259
+3208 0 No Incumbent. LB: 259
+3209 0 No Incumbent. LB: 259
+3210 0 No Incumbent. LB: 259
+3211 0 No Incumbent. LB: 259
+3212 0 No Incumbent. LB: 259
+3213 0 No Incumbent. LB: 259
+3214 0 No Incumbent. LB: 259
+3215 0 No Incumbent. LB: 259
+3216 0 No Incumbent. LB: 259
+3217 0 No Incumbent. LB: 259
+3218 0 No Incumbent. LB: 259
+3219 0 No Incumbent. LB: 259
+3220 0 No Incumbent. LB: 259
+3221 0 No Incumbent. LB: 259
+3222 0 No Incumbent. LB: 259
+3223 0 No Incumbent. LB: 259
+3224 0 No Incumbent. LB: 259
+3225 0 No Incumbent. LB: 259
+3226 0 No Incumbent. LB: 259
+3227 0 No Incumbent. LB: 259
+3228 0 No Incumbent. LB: 259
+3229 0 No Incumbent. LB: 259
+3230 0 No Incumbent. LB: 259
+3231 0 No Incumbent. LB: 259
+3232 0 No Incumbent. LB: 259
+3233 0 No Incumbent. LB: 259
+3234 0 No Incumbent. LB: 259
+3235 0 No Incumbent. LB: 259
+3236 0 No Incumbent. LB: 259
+3237 0 No Incumbent. LB: 259
+3238 0 No Incumbent. LB: 259
+3239 0 No Incumbent. LB: 259
+3240 0 No Incumbent. LB: 259
+3241 0 No Incumbent. LB: 259
+3242 0 No Incumbent. LB: 259
+3243 0 No Incumbent. LB: 259
+3244 0 No Incumbent. LB: 259
+3245 0 No Incumbent. LB: 259
+3246 0 No Incumbent. LB: 259
+3247 0 No Incumbent. LB: 259
+3248 0 No Incumbent. LB: 259
+3249 0 No Incumbent. LB: 259
+3250 0 No Incumbent. LB: 259
+3251 0 No Incumbent. LB: 259
+3252 0 No Incumbent. LB: 259
+3253 0 No Incumbent. LB: 259
+3254 0 No Incumbent. LB: 259
+3255 0 No Incumbent. LB: 259
+3256 0 No Incumbent. LB: 259
+3257 0 No Incumbent. LB: 259
+3258 0 No Incumbent. LB: 259
+3259 0 No Incumbent. LB: 259
+3260 0 No Incumbent. LB: 259
+3261 0 No Incumbent. LB: 259
+3262 0 No Incumbent. LB: 259
+3263 0 No Incumbent. LB: 259
+3264 0 No Incumbent. LB: 259
+3265 0 No Incumbent. LB: 259
+3266 0 No Incumbent. LB: 259
+3267 0 No Incumbent. LB: 259
+3268 0 No Incumbent. LB: 259
+3269 0 No Incumbent. LB: 259
+3270 0 No Incumbent. LB: 259
+3271 0 No Incumbent. LB: 259
+3272 0 No Incumbent. LB: 259
+3273 0 No Incumbent. LB: 259
+3274 0 No Incumbent. LB: 259
+3275 0 No Incumbent. LB: 259
+3276 0 No Incumbent. LB: 259
+3277 0 No Incumbent. LB: 259
+3278 0 No Incumbent. LB: 259
+3279 0 No Incumbent. LB: 259
+3280 0 No Incumbent. LB: 259
+3281 0 No Incumbent. LB: 259
+3282 0 No Incumbent. LB: 259
+3283 0 No Incumbent. LB: 259
+3284 0 No Incumbent. LB: 259
+3285 0 No Incumbent. LB: 259
+3286 0 No Incumbent. LB: 259
+3287 0 No Incumbent. LB: 259
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 305 [0, 1, 7, 9, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 306 [0, 7, 8, 9, 10, 13, 14, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 307 [0, 2, 4, 7, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3287
+No CE found, adding cut 308 [3, 7, 8, 9, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3287
+No CE found, adding cut 309 [7, 8, 9, 10, 12, 13, 16, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3287
+No CE found, adding cut 310 [0, 4, 7, 8, 9, 10, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3287
+No CE found, adding cut 311 [0, 4, 7, 9, 10, 13, 16, 18]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3287
+No CE found, adding cut 312 [0, 2, 3, 7, 8, 13, 16, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 313 [2, 3, 4, 7, 8, 9, 13, 16]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 314 [1, 2, 3, 7, 8, 9, 10, 13, 16]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 315 [3, 6, 7, 8, 9, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3287
+No CE found, adding cut 316 [0, 1, 3, 7, 8, 10, 13, 15, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 317 [0, 1, 2, 3, 7, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 318 [1, 3, 4, 7, 8, 9, 13, 18]
+No CE but Counterexample found at objective value: 4587  with favoured domain objective: 3287
+No CE found, adding cut 319 [7, 8, 9, 10, 13, 15, 16, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 320 [0, 7, 8, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 321 [0, 1, 3, 7, 9, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3287
+No CE found, adding cut 322 [1, 2, 4, 7, 8, 13, 16, 17]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 323 [0, 1, 2, 8, 9, 10, 13, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 324 [0, 3, 4, 7, 9, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4587  with favoured domain objective: 3287
+No CE found, adding cut 325 [0, 7, 9, 10, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 326 [0, 6, 7, 8, 10, 13, 16, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 327 [0, 2, 4, 7, 8, 13, 16]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3287
+No CE found, adding cut 328 [3, 7, 8, 9, 10, 13, 14, 16, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3287
+No CE found, adding cut 329 [3, 4, 7, 8, 9, 10, 16, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3287
+No CE found, adding cut 330 [0, 2, 7, 8, 9, 16, 17, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3287
+No CE found, adding cut 331 [0, 3, 7, 8, 10, 16, 18, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3287
+No CE found, adding cut 332 [2, 3, 7, 8, 10, 13, 16, 17, 18]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 333 [2, 3, 4, 7, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3287
+No CE found, adding cut 334 [1, 2, 7, 8, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3287
+No CE found, adding cut 335 [0, 1, 7, 8, 9, 10, 13, 16, 17]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3287
+No CE found, adding cut 336 [0, 4, 7, 8, 9, 13, 16, 17]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 3287
+No CE found, adding cut 337 [2, 7, 8, 9, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3287
+No CE found, adding cut 338 [2, 4, 8, 9, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3287
+No CE found, adding cut 339 [1, 2, 7, 9, 13, 16, 18, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3287
+No CE found, adding cut 340 [0, 1, 2, 3, 7, 9, 13, 16, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3287
+No CE found, adding cut 341 [1, 3, 7, 8, 9, 13, 18, 19]
+No CE but Counterexample found at objective value: 4582  with favoured domain objective: 3287
+No CE found, adding cut 342 [1, 2, 6, 7, 8, 13, 16, 19]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3287
+No CE found, adding cut 343 [0, 1, 2, 7, 9, 10, 13, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 344 [2, 7, 8, 9, 13, 15, 16, 19]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3287
+No CE found, adding cut 345 [0, 1, 2, 7, 8, 9, 13, 16]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 346 [0, 1, 4, 7, 8, 13, 18]
+No CE but Counterexample found at objective value: 4581  with favoured domain objective: 3287
+No CE found, adding cut 347 [1, 2, 3, 7, 9, 10, 13, 16, 17, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 348 [1, 7, 8, 9, 13, 15, 18, 19]
+No CE but Counterexample found at objective value: 4579  with favoured domain objective: 3287
+No CE found, adding cut 349 [1, 3, 4, 7, 8, 13, 16, 18]
+No CE but Counterexample found at objective value: 4580  with favoured domain objective: 3287
+No CE found, adding cut 350 [1, 4, 7, 8, 9, 13, 19]
+No CE but Counterexample found at objective value: 4586  with favoured domain objective: 3287
+No CE found, adding cut 351 [0, 7, 8, 9, 13, 16, 17, 19]
+Found final CF solution with objective 1e+100 current LB is 1e+100
+Finished execution for instance 10_uncorrelated_20_1000_p_0.05_10

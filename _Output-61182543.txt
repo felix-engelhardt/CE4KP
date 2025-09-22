@@ -1,0 +1,604 @@
+Requirement already satisfied: numpy in /home/fe111727/.local/lib/python3.12/site-packages (2.3.2)
+Requirement already satisfied: matplotlib in /home/fe111727/.local/lib/python3.12/site-packages (3.10.3)
+Requirement already satisfied: contourpy>=1.0.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (4.59.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (1.4.8)
+Requirement already satisfied: numpy>=1.23 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (2.3.2)
+Requirement already satisfied: packaging>=20.0 in /cvmfs/software.hpc.rwth.de/Linux/RH9/x86_64/intel/sapphirerapids/software/Python/3.12.3-GCCcore-13.3.0/lib/python3.12/site-packages (from matplotlib) (24.0)
+Requirement already satisfied: pillow>=8 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (11.3.0)
+Requirement already satisfied: pyparsing>=2.3.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (3.2.3)
+Requirement already satisfied: python-dateutil>=2.7 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (2.9.0.post0)
+Requirement already satisfied: six>=1.5 in /home/fe111727/.local/lib/python3.12/site-packages (from python-dateutil>=2.7->matplotlib) (1.17.0)
+Set parameter TSPort to value 50039
+Set parameter TokenServer to value "license.itc.rwth-aachen.de"
+
+Solved nominal problem
+Nominal solution has objective 2879 with items [3, 4, 6, 10, 12, 15, 16, 19] and costs [794. 822. 486. 262.   1. 663. 471. 760. 374. 771. 273. 802. 730. 415.
+ 539. 683. 193. 554. 806. 266.]
+Disallowing elements [16] 
+
+Beginning optimisation:
+Potential objective range for CE: c_min: 2986 c_max: 3780 c_opt 2879 
+
+No CE but Counterexample found at objective value: 4822  with favoured domain objective: 3360
+2986 0 No Incumbent. LB: 0
+No CE but Counterexample found at objective value: 4828  with favoured domain objective: 2986
+No CE found, adding cut 1 [0, 3, 4, 8, 10, 15, 16, 19]
+No CE but Counterexample found at objective value: 4818  with favoured domain objective: 2986
+No CE found, adding cut 2 [0, 4, 9, 10, 15, 16, 19]
+No CE but Counterexample found at objective value: 4839  with favoured domain objective: 2986
+No CE found, adding cut 3 [3, 4, 10, 12, 15, 16, 17, 19]
+No CE but Counterexample found at objective value: 4839  with favoured domain objective: 2986
+No CE found, adding cut 4 [3, 4, 8, 9, 10, 15, 16, 19]
+No CE but Counterexample found at objective value: 4842  with favoured domain objective: 2986
+No CE found, adding cut 5 [3, 4, 10, 12, 14, 15, 16, 19]
+No CE but Counterexample found at objective value: 4955  with favoured domain objective: 2986
+No CE found, adding cut 6 [3, 4, 6, 9, 10, 12, 16, 19]
+2987 0 No Incumbent. LB: 0
+2988 0 No Incumbent. LB: 0
+2989 0 No Incumbent. LB: 0
+2990 0 No Incumbent. LB: 0
+2991 0 No Incumbent. LB: 0
+2992 0 No Incumbent. LB: 0
+2993 0 No Incumbent. LB: 0
+2994 0 No Incumbent. LB: 0
+2995 0 No Incumbent. LB: 0
+2996 0 No Incumbent. LB: 0
+2997 0 No Incumbent. LB: 0
+2998 0 No Incumbent. LB: 0
+2999 0 No Incumbent. LB: 0
+3000 0 No Incumbent. LB: 0
+3001 0 No Incumbent. LB: 0
+3002 0 No Incumbent. LB: 0
+3003 0 No Incumbent. LB: 0
+3004 0 No Incumbent. LB: 0
+3005 0 No Incumbent. LB: 0
+3006 0 No Incumbent. LB: 0
+3007 0 No Incumbent. LB: 0
+3008 0 No Incumbent. LB: 0
+3009 0 No Incumbent. LB: 0
+No CE but Counterexample found at objective value: 4829  with favoured domain objective: 3009
+No CE found, adding cut 7 [3, 4, 9, 10, 14, 15, 16, 19]
+No CE but Counterexample found at objective value: 4896  with favoured domain objective: 3009
+No CE found, adding cut 8 [3, 4, 9, 10, 12, 15, 16]
+3010 0 No Incumbent. LB: 30
+3011 0 No Incumbent. LB: 30
+3012 0 No Incumbent. LB: 30
+3013 0 No Incumbent. LB: 30
+3014 0 No Incumbent. LB: 30
+3015 0 No Incumbent. LB: 30
+3016 0 No Incumbent. LB: 30
+3017 0 No Incumbent. LB: 30
+3018 0 No Incumbent. LB: 30
+3019 0 No Incumbent. LB: 30
+3020 0 No Incumbent. LB: 30
+3021 0 No Incumbent. LB: 30
+3022 0 No Incumbent. LB: 30
+3023 0 No Incumbent. LB: 30
+3024 0 No Incumbent. LB: 30
+3025 0 No Incumbent. LB: 30
+3026 0 No Incumbent. LB: 30
+3027 0 No Incumbent. LB: 30
+3028 0 No Incumbent. LB: 30
+3029 0 No Incumbent. LB: 30
+3030 0 No Incumbent. LB: 30
+3031 0 No Incumbent. LB: 30
+3032 0 No Incumbent. LB: 30
+3033 0 No Incumbent. LB: 30
+3034 0 No Incumbent. LB: 30
+3035 0 No Incumbent. LB: 30
+3036 0 No Incumbent. LB: 30
+3037 0 No Incumbent. LB: 30
+3038 0 No Incumbent. LB: 30
+3039 0 No Incumbent. LB: 30
+3040 0 No Incumbent. LB: 30
+3041 0 No Incumbent. LB: 30
+3042 0 No Incumbent. LB: 30
+3043 0 No Incumbent. LB: 30
+3044 0 No Incumbent. LB: 30
+3045 0 No Incumbent. LB: 30
+3046 0 No Incumbent. LB: 30
+3047 0 No Incumbent. LB: 30
+3048 0 No Incumbent. LB: 30
+3049 0 No Incumbent. LB: 30
+3050 0 No Incumbent. LB: 30
+No CE but Counterexample found at objective value: 4826  with favoured domain objective: 3050
+No CE found, adding cut 9 [0, 3, 4, 6, 10, 12, 16, 19]
+No CE but Counterexample found at objective value: 4835  with favoured domain objective: 3050
+No CE found, adding cut 10 [0, 3, 4, 10, 14, 15, 16, 19]
+No CE but Counterexample found at objective value: 4831  with favoured domain objective: 3050
+No CE found, adding cut 11 [0, 3, 4, 10, 12, 15, 16]
+3051 0 No Incumbent. LB: 45
+3052 0 No Incumbent. LB: 45
+3053 0 No Incumbent. LB: 45
+3054 0 No Incumbent. LB: 45
+3055 0 No Incumbent. LB: 45
+3056 0 No Incumbent. LB: 45
+3057 0 No Incumbent. LB: 45
+3058 0 No Incumbent. LB: 45
+3059 0 No Incumbent. LB: 45
+3060 0 No Incumbent. LB: 45
+3061 0 No Incumbent. LB: 45
+3062 0 No Incumbent. LB: 45
+3063 0 No Incumbent. LB: 45
+3064 0 No Incumbent. LB: 45
+3065 0 No Incumbent. LB: 45
+3066 0 No Incumbent. LB: 45
+3067 0 No Incumbent. LB: 45
+3068 0 No Incumbent. LB: 45
+3069 0 No Incumbent. LB: 45
+3070 0 No Incumbent. LB: 45
+3071 0 No Incumbent. LB: 45
+3072 0 No Incumbent. LB: 45
+3073 0 No Incumbent. LB: 45
+3074 0 No Incumbent. LB: 45
+3075 0 No Incumbent. LB: 45
+3076 0 No Incumbent. LB: 45
+3077 0 No Incumbent. LB: 45
+3078 0 No Incumbent. LB: 45
+3079 0 No Incumbent. LB: 45
+3080 0 No Incumbent. LB: 45
+3081 0 No Incumbent. LB: 45
+3082 0 No Incumbent. LB: 45
+3083 0 No Incumbent. LB: 45
+3084 0 No Incumbent. LB: 45
+3085 0 No Incumbent. LB: 45
+3086 0 No Incumbent. LB: 45
+3087 0 No Incumbent. LB: 45
+3088 0 No Incumbent. LB: 45
+3089 0 No Incumbent. LB: 45
+3090 0 No Incumbent. LB: 45
+3091 0 No Incumbent. LB: 45
+3092 0 No Incumbent. LB: 45
+3093 0 No Incumbent. LB: 45
+3094 0 No Incumbent. LB: 45
+3095 0 No Incumbent. LB: 45
+3096 0 No Incumbent. LB: 45
+3097 0 No Incumbent. LB: 45
+3098 0 No Incumbent. LB: 45
+3099 0 No Incumbent. LB: 45
+3100 0 No Incumbent. LB: 45
+3101 0 No Incumbent. LB: 45
+3102 0 No Incumbent. LB: 45
+3103 0 No Incumbent. LB: 45
+3104 0 No Incumbent. LB: 45
+3105 0 No Incumbent. LB: 45
+3106 0 No Incumbent. LB: 45
+3107 0 No Incumbent. LB: 45
+3108 0 No Incumbent. LB: 45
+3109 0 No Incumbent. LB: 45
+3110 0 No Incumbent. LB: 45
+3111 0 No Incumbent. LB: 45
+3112 0 No Incumbent. LB: 45
+3113 0 No Incumbent. LB: 45
+3114 0 No Incumbent. LB: 45
+3115 0 No Incumbent. LB: 45
+3116 0 No Incumbent. LB: 45
+3117 0 No Incumbent. LB: 45
+3118 0 No Incumbent. LB: 45
+3119 0 No Incumbent. LB: 45
+3120 0 No Incumbent. LB: 45
+3121 0 No Incumbent. LB: 45
+3122 0 No Incumbent. LB: 45
+3123 0 No Incumbent. LB: 45
+3124 0 No Incumbent. LB: 45
+3125 0 No Incumbent. LB: 45
+3126 0 No Incumbent. LB: 45
+3127 0 No Incumbent. LB: 45
+3128 0 No Incumbent. LB: 45
+3129 0 No Incumbent. LB: 45
+3130 0 No Incumbent. LB: 45
+3131 0 No Incumbent. LB: 45
+3132 0 No Incumbent. LB: 45
+3133 0 No Incumbent. LB: 45
+3134 0 No Incumbent. LB: 45
+3135 0 No Incumbent. LB: 45
+3136 0 No Incumbent. LB: 45
+3137 0 No Incumbent. LB: 45
+3138 0 No Incumbent. LB: 45
+3139 0 No Incumbent. LB: 45
+3140 0 No Incumbent. LB: 45
+3141 0 No Incumbent. LB: 45
+3142 0 No Incumbent. LB: 45
+3143 0 No Incumbent. LB: 45
+3144 0 No Incumbent. LB: 45
+3145 0 No Incumbent. LB: 45
+3146 0 No Incumbent. LB: 45
+3147 0 No Incumbent. LB: 45
+3148 0 No Incumbent. LB: 45
+3149 0 No Incumbent. LB: 45
+3150 0 No Incumbent. LB: 45
+3151 0 No Incumbent. LB: 45
+3152 0 No Incumbent. LB: 45
+3153 0 No Incumbent. LB: 45
+3154 0 No Incumbent. LB: 45
+3155 0 No Incumbent. LB: 45
+3156 0 No Incumbent. LB: 45
+3157 0 No Incumbent. LB: 45
+3158 0 No Incumbent. LB: 45
+3159 0 No Incumbent. LB: 45
+3160 0 No Incumbent. LB: 45
+3161 0 No Incumbent. LB: 45
+3162 0 No Incumbent. LB: 45
+3163 0 No Incumbent. LB: 45
+3164 0 No Incumbent. LB: 45
+3165 0 No Incumbent. LB: 45
+3166 0 No Incumbent. LB: 45
+3167 0 No Incumbent. LB: 45
+3168 0 No Incumbent. LB: 45
+3169 0 No Incumbent. LB: 45
+3170 0 No Incumbent. LB: 45
+3171 0 No Incumbent. LB: 45
+3172 0 No Incumbent. LB: 45
+3173 0 No Incumbent. LB: 45
+3174 0 No Incumbent. LB: 45
+3175 0 No Incumbent. LB: 45
+3176 0 No Incumbent. LB: 45
+3177 0 No Incumbent. LB: 45
+3178 0 No Incumbent. LB: 45
+3179 0 No Incumbent. LB: 45
+3180 0 No Incumbent. LB: 45
+3181 0 No Incumbent. LB: 45
+3182 0 No Incumbent. LB: 45
+3183 0 No Incumbent. LB: 45
+3184 0 No Incumbent. LB: 45
+3185 0 No Incumbent. LB: 45
+3186 0 No Incumbent. LB: 45
+3187 0 No Incumbent. LB: 45
+3188 0 No Incumbent. LB: 45
+3189 0 No Incumbent. LB: 45
+3190 0 No Incumbent. LB: 45
+3191 0 No Incumbent. LB: 45
+3192 0 No Incumbent. LB: 45
+3193 0 No Incumbent. LB: 45
+3194 0 No Incumbent. LB: 45
+3195 0 No Incumbent. LB: 45
+3196 0 No Incumbent. LB: 45
+3197 0 No Incumbent. LB: 45
+3198 0 No Incumbent. LB: 45
+3199 0 No Incumbent. LB: 45
+3200 0 No Incumbent. LB: 45
+3201 0 No Incumbent. LB: 45
+3202 0 No Incumbent. LB: 45
+3203 0 No Incumbent. LB: 45
+3204 0 No Incumbent. LB: 45
+3205 0 No Incumbent. LB: 45
+3206 0 No Incumbent. LB: 45
+3207 0 No Incumbent. LB: 45
+3208 0 No Incumbent. LB: 45
+3209 0 No Incumbent. LB: 45
+3210 0 No Incumbent. LB: 45
+3211 0 No Incumbent. LB: 45
+3212 0 No Incumbent. LB: 45
+3213 0 No Incumbent. LB: 45
+3214 0 No Incumbent. LB: 45
+3215 0 No Incumbent. LB: 45
+3216 0 No Incumbent. LB: 45
+3217 0 No Incumbent. LB: 45
+3218 0 No Incumbent. LB: 45
+3219 0 No Incumbent. LB: 45
+3220 0 No Incumbent. LB: 45
+3221 0 No Incumbent. LB: 45
+3222 0 No Incumbent. LB: 45
+3223 0 No Incumbent. LB: 45
+3224 0 No Incumbent. LB: 45
+3225 0 No Incumbent. LB: 45
+3226 0 No Incumbent. LB: 45
+3227 0 No Incumbent. LB: 45
+3228 0 No Incumbent. LB: 45
+3229 0 No Incumbent. LB: 45
+3230 0 No Incumbent. LB: 45
+3231 0 No Incumbent. LB: 45
+3232 0 No Incumbent. LB: 45
+3233 0 No Incumbent. LB: 45
+3234 0 No Incumbent. LB: 45
+3235 0 No Incumbent. LB: 45
+3236 0 No Incumbent. LB: 45
+3237 0 No Incumbent. LB: 45
+3238 0 No Incumbent. LB: 45
+3239 0 No Incumbent. LB: 45
+3240 0 No Incumbent. LB: 45
+3241 0 No Incumbent. LB: 45
+3242 0 No Incumbent. LB: 45
+3243 0 No Incumbent. LB: 45
+3244 0 No Incumbent. LB: 45
+3245 0 No Incumbent. LB: 45
+3246 0 No Incumbent. LB: 45
+3247 0 No Incumbent. LB: 45
+3248 0 No Incumbent. LB: 45
+3249 0 No Incumbent. LB: 45
+3250 0 No Incumbent. LB: 45
+3251 0 No Incumbent. LB: 45
+3252 0 No Incumbent. LB: 45
+3253 0 No Incumbent. LB: 45
+3254 0 No Incumbent. LB: 45
+3255 0 No Incumbent. LB: 45
+No CE but Counterexample found at objective value: 4833  with favoured domain objective: 3255
+No CE found, adding cut 12 [3, 4, 6, 9, 10, 15, 16, 17]
+No CE but Counterexample found at objective value: 4837  with favoured domain objective: 3255
+No CE found, adding cut 13 [0, 3, 4, 6, 10, 15, 16, 17]
+No CE but Counterexample found at objective value: 4849  with favoured domain objective: 3255
+No CE found, adding cut 14 [1, 3, 4, 10, 12, 15, 16, 19]
+No CE but Counterexample found at objective value: 4857  with favoured domain objective: 3255
+No CE found, adding cut 15 [3, 4, 6, 9, 10, 14, 15, 16]
+No CE but Counterexample found at objective value: 4824  with favoured domain objective: 3255
+No CE found, adding cut 16 [0, 3, 4, 9, 10, 12, 16]
+No CE but Counterexample found at objective value: 4841  with favoured domain objective: 3255
+No CE found, adding cut 17 [0, 3, 4, 6, 10, 14, 15, 16]
+No CE but Counterexample found at objective value: 4871  with favoured domain objective: 3255
+No CE found, adding cut 18 [3, 9, 10, 12, 15, 16, 19]
+No CE but Counterexample found at objective value: 4870  with favoured domain objective: 3255
+No CE found, adding cut 19 [3, 4, 6, 9, 10, 15, 16, 19]
+3256 0 No Incumbent. LB: 125
+3257 0 No Incumbent. LB: 125
+3258 0 No Incumbent. LB: 125
+3259 0 No Incumbent. LB: 125
+3260 0 No Incumbent. LB: 125
+3261 0 No Incumbent. LB: 125
+3262 0 No Incumbent. LB: 125
+3263 0 No Incumbent. LB: 125
+3264 0 No Incumbent. LB: 125
+3265 0 No Incumbent. LB: 125
+3266 0 No Incumbent. LB: 125
+3267 0 No Incumbent. LB: 125
+3268 0 No Incumbent. LB: 125
+3269 0 No Incumbent. LB: 125
+3270 0 No Incumbent. LB: 125
+3271 0 No Incumbent. LB: 125
+3272 0 No Incumbent. LB: 125
+3273 0 No Incumbent. LB: 125
+3274 0 No Incumbent. LB: 125
+3275 0 No Incumbent. LB: 125
+3276 0 No Incumbent. LB: 125
+3277 0 No Incumbent. LB: 125
+3278 0 No Incumbent. LB: 125
+3279 0 No Incumbent. LB: 125
+3280 0 No Incumbent. LB: 125
+3281 0 No Incumbent. LB: 125
+3282 0 No Incumbent. LB: 125
+3283 0 No Incumbent. LB: 125
+3284 0 No Incumbent. LB: 125
+3285 0 No Incumbent. LB: 125
+3286 0 No Incumbent. LB: 125
+3287 0 No Incumbent. LB: 125
+3288 0 No Incumbent. LB: 125
+3289 0 No Incumbent. LB: 125
+3290 0 No Incumbent. LB: 125
+3291 0 No Incumbent. LB: 125
+3292 0 No Incumbent. LB: 125
+3293 0 No Incumbent. LB: 125
+3294 0 No Incumbent. LB: 125
+3295 0 No Incumbent. LB: 125
+3296 0 No Incumbent. LB: 125
+3297 0 No Incumbent. LB: 125
+3298 0 No Incumbent. LB: 125
+3299 0 No Incumbent. LB: 125
+3300 0 No Incumbent. LB: 125
+3301 0 No Incumbent. LB: 125
+3302 0 No Incumbent. LB: 125
+3303 0 No Incumbent. LB: 125
+3304 0 No Incumbent. LB: 125
+3305 0 No Incumbent. LB: 125
+3306 0 No Incumbent. LB: 125
+3307 0 No Incumbent. LB: 125
+3308 0 No Incumbent. LB: 125
+3309 0 No Incumbent. LB: 125
+3310 0 No Incumbent. LB: 125
+3311 0 No Incumbent. LB: 125
+3312 0 No Incumbent. LB: 125
+3313 0 No Incumbent. LB: 125
+3314 0 No Incumbent. LB: 125
+3315 0 No Incumbent. LB: 125
+3316 0 No Incumbent. LB: 125
+3317 0 No Incumbent. LB: 125
+3318 0 No Incumbent. LB: 125
+3319 0 No Incumbent. LB: 125
+3320 0 No Incumbent. LB: 125
+3321 0 No Incumbent. LB: 125
+3322 0 No Incumbent. LB: 125
+3323 0 No Incumbent. LB: 125
+3324 0 No Incumbent. LB: 125
+3325 0 No Incumbent. LB: 125
+3326 0 No Incumbent. LB: 125
+3327 0 No Incumbent. LB: 125
+3328 0 No Incumbent. LB: 125
+3329 0 No Incumbent. LB: 125
+3330 0 No Incumbent. LB: 125
+3331 0 No Incumbent. LB: 125
+3332 0 No Incumbent. LB: 125
+3333 0 No Incumbent. LB: 125
+3334 0 No Incumbent. LB: 125
+3335 0 No Incumbent. LB: 125
+3336 0 No Incumbent. LB: 125
+3337 0 No Incumbent. LB: 125
+3338 0 No Incumbent. LB: 125
+3339 0 No Incumbent. LB: 125
+3340 0 No Incumbent. LB: 125
+3341 0 No Incumbent. LB: 125
+3342 0 No Incumbent. LB: 125
+3343 0 No Incumbent. LB: 125
+3344 0 No Incumbent. LB: 125
+3345 0 No Incumbent. LB: 125
+3346 0 No Incumbent. LB: 125
+3347 0 No Incumbent. LB: 125
+3348 0 No Incumbent. LB: 125
+3349 0 No Incumbent. LB: 125
+3350 0 No Incumbent. LB: 125
+3351 0 No Incumbent. LB: 125
+3352 0 No Incumbent. LB: 125
+3353 0 No Incumbent. LB: 125
+3354 0 No Incumbent. LB: 125
+3355 0 No Incumbent. LB: 125
+3356 0 No Incumbent. LB: 125
+3357 0 No Incumbent. LB: 125
+3358 0 No Incumbent. LB: 125
+3359 0 No Incumbent. LB: 125
+3360 0 No Incumbent. LB: 125
+3361 0 No Incumbent. LB: 125
+3362 0 No Incumbent. LB: 125
+3363 0 No Incumbent. LB: 125
+3364 0 No Incumbent. LB: 125
+3365 0 No Incumbent. LB: 125
+3366 0 No Incumbent. LB: 125
+3367 0 No Incumbent. LB: 125
+3368 0 No Incumbent. LB: 125
+3369 0 No Incumbent. LB: 125
+3370 0 No Incumbent. LB: 125
+3371 0 No Incumbent. LB: 125
+3372 0 No Incumbent. LB: 125
+3373 0 No Incumbent. LB: 125
+3374 0 No Incumbent. LB: 125
+3375 0 No Incumbent. LB: 125
+3376 0 No Incumbent. LB: 125
+3377 0 No Incumbent. LB: 125
+3378 0 No Incumbent. LB: 125
+3379 0 No Incumbent. LB: 125
+3380 0 No Incumbent. LB: 125
+3381 0 No Incumbent. LB: 125
+3382 0 No Incumbent. LB: 125
+3383 0 No Incumbent. LB: 125
+No CE but Counterexample found at objective value: 4817  with favoured domain objective: 3383
+No CE found, adding cut 20 [3, 4, 8, 10, 12, 15, 16, 17, 19]
+No CE but Counterexample found at objective value: 4825  with favoured domain objective: 3383
+No CE found, adding cut 21 [0, 3, 4, 6, 9, 10, 16, 19]
+No CE but Counterexample found at objective value: 4817  with favoured domain objective: 3383
+No CE found, adding cut 22 [0, 3, 9, 10, 12, 16, 19]
+No CE but Counterexample found at objective value: 4834  with favoured domain objective: 3383
+No CE found, adding cut 23 [3, 4, 6, 9, 10, 13, 15, 16, 19]
+No CE but Counterexample found at objective value: 4817  with favoured domain objective: 3383
+No CE found, adding cut 24 [0, 3, 4, 10, 12, 13, 15, 16]
+No CE but Counterexample found at objective value: 4821  with favoured domain objective: 3383
+No CE found, adding cut 25 [0, 4, 8, 9, 10, 15, 16, 19]
+No CE but Counterexample found at objective value: 4842  with favoured domain objective: 3383
+No CE found, adding cut 26 [3, 4, 8, 10, 12, 14, 15, 16, 19]
+No CE but Counterexample found at objective value: 4855  with favoured domain objective: 3383
+No CE found, adding cut 27 [0, 3, 4, 9, 10, 15, 16]
+No CE but Counterexample found at objective value: 4823  with favoured domain objective: 3383
+No CE found, adding cut 28 [0, 1, 3, 4, 10, 12, 16, 19]
+No CE but Counterexample found at objective value: 4824  with favoured domain objective: 3383
+No CE found, adding cut 29 [1, 3, 4, 9, 10, 15, 16, 19]
+No CE but Counterexample found at objective value: 4822  with favoured domain objective: 3383
+No CE found, adding cut 30 [0, 1, 3, 4, 9, 10, 16, 19]
+No CE but Counterexample found at objective value: 4825  with favoured domain objective: 3383
+No CE found, adding cut 31 [3, 4, 8, 9, 10, 15, 16, 17, 19]
+No CE but Counterexample found at objective value: 4834  with favoured domain objective: 3383
+No CE found, adding cut 32 [3, 4, 8, 9, 10, 14, 15, 16, 19]
+3384 0 No Incumbent. LB: 184
+3385 0 No Incumbent. LB: 184
+3386 0 No Incumbent. LB: 184
+3387 0 No Incumbent. LB: 184
+3388 0 No Incumbent. LB: 184
+3389 0 No Incumbent. LB: 184
+3390 0 No Incumbent. LB: 184
+3391 0 No Incumbent. LB: 184
+3392 0 No Incumbent. LB: 184
+3393 0 No Incumbent. LB: 184
+3394 0 No Incumbent. LB: 184
+3395 0 No Incumbent. LB: 184
+3396 0 No Incumbent. LB: 184
+3397 0 No Incumbent. LB: 184
+3398 0 No Incumbent. LB: 184
+3399 0 No Incumbent. LB: 184
+3400 0 No Incumbent. LB: 184
+3401 0 No Incumbent. LB: 184
+3402 0 No Incumbent. LB: 184
+3403 0 No Incumbent. LB: 184
+3404 0 No Incumbent. LB: 184
+3405 0 No Incumbent. LB: 184
+3406 0 No Incumbent. LB: 184
+3407 0 No Incumbent. LB: 184
+3408 0 No Incumbent. LB: 184
+3409 0 No Incumbent. LB: 184
+3410 0 No Incumbent. LB: 184
+3411 0 No Incumbent. LB: 184
+3412 0 No Incumbent. LB: 184
+3413 0 No Incumbent. LB: 184
+3414 0 No Incumbent. LB: 184
+3415 0 No Incumbent. LB: 184
+3416 0 No Incumbent. LB: 184
+3417 0 No Incumbent. LB: 184
+3418 0 No Incumbent. LB: 184
+3419 0 No Incumbent. LB: 184
+3420 0 No Incumbent. LB: 184
+3421 0 No Incumbent. LB: 184
+3422 0 No Incumbent. LB: 184
+3423 0 No Incumbent. LB: 184
+3424 0 No Incumbent. LB: 184
+No CE but Counterexample found at objective value: 4834  with favoured domain objective: 3424
+No CE found, adding cut 33 [0, 3, 4, 9, 10, 13, 15, 16]
+No CE but Counterexample found at objective value: 4837  with favoured domain objective: 3424
+No CE found, adding cut 34 [2, 3, 4, 6, 10, 12, 15, 16, 19]
+No CE but Counterexample found at objective value: 4830  with favoured domain objective: 3424
+No CE found, adding cut 35 [0, 3, 10, 12, 15, 16, 19]
+No CE but Counterexample found at objective value: 4826  with favoured domain objective: 3424
+No CE found, adding cut 36 [3, 6, 9, 10, 12, 15, 16]
+No CE but Counterexample found at objective value: 4844  with favoured domain objective: 3424
+No CE found, adding cut 37 [0, 2, 3, 4, 10, 12, 15, 16]
+No CE but Counterexample found at objective value: 4836  with favoured domain objective: 3424
+No CE found, adding cut 38 [0, 3, 4, 6, 10, 15, 16, 19]
+No CE but Counterexample found at objective value: 4820  with favoured domain objective: 3424
+No CE found, adding cut 39 [3, 4, 6, 9, 12, 15, 16, 19]
+No CE but Counterexample found at objective value: 4828  with favoured domain objective: 3424
+No CE found, adding cut 40 [3, 4, 6, 8, 9, 10, 12, 16, 19]
+3425 0 No Incumbent. LB: 231
+3426 0 No Incumbent. LB: 231
+3427 0 No Incumbent. LB: 231
+3428 0 No Incumbent. LB: 231
+3429 0 No Incumbent. LB: 231
+3430 0 No Incumbent. LB: 231
+3431 0 No Incumbent. LB: 231
+3432 0 No Incumbent. LB: 231
+3433 0 No Incumbent. LB: 231
+3434 0 No Incumbent. LB: 231
+3435 0 No Incumbent. LB: 231
+3436 0 No Incumbent. LB: 231
+3437 0 No Incumbent. LB: 231
+3438 0 No Incumbent. LB: 231
+3439 0 No Incumbent. LB: 231
+3440 0 No Incumbent. LB: 231
+3441 0 No Incumbent. LB: 231
+3442 0 No Incumbent. LB: 231
+3443 0 No Incumbent. LB: 231
+3444 0 No Incumbent. LB: 231
+3445 0 No Incumbent. LB: 231
+3446 0 No Incumbent. LB: 231
+3447 0 No Incumbent. LB: 231
+3448 0 No Incumbent. LB: 231
+3449 0 No Incumbent. LB: 231
+3450 0 No Incumbent. LB: 231
+3451 0 No Incumbent. LB: 231
+3452 0 No Incumbent. LB: 231
+3453 0 No Incumbent. LB: 231
+3454 0 No Incumbent. LB: 231
+3455 0 No Incumbent. LB: 231
+3456 0 No Incumbent. LB: 231
+3457 0 No Incumbent. LB: 231
+No CE but Counterexample found at objective value: 4817  with favoured domain objective: 3457
+No CE found, adding cut 41 [1, 3, 4, 6, 10, 12, 15, 16]
+No CE but Counterexample found at objective value: 4824  with favoured domain objective: 3457
+No CE found, adding cut 42 [0, 3, 4, 6, 10, 13, 15, 16, 19]
+No CE but Counterexample found at objective value: 4844  with favoured domain objective: 3457
+No CE found, adding cut 43 [0, 3, 4, 8, 10, 15, 16, 17, 19]
+No CE but Counterexample found at objective value: 4830  with favoured domain objective: 3457
+No CE found, adding cut 44 [3, 4, 8, 9, 10, 12, 15, 16]
+No CE but Counterexample found at objective value: 4832  with favoured domain objective: 3457
+No CE found, adding cut 45 [0, 3, 4, 8, 9, 10, 12, 16]
+No CE but Counterexample found at objective value: 4832  with favoured domain objective: 3457
+No CE found, adding cut 46 [0, 3, 9, 10, 15, 16, 19]
+No CE but Counterexample found at objective value: 4817  with favoured domain objective: 3457
+No CE found, adding cut 47 [0, 1, 3, 4, 10, 15, 16, 19]
+No CE but Counterexample found at objective value: 4828  with favoured domain objective: 3457
+No CE found, adding cut 48 [0, 3, 4, 8, 10, 14, 15, 16, 19]
+No CE but Counterexample found at objective value: 4832  with favoured domain objective: 3457
+No CE found, adding cut 49 [0, 3, 6, 10, 12, 15, 16]
+No CE but Counterexample found at objective value: 4833  with favoured domain objective: 3457
+No CE found, adding cut 50 [0, 3, 4, 6, 12, 15, 16, 19]
+No CE but Counterexample found at objective value: 4823  with favoured domain objective: 3457
+No CE found, adding cut 51 [0, 4, 9, 10, 12, 15, 16]
+No CE but Counterexample found at objective value: 4828  with favoured domain objective: 3457
+No CE found, adding cut 52 [0, 3, 4, 6, 8, 10, 12, 16, 19]
+No CE but Counterexample found at objective value: 4823  with favoured domain objective: 3457
+No CE found, adding cut 53 [0, 3, 4, 8, 10, 12, 15, 16]
+Found final CF solution with objective 1e+100 current LB is 1e+100
+Finished execution for instance 6_uncorrelated_20_1000_n_0.05_6

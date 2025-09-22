@@ -1,0 +1,113 @@
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 0
+Submitted batch job 61182840
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 1
+Submitted batch job 61182843
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 2
+Submitted batch job 61182846
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 3
+Submitted batch job 61182849
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 4
+Submitted batch job 61182852
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 5
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 6
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 7
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 8
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 9
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 10
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 11
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 12
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 13
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 14
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 15
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 16
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 17
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 18
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: n, mutable_space: 0.05 index: 19
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 0
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 1
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 2
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 3
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 4
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 5
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 6
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 7
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 8
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 9
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 10
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 11
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 12
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 13
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 14
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 15
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 16
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 17
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 18
+Submitted batch job 61182854
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: n, mutable_space: 0.05 index: 19
+Submitted batch job 61182856
