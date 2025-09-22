@@ -23,8 +23,6 @@ mutable_space="$4" # between 0 and 1
 instance_index="$5" # index of the instance in the list of instances
 cf_type="$6" # strong or weak
 
-log_prefix="CE4IP_${instance_type}-${instance_size}-${favoured_space}-${mutable_space}-${instance_index}-${cf_type}"
-
 # Create output directory if it does not exist.
 mkdir -p "results/"
 mkdir -p "results/logs"

@@ -114,7 +114,10 @@ if __name__ == "__main__":
     # parameters
     seed(0) # Hardcoded, if you change this, change the logging as well => tracked_data
     epsilon = 0.01
-    strong = bool(int(argv[6]))
+    if argv[6] == 'strong':
+        strong = True
+    else:
+        strong = False
     favoured_solution_space_type = argv[3]
     mutable_parameter_space_size = float(argv[4])
     instance_index = int(argv[5])
@@ -166,7 +169,7 @@ if __name__ == "__main__":
     result = run_cf(weights,costs,capacity,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,max_deviation=mutable_parameter_space_size,epsilon=epsilon)
     tracked_data['result'] = result
     tracked_data['total_runtime_in_s'] = time()-timer
-    name = str(instance_index)+'_'+str(argv[1])+'_'+str(argv[2])+'_1000_'+str(argv[3])+'_'+str(argv[4])+'_'+str(argv[5])
+    name = str(instance_index)+'_'+str(argv[1])+'_'+str(argv[2])+'_1000_'+str(argv[3])+'_'+str(argv[4])+'_'+str(argv[6])
     tracked_data['instance'] = {'weights':list(weights),'costs':list(costs),'capacity':capacity}
     write_as_json(tracked_data,name)
     print("Finished execution for instance",name)
