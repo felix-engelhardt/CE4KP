@@ -16,6 +16,6 @@ do
     do
         ### Submit the job to SLURM
         echo "Submitting job for instance type: $instance_type, size: $size,favoured_space: $favoured_space, mutable_space: $mutable_space index: $instance_index"
-        sbatch --log_prefix="CE4IP_${instance_type}-${size}-${favoured_space}-${cf_type}" jobscript.sh $instance_type $size $favoured_space $mutable_space $instance_index $strong
+        sbatch --log-prefix="CE4IP_${instance_type}-${size}-${favoured_space}-${cf_type}" jobscript.sh $instance_type $size $favoured_space $mutable_space $instance_index $strong
     done
 done
