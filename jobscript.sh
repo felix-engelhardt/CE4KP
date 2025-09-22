@@ -8,10 +8,10 @@
 # Parameters
 #SBATCH --cpus-per-task=1
 #SBATCH --time=12:00:00
-#SBATCH --mem-per-cpu=2540
+#SBATCH --mem-per-cpu=5210
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user=engelhardt@combi.rwth-aachen.de
-#SBATCH --partition=c23ms
+#SBATCH --partition=c23mm
 
 module load "GCCcore/13.3.0"
 module load "Gurobi/12.0.0"
