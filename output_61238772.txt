@@ -1,0 +1,80 @@
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 0
+Submitted batch job 61238777
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 1
+Submitted batch job 61238779
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 2
+Submitted batch job 61238781
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 3
+Submitted batch job 61238783
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 4
+Submitted batch job 61238785
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 5
+Submitted batch job 61238787
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 6
+Submitted batch job 61238789
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 7
+Submitted batch job 61238791
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 8
+Submitted batch job 61238793
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 9
+Submitted batch job 61238795
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 10
+Submitted batch job 61238797
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 11
+Submitted batch job 61238799
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 12
+Submitted batch job 61238801
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 13
+Submitted batch job 61238803
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 14
+Submitted batch job 61238805
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 15
+Submitted batch job 61238807
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 16
+Submitted batch job 61238809
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 17
+Submitted batch job 61238811
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 18
+Submitted batch job 61238813
+Submitting job for instance type: uncorrelated, size: 10,favoured_space: n, mutable_space: 0.05 index: 19
+Submitted batch job 61238815
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 0
+Submitted batch job 61238817
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 1
+Submitted batch job 61238819
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 2
+Submitted batch job 61238821
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 3
+Submitted batch job 61238823
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 4
+Submitted batch job 61238825
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 5
+Submitted batch job 61238827
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 6
+Submitted batch job 61238829
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 7
+Submitted batch job 61238831
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 8
+Submitted batch job 61238833
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 9
+Submitted batch job 61238835
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 10
+Submitted batch job 61238837
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 11
+Submitted batch job 61238839
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 12
+Submitted batch job 61238841
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 13
+Submitted batch job 61238843
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 14
+Submitted batch job 61238845
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 15
+Submitted batch job 61238847
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 16
+Submitted batch job 61238849
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 17
+Submitted batch job 61238851
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 18
+Submitted batch job 61238853
+Submitting job for instance type: strongly_correlated, size: 10,favoured_space: n, mutable_space: 0.05 index: 19
+Submitted batch job 61238855

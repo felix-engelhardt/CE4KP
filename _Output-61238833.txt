@@ -1,0 +1,235 @@
+Requirement already satisfied: numpy in /home/fe111727/.local/lib/python3.12/site-packages (2.3.2)
+Requirement already satisfied: matplotlib in /home/fe111727/.local/lib/python3.12/site-packages (3.10.3)
+Requirement already satisfied: contourpy>=1.0.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (4.59.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (1.4.8)
+Requirement already satisfied: numpy>=1.23 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (2.3.2)
+Requirement already satisfied: packaging>=20.0 in /cvmfs/software.hpc.rwth.de/Linux/RH9/x86_64/intel/sapphirerapids/software/Python/3.12.3-GCCcore-13.3.0/lib/python3.12/site-packages (from matplotlib) (24.0)
+Requirement already satisfied: pillow>=8 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (11.3.0)
+Requirement already satisfied: pyparsing>=2.3.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (3.2.3)
+Requirement already satisfied: python-dateutil>=2.7 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (2.9.0.post0)
+Requirement already satisfied: six>=1.5 in /home/fe111727/.local/lib/python3.12/site-packages (from python-dateutil>=2.7->matplotlib) (1.17.0)
+Set parameter TSPort to value 50039
+Set parameter TokenServer to value "license.itc.rwth-aachen.de"
+
+Solved nominal problem
+Nominal solution has objective 2723 with items [1, 6, 9] and costs [ 327. 1063.  227.  805.  186.  348. 1100.  310.  742.  560.]
+Disallowing elements [6] 
+
+Beginning optimisation:
+Potential objective range for CE: c_min: 2543 c_max: 3123 c_opt 2723 
+
+No CE but Counterexample found at objective value: 2375  with favoured domain objective: 2776
+2543 0 No Incumbent. LB: 0
+2544 0 No Incumbent. LB: 0
+2545 0 No Incumbent. LB: 0
+2546 0 No Incumbent. LB: 0
+2547 0 No Incumbent. LB: 0
+2548 0 No Incumbent. LB: 0
+2549 0 No Incumbent. LB: 0
+2550 0 No Incumbent. LB: 0
+2551 0 No Incumbent. LB: 0
+2552 0 No Incumbent. LB: 0
+2553 0 No Incumbent. LB: 0
+2554 0 No Incumbent. LB: 0
+2555 0 No Incumbent. LB: 0
+2556 0 No Incumbent. LB: 0
+2557 0 No Incumbent. LB: 0
+2558 0 No Incumbent. LB: 0
+2559 0 No Incumbent. LB: 0
+2560 0 No Incumbent. LB: 0
+2561 0 No Incumbent. LB: 0
+2562 0 No Incumbent. LB: 0
+2563 0 No Incumbent. LB: 0
+2564 0 No Incumbent. LB: 0
+2565 0 No Incumbent. LB: 0
+2566 0 No Incumbent. LB: 0
+2567 0 No Incumbent. LB: 0
+2568 0 No Incumbent. LB: 0
+2569 0 No Incumbent. LB: 0
+2570 0 No Incumbent. LB: 0
+2571 0 No Incumbent. LB: 0
+2572 0 No Incumbent. LB: 0
+2573 0 No Incumbent. LB: 0
+2574 0 No Incumbent. LB: 0
+2575 0 No Incumbent. LB: 0
+2576 0 No Incumbent. LB: 0
+2577 0 No Incumbent. LB: 0
+2578 0 No Incumbent. LB: 0
+2579 0 No Incumbent. LB: 0
+2580 0 No Incumbent. LB: 0
+2581 0 No Incumbent. LB: 0
+2582 0 No Incumbent. LB: 0
+2583 0 No Incumbent. LB: 0
+2584 0 No Incumbent. LB: 0
+2585 0 No Incumbent. LB: 0
+2586 0 No Incumbent. LB: 0
+2587 0 No Incumbent. LB: 0
+2588 0 No Incumbent. LB: 0
+2589 0 No Incumbent. LB: 0
+2590 0 No Incumbent. LB: 0
+2591 0 No Incumbent. LB: 0
+2592 0 No Incumbent. LB: 0
+2593 0 No Incumbent. LB: 0
+2594 0 No Incumbent. LB: 0
+2595 0 No Incumbent. LB: 0
+2596 0 No Incumbent. LB: 0
+2597 0 No Incumbent. LB: 0
+2598 0 No Incumbent. LB: 0
+2599 0 No Incumbent. LB: 0
+2600 0 No Incumbent. LB: 0
+2601 0 No Incumbent. LB: 0
+2602 0 No Incumbent. LB: 0
+2603 0 No Incumbent. LB: 0
+2604 0 No Incumbent. LB: 0
+2605 0 No Incumbent. LB: 0
+2606 0 No Incumbent. LB: 0
+2607 0 No Incumbent. LB: 0
+2608 0 No Incumbent. LB: 0
+2609 0 No Incumbent. LB: 0
+2610 0 No Incumbent. LB: 0
+Strong CE found at objective value: 2610
+ACTUALLY found a CE. Cost 54.0 Solution: [1, 3, 8]
+    Found new incumbent at  2610  with objective 54 , LB 0 
+
+    New weights: [227, 974, 127, 740, 86, 248, 1000, 210, 650, 460]
+2611 0 Incumbent: 54 LB: 0
+2612 0 Incumbent: 54 LB: 0
+2613 0 Incumbent: 54 LB: 0
+2614 0 Incumbent: 54 LB: 0
+2615 0 Incumbent: 54 LB: 0
+2616 0 Incumbent: 54 LB: 0
+2617 0 Incumbent: 54 LB: 0
+2618 0 Incumbent: 54 LB: 0
+2619 0 Incumbent: 54 LB: 0
+2620 0 Incumbent: 54 LB: 0
+2621 0 Incumbent: 54 LB: 0
+2622 0 Incumbent: 54 LB: 0
+2623 0 Incumbent: 54 LB: 0
+2624 0 Incumbent: 54 LB: 0
+2625 0 Incumbent: 54 LB: 0
+2626 0 Incumbent: 54 LB: 0
+2627 0 Incumbent: 54 LB: 0
+2628 0 Incumbent: 54 LB: 0
+2629 0 Incumbent: 54 LB: 0
+2630 0 Incumbent: 54 LB: 0
+2631 0 Incumbent: 54 LB: 0
+2632 0 Incumbent: 54 LB: 0
+2633 0 Incumbent: 54 LB: 0
+2634 0 Incumbent: 54 LB: 0
+2635 0 Incumbent: 54 LB: 0
+2636 0 Incumbent: 54 LB: 0
+2637 0 Incumbent: 54 LB: 0
+2638 0 Incumbent: 54 LB: 0
+2639 0 Incumbent: 54 LB: 0
+2640 0 Incumbent: 54 LB: 0
+2641 0 Incumbent: 54 LB: 0
+2642 0 Incumbent: 54 LB: 0
+2643 0 Incumbent: 54 LB: 0
+2644 0 Incumbent: 54 LB: 0
+2645 0 Incumbent: 54 LB: 0
+2646 0 Incumbent: 54 LB: 0
+2647 0 Incumbent: 54 LB: 0
+2648 0 Incumbent: 54 LB: 0
+2649 0 Incumbent: 54 LB: 0
+2650 0 Incumbent: 54 LB: 0
+2651 0 Incumbent: 54 LB: 0
+2652 0 Incumbent: 54 LB: 0
+2653 0 Incumbent: 54 LB: 0
+2654 0 Incumbent: 54 LB: 0
+2655 0 Incumbent: 54 LB: 0
+2656 0 Incumbent: 54 LB: 0
+2657 0 Incumbent: 54 LB: 0
+2658 0 Incumbent: 54 LB: 0
+2659 0 Incumbent: 54 LB: 0
+2660 0 Incumbent: 54 LB: 0
+2661 0 Incumbent: 54 LB: 0
+2662 0 Incumbent: 54 LB: 0
+2663 0 Incumbent: 54 LB: 0
+2664 0 Incumbent: 54 LB: 0
+2665 0 Incumbent: 54 LB: 0
+2666 0 Incumbent: 54 LB: 0
+2667 0 Incumbent: 54 LB: 0
+2668 0 Incumbent: 54 LB: 0
+2669 0 Incumbent: 54 LB: 0
+2670 0 Incumbent: 54 LB: 0
+2671 0 Incumbent: 54 LB: 0
+2672 0 Incumbent: 54 LB: 0
+2673 0 Incumbent: 54 LB: 0
+2674 0 Incumbent: 54 LB: 0
+2675 0 Incumbent: 54 LB: 0
+2676 0 Incumbent: 54 LB: 0
+2677 0 Incumbent: 54 LB: 0
+2678 0 Incumbent: 54 LB: 0
+2679 0 Incumbent: 54 LB: 0
+2680 0 Incumbent: 54 LB: 0
+2681 0 Incumbent: 54 LB: 0
+2682 0 Incumbent: 54 LB: 0
+2683 0 Incumbent: 54 LB: 0
+2684 0 Incumbent: 54 LB: 0
+2685 0 Incumbent: 54 LB: 0
+2686 0 Incumbent: 54 LB: 0
+2687 0 Incumbent: 54 LB: 0
+2688 0 Incumbent: 54 LB: 0
+2689 0 Incumbent: 54 LB: 0
+2690 0 Incumbent: 54 LB: 0
+2691 0 Incumbent: 54 LB: 0
+2692 0 Incumbent: 54 LB: 0
+2693 0 Incumbent: 54 LB: 0
+2694 0 Incumbent: 54 LB: 0
+2695 0 Incumbent: 54 LB: 0
+2696 0 Incumbent: 54 LB: 0
+2697 0 Incumbent: 54 LB: 0
+2698 0 Incumbent: 54 LB: 0
+2699 0 Incumbent: 54 LB: 0
+2700 0 Incumbent: 54 LB: 0
+2701 0 Incumbent: 54 LB: 0
+2702 0 Incumbent: 54 LB: 0
+2703 0 Incumbent: 54 LB: 0
+2704 0 Incumbent: 54 LB: 0
+2705 0 Incumbent: 54 LB: 0
+2706 0 Incumbent: 54 LB: 0
+2707 0 Incumbent: 54 LB: 0
+2708 0 Incumbent: 54 LB: 0
+2709 0 Incumbent: 54 LB: 0
+2710 0 Incumbent: 54 LB: 0
+2711 0 Incumbent: 54 LB: 0
+2712 0 Incumbent: 54 LB: 0
+2713 0 Incumbent: 54 LB: 0
+No CE but Counterexample found at objective value: 2375  with favoured domain objective: 2713
+No CE found, adding cut 1 [3, 6, 8]
+Strong CE found at objective value: 2713
+ACTUALLY found a CE. Cost 51.0 Solution: [1, 5, 8, 9]
+    Found new incumbent at  2713  with objective 51 , LB 0 
+
+    New weights: [227, 1011, 127, 705, 86, 248, 1000, 210, 642, 463]
+2714 0 Incumbent: 51 LB: 0
+2715 0 Incumbent: 51 LB: 0
+2716 0 Incumbent: 51 LB: 0
+2717 0 Incumbent: 51 LB: 0
+2718 0 Incumbent: 51 LB: 0
+2719 0 Incumbent: 51 LB: 0
+2720 0 Incumbent: 51 LB: 0
+2721 0 Incumbent: 51 LB: 0
+2722 0 Incumbent: 51 LB: 0
+2723 0 Incumbent: 51 LB: 0
+2724 0 Incumbent: 51 LB: 0
+2725 0 Incumbent: 51 LB: 0
+2726 0 Incumbent: 51 LB: 0
+2727 0 Incumbent: 51 LB: 0
+2728 0 Incumbent: 51 LB: 0
+2729 0 Incumbent: 51 LB: 0
+2730 0 Incumbent: 51 LB: 0
+2731 0 Incumbent: 51 LB: 0
+2732 0 Incumbent: 51 LB: 0
+2733 0 Incumbent: 51 LB: 0
+2734 0 Incumbent: 51 LB: 0
+2735 0 Incumbent: 51 LB: 0
+2736 0 Incumbent: 51 LB: 0
+2737 0 Incumbent: 51 LB: 0
+2738 0 Incumbent: 51 LB: 0
+No CE but Counterexample found at objective value: 2446  with favoured domain objective: 2738
+No CE found, adding cut 2 [1, 6, 9]
+Found final CF solution with objective 51 current LB is 60.0
+Finished execution for instance 8_strongly_correlated_10_1000_n_0.05_strong

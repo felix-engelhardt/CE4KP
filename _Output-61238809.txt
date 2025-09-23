@@ -1,0 +1,223 @@
+Requirement already satisfied: numpy in /home/fe111727/.local/lib/python3.12/site-packages (2.3.2)
+Requirement already satisfied: matplotlib in /home/fe111727/.local/lib/python3.12/site-packages (3.10.3)
+Requirement already satisfied: contourpy>=1.0.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (4.59.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (1.4.8)
+Requirement already satisfied: numpy>=1.23 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (2.3.2)
+Requirement already satisfied: packaging>=20.0 in /cvmfs/software.hpc.rwth.de/Linux/RH9/x86_64/intel/sapphirerapids/software/Python/3.12.3-GCCcore-13.3.0/lib/python3.12/site-packages (from matplotlib) (24.0)
+Requirement already satisfied: pillow>=8 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (11.3.0)
+Requirement already satisfied: pyparsing>=2.3.1 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (3.2.3)
+Requirement already satisfied: python-dateutil>=2.7 in /home/fe111727/.local/lib/python3.12/site-packages (from matplotlib) (2.9.0.post0)
+Requirement already satisfied: six>=1.5 in /home/fe111727/.local/lib/python3.12/site-packages (from python-dateutil>=2.7->matplotlib) (1.17.0)
+Set parameter TSPort to value 50039
+Set parameter TokenServer to value "license.itc.rwth-aachen.de"
+
+Solved nominal problem
+Nominal solution has objective 1093 with items [0, 2, 8, 9] and costs [362. 481. 417. 447. 410. 658. 259. 635.  11. 303.]
+Disallowing elements [9] 
+
+Beginning optimisation:
+Potential objective range for CE: c_min: 1049 c_max: 1496 c_opt 1093 
+
+No CE but Counterexample found at objective value: 2161  with favoured domain objective: 1237
+1049 0 No Incumbent. LB: 0
+Strong CE found at objective value: 1049
+ACTUALLY found a CE. Cost 94.0 Solution: [0, 2, 6, 8]
+    Found new incumbent at  1049  with objective 94 , LB 0 
+
+    New weights: [835, 455, 644, 500, 23, 144, 244, 407, 384, 540]
+1050 0 Incumbent: 94 LB: 0
+1051 0 Incumbent: 94 LB: 0
+1052 0 Incumbent: 94 LB: 0
+1053 0 Incumbent: 94 LB: 0
+1054 0 Incumbent: 94 LB: 0
+1055 0 Incumbent: 94 LB: 0
+1056 0 Incumbent: 94 LB: 0
+1057 0 Incumbent: 94 LB: 0
+1058 0 Incumbent: 94 LB: 0
+1059 0 Incumbent: 94 LB: 0
+1060 0 Incumbent: 94 LB: 0
+1061 0 Incumbent: 94 LB: 0
+1062 0 Incumbent: 94 LB: 0
+1063 0 Incumbent: 94 LB: 0
+1064 0 Incumbent: 94 LB: 0
+1065 0 Incumbent: 94 LB: 0
+1066 0 Incumbent: 94 LB: 0
+1067 0 Incumbent: 94 LB: 0
+1068 0 Incumbent: 94 LB: 0
+1069 0 Incumbent: 94 LB: 0
+1070 0 Incumbent: 94 LB: 0
+1071 0 Incumbent: 94 LB: 0
+1072 0 Incumbent: 94 LB: 0
+1073 0 Incumbent: 94 LB: 0
+1074 0 Incumbent: 94 LB: 0
+1075 0 Incumbent: 94 LB: 0
+1076 0 Incumbent: 94 LB: 0
+1077 0 Incumbent: 94 LB: 0
+1078 0 Incumbent: 94 LB: 0
+1079 0 Incumbent: 94 LB: 0
+1080 0 Incumbent: 94 LB: 0
+1081 0 Incumbent: 94 LB: 0
+1082 0 Incumbent: 94 LB: 0
+1083 0 Incumbent: 94 LB: 0
+1084 0 Incumbent: 94 LB: 0
+1085 0 Incumbent: 94 LB: 0
+1086 0 Incumbent: 94 LB: 0
+1087 0 Incumbent: 94 LB: 0
+1088 0 Incumbent: 94 LB: 0
+1089 0 Incumbent: 94 LB: 0
+1090 0 Incumbent: 94 LB: 0
+1091 0 Incumbent: 94 LB: 0
+1092 0 Incumbent: 94 LB: 0
+1093 0 Incumbent: 94 LB: 0
+1094 0 Incumbent: 94 LB: 0
+1095 0 Incumbent: 94 LB: 0
+1096 0 Incumbent: 94 LB: 0
+1097 0 Incumbent: 94 LB: 0
+1098 0 Incumbent: 94 LB: 0
+1099 0 Incumbent: 94 LB: 0
+1100 0 Incumbent: 94 LB: 0
+1101 0 Incumbent: 94 LB: 0
+1102 0 Incumbent: 94 LB: 0
+1103 0 Incumbent: 94 LB: 0
+1104 0 Incumbent: 94 LB: 0
+1105 0 Incumbent: 94 LB: 0
+1106 0 Incumbent: 94 LB: 0
+1107 0 Incumbent: 94 LB: 0
+1108 0 Incumbent: 94 LB: 0
+1109 0 Incumbent: 94 LB: 0
+1110 0 Incumbent: 94 LB: 0
+1111 0 Incumbent: 94 LB: 0
+1112 0 Incumbent: 94 LB: 0
+1113 0 Incumbent: 94 LB: 0
+1114 0 Incumbent: 94 LB: 0
+1115 0 Incumbent: 94 LB: 0
+1116 0 Incumbent: 94 LB: 0
+1117 0 Incumbent: 94 LB: 0
+1118 0 Incumbent: 94 LB: 0
+1119 0 Incumbent: 94 LB: 0
+1120 0 Incumbent: 94 LB: 0
+1121 0 Incumbent: 94 LB: 0
+1122 0 Incumbent: 94 LB: 0
+1123 0 Incumbent: 94 LB: 0
+1124 0 Incumbent: 94 LB: 0
+1125 0 Incumbent: 94 LB: 0
+1126 0 Incumbent: 94 LB: 0
+1127 0 Incumbent: 94 LB: 0
+1128 0 Incumbent: 94 LB: 0
+1129 0 Incumbent: 94 LB: 0
+1130 0 Incumbent: 94 LB: 0
+1131 0 Incumbent: 94 LB: 0
+1132 0 Incumbent: 94 LB: 0
+1133 0 Incumbent: 94 LB: 0
+1134 0 Incumbent: 94 LB: 0
+1135 0 Incumbent: 94 LB: 0
+1136 0 Incumbent: 94 LB: 0
+1137 0 Incumbent: 94 LB: 0
+1138 0 Incumbent: 94 LB: 0
+1139 0 Incumbent: 94 LB: 0
+1140 0 Incumbent: 94 LB: 0
+1141 0 Incumbent: 94 LB: 0
+1142 0 Incumbent: 94 LB: 0
+1143 0 Incumbent: 94 LB: 0
+1144 0 Incumbent: 94 LB: 0
+1145 0 Incumbent: 94 LB: 0
+1146 0 Incumbent: 94 LB: 0
+1147 0 Incumbent: 94 LB: 0
+1148 0 Incumbent: 94 LB: 0
+1149 0 Incumbent: 94 LB: 0
+1150 0 Incumbent: 94 LB: 0
+1151 0 Incumbent: 94 LB: 0
+1152 0 Incumbent: 94 LB: 0
+1153 0 Incumbent: 94 LB: 0
+1154 0 Incumbent: 94 LB: 0
+1155 0 Incumbent: 94 LB: 0
+1156 0 Incumbent: 94 LB: 0
+1157 0 Incumbent: 94 LB: 0
+1158 0 Incumbent: 94 LB: 0
+1159 0 Incumbent: 94 LB: 0
+1160 0 Incumbent: 94 LB: 0
+1161 0 Incumbent: 94 LB: 0
+1162 0 Incumbent: 94 LB: 0
+1163 0 Incumbent: 94 LB: 0
+1164 0 Incumbent: 94 LB: 0
+1165 0 Incumbent: 94 LB: 0
+1166 0 Incumbent: 94 LB: 0
+1167 0 Incumbent: 94 LB: 0
+1168 0 Incumbent: 94 LB: 0
+1169 0 Incumbent: 94 LB: 0
+1170 0 Incumbent: 94 LB: 0
+1171 0 Incumbent: 94 LB: 0
+1172 0 Incumbent: 94 LB: 0
+1173 0 Incumbent: 94 LB: 0
+1174 0 Incumbent: 94 LB: 0
+1175 0 Incumbent: 94 LB: 0
+1176 0 Incumbent: 94 LB: 0
+1177 0 Incumbent: 94 LB: 0
+1178 0 Incumbent: 94 LB: 0
+1179 0 Incumbent: 94 LB: 0
+1180 0 Incumbent: 94 LB: 0
+1181 0 Incumbent: 94 LB: 0
+1182 0 Incumbent: 94 LB: 0
+1183 0 Incumbent: 94 LB: 0
+1184 0 Incumbent: 94 LB: 0
+1185 0 Incumbent: 94 LB: 0
+1186 0 Incumbent: 94 LB: 0
+1187 0 Incumbent: 94 LB: 0
+1188 0 Incumbent: 94 LB: 0
+1189 0 Incumbent: 94 LB: 0
+1190 0 Incumbent: 94 LB: 0
+1191 0 Incumbent: 94 LB: 0
+1192 0 Incumbent: 94 LB: 0
+1193 0 Incumbent: 94 LB: 0
+1194 0 Incumbent: 94 LB: 0
+1195 0 Incumbent: 94 LB: 0
+1196 0 Incumbent: 94 LB: 0
+1197 0 Incumbent: 94 LB: 0
+1198 0 Incumbent: 94 LB: 0
+1199 0 Incumbent: 94 LB: 0
+1200 0 Incumbent: 94 LB: 0
+1201 0 Incumbent: 94 LB: 0
+1202 0 Incumbent: 94 LB: 0
+1203 0 Incumbent: 94 LB: 0
+1204 0 Incumbent: 94 LB: 0
+1205 0 Incumbent: 94 LB: 0
+1206 0 Incumbent: 94 LB: 0
+1207 0 Incumbent: 94 LB: 0
+1208 0 Incumbent: 94 LB: 0
+1209 0 Incumbent: 94 LB: 0
+1210 0 Incumbent: 94 LB: 0
+1211 0 Incumbent: 94 LB: 0
+1212 0 Incumbent: 94 LB: 0
+1213 0 Incumbent: 94 LB: 0
+1214 0 Incumbent: 94 LB: 0
+1215 0 Incumbent: 94 LB: 0
+1216 0 Incumbent: 94 LB: 0
+1217 0 Incumbent: 94 LB: 0
+1218 0 Incumbent: 94 LB: 0
+1219 0 Incumbent: 94 LB: 0
+1220 0 Incumbent: 94 LB: 0
+1221 0 Incumbent: 94 LB: 0
+1222 0 Incumbent: 94 LB: 0
+1223 0 Incumbent: 94 LB: 0
+1224 0 Incumbent: 94 LB: 0
+1225 0 Incumbent: 94 LB: 0
+1226 0 Incumbent: 94 LB: 0
+1227 0 Incumbent: 94 LB: 0
+1228 0 Incumbent: 94 LB: 0
+1229 0 Incumbent: 94 LB: 0
+1230 0 Incumbent: 94 LB: 0
+1231 0 Incumbent: 94 LB: 0
+1232 0 Incumbent: 94 LB: 0
+1233 0 Incumbent: 94 LB: 0
+1234 0 Incumbent: 94 LB: 0
+1235 0 Incumbent: 94 LB: 0
+1236 0 Incumbent: 94 LB: 0
+1237 0 Incumbent: 94 LB: 0
+No CE but Counterexample found at objective value: 2161  with favoured domain objective: 1237
+No CE found, adding cut 1 [0, 1, 8, 9]
+No CE but Counterexample found at objective value: 2151  with favoured domain objective: 1237
+No CE found, adding cut 2 [0, 3, 8, 9]
+Found final CF solution with objective 94 current LB is 100.0
+Finished execution for instance 16_uncorrelated_10_1000_n_0.05_strong

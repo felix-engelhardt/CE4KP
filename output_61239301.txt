@@ -1,0 +1,84 @@
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 0
+Submitted batch job 61239326
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 1
+Submitted batch job 61239328
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 2
+Submitted batch job 61239330
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 3
+Submitted batch job 61239332
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 4
+Submitted batch job 61239334
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 5
+Submitted batch job 61239336
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 6
+Submitted batch job 61239338
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 7
+Submitted batch job 61239340
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 8
+Submitted batch job 61239342
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 9
+Submitted batch job 61239344
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 10
+Submitted batch job 61239346
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 11
+Submitted batch job 61239348
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 12
+Submitted batch job 61239350
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 13
+Submitted batch job 61239352
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 14
+Submitted batch job 61239354
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 15
+Submitted batch job 61239356
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 16
+Submitted batch job 61239358
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 17
+Submitted batch job 61239361
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 18
+Submitted batch job 61239363
+Submitting job for instance type: uncorrelated, size: 20,favoured_space: c, mutable_space: 0.05 index: 19
+Submitted batch job 61239365
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 0
+Submitted batch job 61239367
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 1
+Submitted batch job 61239369
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 2
+Submitted batch job 61239371
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 3
+Submitted batch job 61239373
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 4
+Submitted batch job 61239375
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 5
+Submitted batch job 61239377
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 6
+Submitted batch job 61239379
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 7
+Submitted batch job 61239381
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 8
+Submitted batch job 61239383
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 9
+Submitted batch job 61239385
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 10
+Submitted batch job 61239387
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 11
+Submitted batch job 61239389
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 12
+Submitted batch job 61239391
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 13
+Submitted batch job 61239393
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 14
+Submitted batch job 61239395
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 15
+Submitted batch job 61239397
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 16
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 17
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 18
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitting job for instance type: strongly_correlated, size: 20,favoured_space: c, mutable_space: 0.05 index: 19
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
