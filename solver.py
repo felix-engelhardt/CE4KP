@@ -101,12 +101,12 @@ def is_cf(weights,costs,b:int,strong:bool,enforced_elements=[],disallowed_elemen
         print("No CE but Counterexample found at objective value:",nominal_objective," with favoured domain objective:",favoured_domain_objective)
         return False, counterexample
 
-def find_bounds_for_c(weights,costs,b,enforced_elements=[],disallowed_elements=[],max_deviation=0.05):
+def find_bounds_for_c(weights,costs,b,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05):
     """c_max is set to maximum objective value that can be attained through varying a,b within H, and having x in D 
        c_min is set to maximum objective value that can be attained when varying all weights in favour of our solution elements"""
     if sum(weights*(1-max_deviation)) < b*(1+max_deviation): c_max = sum(costs)
-    else: dummy, c_max,dummy = bip_solve_cover(weights*(1-max_deviation),costs,b*(1+max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
-    dummy, c_min,dummy = bip_solve_cover(weights*(1+max_deviation),costs,b*(1-max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements)
+    else: dummy, c_max,dummy = bip_solve_cover(weights*(1-max_deviation),costs,b*(1+max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set)
+    dummy, c_min,dummy = bip_solve_cover(weights*(1+max_deviation),costs,b*(1-max_deviation),enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set)
     return int(c_min),int(c_max)
 
 def solve_counterfactual_subproblem(weights,costs,b,target_objective,strong:bool,cuts=[],best_known_objective=GRB.INFINITY,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05,timerlimit=None):

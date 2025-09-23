@@ -50,9 +50,9 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
             iterationcounter += 1
             start = time()
             if incumbent_objective != GRB.INFINITY:
-                print(current_obj_candidate,int(((current_obj_candidate-c_min)/(c_max-c_min))*100/100),"Incumbent:",int(incumbent_objective),"LB:",int(lb))
+                print(current_obj_candidate,current_obj_candidate-c_min,"out of",c_max-c_min,"Incumbent:",int(incumbent_objective),"LB:",int(lb))
             else:
-                print(current_obj_candidate,int(((current_obj_candidate-c_min)/(c_max-c_min))*100/100),"No Incumbent. LB:",int(lb))
+                print(current_obj_candidate,current_obj_candidate-c_min,"out of",c_max-c_min,"No Incumbent. LB:",int(lb))
         
             # Solve CF problem
             new_weights,new_capacity,new_objective,runtime,cuts = solve_counterfactual_subproblem(weights,costs,capacity,current_obj_candidate,strong,cuts,best_known_objective=incumbent_objective,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set,timerlimit=starttime+timelimit)
