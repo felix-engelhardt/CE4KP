@@ -143,7 +143,7 @@ if __name__ == "__main__":
 
     # randomised enforcing of elements
     if 'p' in favoured_solution_space_type:
-        enforced_elements = sample([item for item in range(len(weights)) if item not in solution],max(round(capacity/mean(weights)/10)))
+        enforced_elements = sample([item for item in range(len(weights)) if item not in solution],max(round(capacity/mean(weights)/10),1))
         print("Enforcing elements",enforced_elements,"\n")
     else:
         enforced_elements = []    
