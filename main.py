@@ -143,7 +143,7 @@ if __name__ == "__main__":
 
     # randomised enforcing of elements
     if 'p' in favoured_solution_space_type:
-        enforced_elements = sample([item for item in range(len(weights)) if item not in solution],round(capacity/mean(weights)/10))
+        enforced_elements = sample([item for item in range(len(weights)) if item not in solution],max(round(capacity/mean(weights)/10)))
         print("Enforcing elements",enforced_elements,"\n")
     else:
         enforced_elements = []    
@@ -151,7 +151,7 @@ if __name__ == "__main__":
 
     # randomised disallowal of elements
     if 'n' in favoured_solution_space_type:
-        disallowed_elements = sample([item for item in range(len(weights)) if item not in enforced_elements if item in solution],round(capacity/mean(weights)/10))
+        disallowed_elements = sample([item for item in range(len(weights)) if item not in enforced_elements if item in solution],max(round(capacity/mean(weights)/10),1))
         print("Disallowing elements",disallowed_elements,"\n")
     else:
         disallowed_elements = []
@@ -159,7 +159,7 @@ if __name__ == "__main__":
 
     # randomised constraints on elements
     if 'c' in favoured_solution_space_type:
-        constrained_set = [{'variables':sample([item for item in range(len(weights))],round(len(weights)/10)),'rhs':1}]
+        constrained_set = [{'variables':sample([item for item in range(len(weights))],max(round(len(weights)/10),1)),'rhs':1}]
         print("Constraints on", constrained_set," / pick at least one.\n")
     else:
         constrained_set = []
