@@ -2,6 +2,8 @@ from gurobipy import GRB
 import gurobipy as gp
 from time import time
 
+printout = False
+
 def bip_solve_knapsack(weights,costs,b:int,enforced_elements=[],disallowed_elements=[],constrained_set=[],deviate_from_solution=[]):
     """Simple BIP for a Knapsack instance. Can solve Knapsack problems with variable fixations or constrained sets.
     deviate_from_solution enforces that at least one variable to differs from a given solution."""
@@ -67,7 +69,7 @@ def is_cf(weights,costs,b:int,strong:bool,enforced_elements=[],disallowed_elemen
     # If the problem does not contain a feasible solution in the favoured solution space, we do no have a CF => return False
     solution,favoured_domain_objective,dummy = bip_solve_cover(weights,costs,b,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set)
     if solution == False: 
-        print("Problem infeasible, no CE")
+        if printout: print("Problem infeasible, no CE")
         return False, []
     
     # Otherwise, solve the separation problem for the favoured solution space
@@ -75,7 +77,7 @@ def is_cf(weights,costs,b:int,strong:bool,enforced_elements=[],disallowed_elemen
 
     if counterexample == False:
         if not strong:
-            print("Weak CE found in check cf. Favoured domain objective:",favoured_domain_objective)
+            if printout: print("Weak CE found in check cf. Favoured domain objective:",favoured_domain_objective)
             return True, solution
         else:
             # Invert all favoured solution space types, note that this only works for single favoured solution space types
@@ -92,13 +94,13 @@ def is_cf(weights,costs,b:int,strong:bool,enforced_elements=[],disallowed_elemen
             alt_solution,other_domain_objective,dummy = bip_solve_cover(weights,costs,b,constrained_set=local_constrained_set,cover_set=local_cover_set)
 
             if abs(other_domain_objective-favoured_domain_objective) < 0.001:
-                print("Weak but no strong CE, adding ineqality to seperate non-favoured solution.")
+                if printout: print("Weak but no strong CE, adding ineqality to seperate non-favoured solution.")
                 return False, alt_solution
             else:  
-                print("Strong CE found at objective value:",favoured_domain_objective)
+                if printout: print("Strong CE found at objective value:",favoured_domain_objective)
                 return True, solution
     else:
-        print("No CE but Counterexample found at objective value:",nominal_objective," with favoured domain objective:",favoured_domain_objective)
+        if printout: print("No CE but Counterexample found at objective value:",nominal_objective," with favoured domain objective:",favoured_domain_objective)
         return False, counterexample
 
 def find_bounds_for_c(weights,costs,b,enforced_elements=[],disallowed_elements=[],constrained_set=[],max_deviation=0.05):
@@ -148,24 +150,24 @@ def solve_counterfactual_subproblem(weights,costs,b,target_objective,strong:bool
         if m.Status == GRB.INFEASIBLE: 
             return None,None, GRB.INFINITY, m.Runtime, cuts
         if timerlimit != None and time() > timerlimit:
-            print("Timelimit reached, stopping subproblem solve.")
+            if printout: print("Timelimit reached, stopping subproblem solve.")
             return None,None, GRB.INFINITY, m.Runtime, cuts
         incumbent_weights = [int(new_weights[index].x) for index in indices]
 
         cf_found, solution_or_counterexample = is_cf(incumbent_weights,costs,b,strong=strong,enforced_elements=enforced_elements,disallowed_elements=disallowed_elements,constrained_set=constrained_set)
 
         if cf_found:    
-            print("ACTUALLY found a CE. Cost",m.getObjective().getValue(),"Solution:",solution_or_counterexample)
+            if printout: print("ACTUALLY found a CE. Cost",m.getObjective().getValue(),"Solution:",solution_or_counterexample)
             optimal = True
         else: # Save the old solution to check if it changes
             y_constraints[len(cuts)] = m.addConstr(gp.quicksum(new_weights[index] for index in solution_or_counterexample) <= b-1) # Since any feasible solution has cTy >= v+1
             if solution_or_counterexample in cuts: # If the solution is already in the cuts, we do not add it again
-                print("ERROR: Solution already in cuts, this should not happen",solution_or_counterexample)
+                if printout:print("ERROR: Solution already in cuts, this should not happen",solution_or_counterexample)
                 break
             else:
                 cuts.append(solution_or_counterexample)
                 m.update()
-                print("No CE found, adding cut",len(cuts),solution_or_counterexample)
+                if printout:print("No CE found, adding cut",len(cuts),solution_or_counterexample)
                 
     if m.status == GRB.OPTIMAL:
         return [int(new_weights[index].x) for index in indices],b, int(m.getObjective().getValue()), m.Runtime, cuts
