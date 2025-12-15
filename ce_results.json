@@ -513,7 +513,7 @@
     "A-n65-k9-10.sppcc": {
         "initial_objective": -3,
         "ce_objective": 0,
-        "computation_time_seconds": 0.14405250549316406,
+        "computation_time_seconds": 0.13463044166564941,
         "best_result": [
             0,
             12,
@@ -1375,7 +1375,7 @@
     "M-n101-k10-97.sppcc": {
         "initial_objective": -18,
         "ce_objective": 0,
-        "computation_time_seconds": 0.29560017585754395,
+        "computation_time_seconds": 0.27227139472961426,
         "best_result": [
             0,
             10,
@@ -1927,7 +1927,7 @@
     "P-n50-k10-24.sppcc": {
         "initial_objective": -13,
         "ce_objective": 0,
-        "computation_time_seconds": 0.05002140998840332,
+        "computation_time_seconds": 0.051581382751464844,
         "best_result": [
             0,
             18,
@@ -2237,7 +2237,7 @@
     "P-n55-k8-260.sppcc": {
         "initial_objective": -7,
         "ce_objective": 0,
-        "computation_time_seconds": 0.0697932243347168,
+        "computation_time_seconds": 0.06162261962890625,
         "best_result": [
             0,
             18,
@@ -2428,7 +2428,7 @@
     "P-n70-k10-12.sppcc": {
         "initial_objective": -39,
         "ce_objective": 0,
-        "computation_time_seconds": 0.13056159019470215,
+        "computation_time_seconds": 0.11597633361816406,
         "best_result": [
             0,
             18,
