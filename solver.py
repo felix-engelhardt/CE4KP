@@ -25,8 +25,6 @@ def bip_solve_knapsack(weights,costs,b:int,enforced_elements=[],disallowed_eleme
     else:
         return False
     
-
-
 def bip_solve_cover(weights,costs,b:int,enforced_elements=[],disallowed_elements=[],constrained_set=[],deviate_from_solution=[],cover_set=[]):
     """Simple BIP for a Cover instance. Exclusively used in the separation problem for general weak/strong CFs."""
     indices = list(range(len(weights)))

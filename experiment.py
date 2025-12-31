@@ -1,9 +1,8 @@
-from IO import kplib_reader,write_as_json
+from IO import kplib_reader
 from sys import argv
-from random import seed,sample
+from random import seed
 from time import time
 from solver import bip_solve_cover,find_bounds_for_c,is_cf,solve_counterfactual_subproblem,counterfactual_lb
-from statistics import mean
 from gurobipy import GRB
 
 def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_elements=[],constrained_set=[],parameters=[],max_deviation=0.05,epsilon=0.001,timelimit=10*3600):
@@ -134,7 +133,6 @@ if __name__ == "__main__":
     # We begin with computing a nominal solution
     solution,objective,dummy = bip_solve_cover(weights,costs,capacity) 
     print("\nSolved nominal problem\nNominal solution has objective",objective,"with items",solution,"and weights",weights,"rhs",capacity)
-
 
     for item in range(len(weights)):
         if item not in solution:
