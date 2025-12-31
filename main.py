@@ -103,13 +103,18 @@ def run_cf(weights,costs,capacity,strong:bool,enforced_elements=[],disallowed_el
     return log
 
 if __name__ == "__main__": 
-    # Example execution: python3 main.py 'strongly_correlated' 50 1000 'relative' 'p' 0.05
-    # Meaning: python3 main.y [instance type] [instance size] [favoured solution space] [size of mutable parameter space]
-    # Instance Types: "strongly_correlated" and "uncorrelated"
-    # Favoured solution space types:
+    # Example execution: python3 main.py 'uncorrelated' 10 'p' 0.05 12 strong
+    # Meaning: python3 main.py [instance type] [instance size] [favoured solution space] [size of mutable parameter space] [instance index] [CE type]
+    # [instance type]: "strongly_correlated" and "uncorrelated"
+    # [instance size]: 50, 100, 200, 500, 1000, 2000, 5000, 10000
+    # [favoured solution space]:
     # * p positive fixations
     # * n negative fixations
-    # * c constraint fixations => combinations are possible
+    # * c constraint fixations 
+    # combinations are possible
+    # [size of mutable parameter space]: between 0 and 1, e.g. 0.05 for 5%
+    # [instance index]: between 1 and 10
+    # [CE type]: 'strong' or any other string for weak CEs
 
     # parameters
     seed(0) # Hardcoded, if you change this, change the logging as well => tracked_data

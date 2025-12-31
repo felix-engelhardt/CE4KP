@@ -21,17 +21,17 @@ Thus, to generate results you need to either execute *csp.ipynb* or *main.py*. E
 
 To execute *main.py*  you will have to enter something like this
 
-`python3 main.py 'strongly_correlated' 50 1000 'relative' 'p' 0.05`
+`python3 main.py 'uncorrelated' 10 'p' 0.05 12 strong`
 
 This represents computing a counterfactual explanation for the following features 
 
-`python3 main.y [instance type] [instance size] [favoured solution space] [size of mutable parameter space]`
+`python3 main.py [instance type] [instance size] [favoured solution space] [size of mutable parameter space] [instance index] [CE type]`
 
 The meaning of all possible parameters is given in comments in the main file. 
 
 ## Data
 
-We thank Yosuke Onoue, who build and hosts the [klib](https://github.com/likr/kplib) knapsack instance library.
+We thank Yosuke Onoue, who build and hosts the [klib](https://github.com/likr/kplib) knapsack instance library. Their instances are based on:
 
 Kellerer, H., Pferschy, U., & Pisinger, D. (2004). Exact solution of the knapsack problem. In Knapsack Problems (pp. 117-160). Springer, Berlin, Heidelberg. [https://doi.org/10.1007/978-3-540-24777-7_5](https://doi.org/10.1007/978-3-540-24777-7_5)
 
@@ -40,7 +40,7 @@ The ressource constrained shortest path instances were taken from [pathwyse](htt
 Salani, M., Basso, S., & Giuffrida, V. (2024). PathWyse: a flexible, open-source library for the resource constrained shortest path problem. Optimization Methods and Software, 1–23. [https://doi.org/10.1080/10556788.2023.2296978](https://doi.org/10.1080/10556788.2023.2296978)
 
 ## Questions
-Feel free to write to the corresponding author Mr. Felix Engelhardt [Email: felix.engelhardt@rwth-aachen.de](mailto:felix.engelhardt@rwth-aachen.de) if you have any questions.
+Feel free to write to the corresponding author [Mr. Felix Engelhardt](mailto:felix.engelhardt@rwth-aachen.de) if you have any questions.
 
 ## Acknowledgments
 Computations were performed with computing resources granted by RWTH Aachen University High Performance computing.
